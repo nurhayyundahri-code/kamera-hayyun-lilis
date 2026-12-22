@@ -13,6 +13,7 @@
       --gold-soft: #f0d78c;
       --cream: #fdf8f2;
       --ivory: #f8f4ec;
+      --squircle: 16px;
     }
 
     * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
@@ -21,11 +22,11 @@
       font-family: 'Plus Jakarta Sans', sans-serif;
       background-color: var(--burgundy-dark);
       color: var(--cream);
-      min-height: 100vh;
+      min-height: 100dvh;
       overflow-x: hidden;
     }
 
-    /* Background Layer Global untuk Halaman Utama (bg-ai-3.jpg) */
+    /* Background Global Halaman Utama (bg-ai-3.jpg) */
     .page-bg {
       position: fixed;
       inset: -16px;
@@ -42,16 +43,17 @@
       z-index: -1;
     }
 
-    /* ================= COVER LAYAR PENUH (bg-ai-1.jpg) ================= */
+    /* ================= COVER 1 LAYAR TANPA SCROLL (bg-ai-1.jpg) ================= */
     #coverScreen {
       position: fixed;
       inset: 0;
+      height: 100dvh;
       z-index: 2000;
       display: flex;
       flex-direction: column;
       justify-content: space-between;
       align-items: center;
-      padding: 56px 24px 44px;
+      padding: 40px 22px 28px;
       overflow: hidden;
       background: var(--burgundy-dark);
     }
@@ -68,7 +70,7 @@
     .cover-overlay {
       position: absolute;
       inset: 0;
-      background: linear-gradient(180deg, rgba(29,3,10,0.76) 0%, rgba(29,3,10,0.18) 42%, rgba(29,3,10,0.86) 82%, rgba(20,2,7,0.96) 100%);
+      background: linear-gradient(180deg, rgba(29,3,10,0.78) 0%, rgba(29,3,10,0.16) 42%, rgba(29,3,10,0.86) 78%, rgba(20,2,7,0.96) 100%);
       z-index: 1;
     }
 
@@ -76,22 +78,22 @@
       position: relative;
       z-index: 2;
       width: 100%;
-      max-width: 390px;
+      max-width: 400px;
       text-align: center;
     }
 
     .cover-sub {
-      font-size: 11px;
+      font-size: 10px;
       letter-spacing: 4px;
       text-transform: uppercase;
       color: var(--gold-soft);
-      margin-bottom: 8px;
+      margin-bottom: 6px;
       text-shadow: 0 2px 10px rgba(0,0,0,0.6);
     }
 
     .cover-title {
       font-family: 'Cinzel', serif;
-      font-size: 36px;
+      font-size: 32px;
       font-weight: 600;
       color: var(--gold);
       letter-spacing: 1.5px;
@@ -99,53 +101,55 @@
     }
 
     .cover-date {
-      font-size: 12px;
+      font-size: 11px;
       letter-spacing: 3px;
       color: rgba(253, 248, 242, 0.85);
-      margin-top: 6px;
+      margin-top: 4px;
       text-shadow: 0 2px 8px rgba(0,0,0,0.6);
+    }
+
+    .cover-greeting {
+      font-size: 12.5px;
+      line-height: 1.55;
+      color: rgba(253, 248, 242, 0.9);
+      margin-bottom: 14px;
+      text-shadow: 0 2px 10px rgba(0,0,0,0.65);
     }
 
     #coverGuestName {
       width: 100%;
       padding: 13px 16px;
-      border-radius: 999px;
+      border-radius: var(--squircle);
       border: 1px solid rgba(212, 175, 55, 0.65);
       background: rgba(20, 2, 7, 0.55);
       color: var(--cream);
       font-size: 14px;
       text-align: center;
-      margin-bottom: 14px;
+      margin-bottom: 12px;
       outline: none;
       backdrop-filter: blur(6px);
     }
 
-    #coverGuestName::placeholder { color: rgba(253, 248, 242, 0.65); }
+    #coverGuestName::placeholder { color: rgba(253, 248, 242, 0.62); }
 
-    .cover-btns {
-      display: flex;
-      flex-direction: column;
-      gap: 10px;
-    }
-
-    /* ================= TOMBOL UMUM ================= */
+    /* ================= TOMBOL UMUM (SQUIRCLE ELEGAN) ================= */
     .btn {
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      gap: 8px;
-      padding: 13px 14px;
-      border-radius: 999px;
+      gap: 7px;
+      padding: 13px 12px;
+      border-radius: var(--squircle);
       font-size: 13px;
       font-weight: 600;
       border: none;
       cursor: pointer;
       transition: transform 0.15s ease, opacity 0.2s;
       text-decoration: none;
-      letter-spacing: 0.3px;
+      letter-spacing: 0.2px;
     }
 
-    .btn svg { width: 17px; height: 17px; flex-shrink: 0; }
+    .btn svg { width: 16px; height: 16px; flex-shrink: 0; }
     .btn:active { transform: scale(0.97); }
     .btn:disabled { opacity: 0.55; cursor: not-allowed; }
 
@@ -156,7 +160,7 @@
     }
 
     .btn-outline {
-      background: rgba(20, 2, 7, 0.45);
+      background: rgba(20, 2, 7, 0.48);
       color: var(--gold-soft);
       border: 1px solid rgba(212, 175, 55, 0.65);
       backdrop-filter: blur(6px);
@@ -164,8 +168,8 @@
 
     .btn-full {
       width: 100%;
-      padding: 14px;
-      font-size: 14px;
+      padding: 13px;
+      font-size: 13.5px;
     }
 
     .btn-group {
@@ -175,8 +179,8 @@
     }
 
     .icon-circle-btn {
-      width: 40px; height: 40px;
-      border-radius: 50%;
+      width: 38px; height: 38px;
+      border-radius: 14px;
       background: rgba(20, 2, 7, 0.55);
       border: 1px solid rgba(212, 175, 55, 0.6);
       color: var(--gold-soft);
@@ -189,15 +193,16 @@
 
     input[type="file"] { display: none; }
 
-    /* ================= LAYAR MISI (bg-ai-3.jpg) ================= */
+    /* ================= LAYAR MISI 1 LAYAR TANPA SCROLL (bg-ai-3.jpg) ================= */
     #missionScreen {
       display: none;
       position: fixed;
       inset: 0;
+      height: 100dvh;
       z-index: 1500;
       flex-direction: column;
-      overflow-y: auto;
-      padding: 20px 22px 36px;
+      overflow: hidden;
+      padding: 16px 20px 20px;
     }
 
     .mission-bg {
@@ -221,7 +226,7 @@
       z-index: 2;
       max-width: 400px;
       width: 100%;
-      min-height: calc(100vh - 56px);
+      height: 100%;
       margin: 0 auto;
       display: flex;
       flex-direction: column;
@@ -232,6 +237,7 @@
       display: flex;
       justify-content: flex-start;
       align-items: center;
+      flex-shrink: 0;
     }
 
     #missionPromptBox {
@@ -240,60 +246,72 @@
       flex: 1;
       justify-content: space-between;
       text-align: center;
-      padding: 28px 0 8px;
+      padding: 16px 0 4px;
     }
 
     .mission-greeting {
       font-size: 16px;
       font-weight: 600;
       color: var(--gold-soft);
-      margin-bottom: 10px;
+      margin-bottom: 8px;
       text-shadow: 0 2px 8px rgba(0,0,0,0.6);
     }
 
     .mission-label {
-      font-size: 11px;
+      font-size: 10.5px;
       letter-spacing: 3px;
       text-transform: uppercase;
       color: rgba(253, 248, 242, 0.78);
-      margin-bottom: 14px;
+      margin-bottom: 12px;
     }
 
     #missionCardText {
       font-family: 'Cinzel', serif;
-      font-size: 24px;
-      line-height: 1.5;
+      font-size: 22px;
+      line-height: 1.48;
       color: var(--cream);
       text-shadow: 0 4px 16px rgba(0,0,0,0.7);
-      padding: 0 8px;
+      padding: 0 6px;
     }
 
-    /* Pratinjau Hasil Misi */
+    /* Pratinjau Hasil Misi — Pas 1 Layar */
     #missionPreviewBox {
       display: none;
       flex-direction: column;
-      gap: 14px;
-      margin-top: 12px;
+      flex: 1;
+      justify-content: space-between;
+      gap: 10px;
+      margin-top: 8px;
+      overflow: hidden;
     }
 
     .mission-canvas-wrap {
+      flex: 1;
       display: flex;
       justify-content: center;
       align-items: center;
+      min-height: 0;
     }
 
     #missionCanvas {
       max-width: 100%;
-      max-height: 56vh;
+      max-height: 100%;
       border-radius: 6px;
-      box-shadow: 0 16px 36px rgba(0, 0, 0, 0.65);
+      box-shadow: 0 14px 32px rgba(0, 0, 0, 0.65);
+    }
+
+    .mission-controls {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      flex-shrink: 0;
     }
 
     #missionStatus {
       text-align: center;
-      font-size: 13px;
+      font-size: 12px;
       color: var(--gold-soft);
-      min-height: 18px;
+      min-height: 15px;
     }
 
     .mission-save-only {
@@ -303,7 +321,7 @@
       font-size: 12px;
       text-decoration: underline;
       cursor: pointer;
-      margin: 2px auto 0;
+      margin: 0 auto;
       display: block;
     }
 
@@ -325,7 +343,7 @@
       display: flex;
       justify-content: space-between;
       align-items: center;
-      margin-bottom: 10px;
+      margin-bottom: 8px;
     }
 
     .subtitle {
@@ -352,15 +370,15 @@
       background: rgba(20, 2, 7, 0.52);
       border: 1px solid rgba(212, 175, 55, 0.35);
       border-radius: 20px;
-      padding: 20px 18px;
+      padding: 18px 16px;
       backdrop-filter: blur(8px);
       margin-bottom: 28px;
     }
 
     #queueSection {
       display: none;
-      margin-top: 18px;
-      padding-top: 16px;
+      margin-top: 16px;
+      padding-top: 14px;
       border-top: 1px solid rgba(212, 175, 55, 0.22);
     }
 
@@ -392,7 +410,7 @@
     .queue-item {
       position: relative;
       aspect-ratio: 3 / 4;
-      border-radius: 10px;
+      border-radius: 12px;
       overflow: hidden;
       border: 1px solid rgba(212, 175, 55, 0.45);
       cursor: pointer;
@@ -402,7 +420,7 @@
 
     .add-tile {
       aspect-ratio: 3 / 4;
-      border-radius: 10px;
+      border-radius: 12px;
       border: 1.5px dashed rgba(212, 175, 55, 0.65);
       background: rgba(212, 175, 55, 0.08);
       color: var(--gold-soft);
@@ -410,7 +428,7 @@
       flex-direction: column;
       align-items: center;
       justify-content: center;
-      gap: 6px;
+      gap: 4px;
       cursor: pointer;
       font-size: 11px;
     }
@@ -480,7 +498,6 @@
       color: var(--gold-soft);
     }
 
-    /* Galeri Bersama */
     .gallery-header {
       display: flex;
       justify-content: space-between;
@@ -517,7 +534,7 @@
       background: rgba(36, 5, 13, 0.84);
       color: var(--gold-soft);
       border: 1px solid rgba(212, 175, 55, 0.65);
-      border-radius: 50%;
+      border-radius: 10px;
       width: 34px; height: 34px;
       display: flex;
       align-items: center;
@@ -562,7 +579,7 @@
       justify-content: space-between;
       align-items: center;
       padding: 16px 18px;
-      background: linear-gradient(to bottom, rgba(0,0,0,0.7), transparent);
+      background: linear-gradient(to bottom, rgba(0,0,0,0.65), transparent);
       z-index: 10;
     }
 
@@ -573,7 +590,7 @@
       font-size: 12px;
       font-weight: 600;
       padding: 6px 13px;
-      border-radius: 20px;
+      border-radius: 12px;
     }
 
     .cam-viewport {
@@ -601,6 +618,47 @@
 
     #frameOverlay svg { width: 100%; height: 100%; display: block; }
 
+    /* Live Polaroid Overlay dengan Teks */
+    .live-polaroid {
+      position: absolute;
+      inset: 0;
+      border: 14px solid rgba(248, 244, 236, 0.96);
+      border-bottom: 112px solid rgba(248, 244, 236, 0.96);
+      box-sizing: border-box;
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-end;
+      align-items: center;
+    }
+
+    .live-polaroid-text {
+      position: absolute;
+      bottom: -96px;
+      left: 0; right: 0;
+      text-align: center;
+      line-height: 1.25;
+    }
+
+    .live-polaroid-text .lp-sub {
+      font-size: 9px;
+      letter-spacing: 3px;
+      color: #9a7624;
+      font-weight: 600;
+    }
+
+    .live-polaroid-text .lp-name {
+      font-family: 'Cinzel', serif;
+      font-size: 20px;
+      font-weight: 700;
+      color: #4a0e1c;
+    }
+
+    .live-polaroid-text .lp-date {
+      font-size: 10px;
+      letter-spacing: 2px;
+      color: #8b6b21;
+    }
+
     #flashEffect {
       position: absolute;
       inset: 0;
@@ -613,7 +671,7 @@
 
     .cam-bottom {
       background: linear-gradient(to top, rgba(20, 3, 8, 0.98) 70%, rgba(20, 3, 8, 0.78) 100%);
-      padding: 12px 16px 24px;
+      padding: 12px 16px 22px;
       z-index: 10;
     }
 
@@ -643,16 +701,15 @@
       display: flex;
       gap: 8px;
       overflow-x: auto;
-      padding-bottom: 4px;
-      margin-bottom: 12px;
+      padding-bottom: 2px;
       scrollbar-width: none;
     }
     .chip-scroll::-webkit-scrollbar { display: none; }
 
     .chip {
       flex-shrink: 0;
-      padding: 7px 13px;
-      border-radius: 999px;
+      padding: 7px 12px;
+      border-radius: 12px;
       font-size: 11px;
       font-weight: 500;
       background: rgba(20, 2, 7, 0.55);
@@ -673,10 +730,11 @@
       grid-template-columns: 1fr auto 1fr;
       align-items: center;
       gap: 12px;
+      margin-top: 10px;
     }
 
     .shutter-btn {
-      width: 68px; height: 68px;
+      width: 66px; height: 66px;
       border-radius: 50%;
       background: #fff;
       border: 4px solid var(--gold);
@@ -691,7 +749,7 @@
       color: #24050c;
       border: none;
       padding: 9px 15px;
-      border-radius: 999px;
+      border-radius: 12px;
       font-size: 12px;
       font-weight: 700;
       cursor: pointer;
@@ -722,7 +780,7 @@
       top: 50%;
       transform: translateY(-50%);
       width: 38px; height: 38px;
-      border-radius: 50%;
+      border-radius: 12px;
       background: rgba(36, 5, 13, 0.72);
       border: 1px solid rgba(212, 175, 55, 0.6);
       color: var(--gold-soft);
@@ -740,11 +798,10 @@
 </head>
 <body>
 
-  <!-- Background Global bg-ai-3.jpg -->
   <div class="page-bg"></div>
   <div class="page-vignette"></div>
 
-  <!-- COVER LAYAR PENUH (bg-ai-1.jpg - Lega Tanpa Kotak Kaku) -->
+  <!-- COVER 1 LAYAR TANPA SCROLL (bg-ai-1.jpg) -->
   <div id="coverScreen">
     <div class="cover-bg"></div>
     <div class="cover-overlay"></div>
@@ -756,19 +813,20 @@
     </div>
 
     <div class="cover-bottom">
+      <p class="cover-greeting">Terima kasih sudah hadir di hari bahagia kami. Pilih <strong>Ikuti Misi</strong> untuk tantangan foto seru, atau <strong>Abadikan Momen</strong> untuk berbagi bebas.</p>
       <input type="text" id="coverGuestName" placeholder="Tulis namamu di sini...">
-      <div class="cover-btns">
-        <button class="btn btn-gold btn-full" onclick="enterMissionMode()">
-          Ikuti Misi Seru
+      <div class="btn-group">
+        <button class="btn btn-gold" onclick="enterMissionMode()">
+          Ikuti Misi
         </button>
-        <button class="btn btn-outline btn-full" onclick="enterFreeMode()">
+        <button class="btn btn-outline" onclick="enterFreeMode()">
           Abadikan Momen
         </button>
       </div>
     </div>
   </div>
 
-  <!-- LAYAR MISI (bg-ai-3.jpg) -->
+  <!-- LAYAR MISI 1 LAYAR TANPA SCROLL (bg-ai-3.jpg) -->
   <div id="missionScreen">
     <div class="mission-bg"></div>
     <div class="mission-vignette"></div>
@@ -792,61 +850,63 @@
           <div class="mission-label">Misi Rahasia Kamu</div>
           <div id="missionCardText"></div>
         </div>
-        <div class="cover-btns">
-          <button class="btn btn-gold btn-full" onclick="document.getElementById('missionCameraInput').click()">
+        <div class="btn-group">
+          <button class="btn btn-gold" onclick="document.getElementById('missionCameraInput').click()">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
               <path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"></path>
               <circle cx="12" cy="13" r="4"></circle>
             </svg>
             Buka Kamera
           </button>
-          <button class="btn btn-outline btn-full" onclick="randomizeMission()">
+          <button class="btn btn-outline" onclick="randomizeMission()">
             Acak Misi
           </button>
         </div>
       </div>
 
-      <!-- Tahap 2: Pratinjau Polaroid + Fix Share Instan -->
+      <!-- Tahap 2: Pratinjau Polaroid 1 Layar -->
       <div id="missionPreviewBox">
         <div class="mission-canvas-wrap">
           <canvas id="missionCanvas"></canvas>
         </div>
 
-        <div id="missionFilterRow" class="chip-scroll">
-          <button class="chip active" data-mfilter="none" onclick="setMissionFilter('none')">Normal</button>
-          <button class="chip" data-mfilter="digicam" onclick="setMissionFilter('digicam')">Digicam Y2K CCD</button>
-          <button class="chip" data-mfilter="pop100" onclick="setMissionFilter('pop100')">POP ISO 100</button>
-          <button class="chip" data-mfilter="night800" onclick="setMissionFilter('night800')">Night ISO 800</button>
-          <button class="chip" data-mfilter="mono400" onclick="setMissionFilter('mono400')">Mono ISO 400</button>
-          <button class="chip" data-mfilter="moody" onclick="setMissionFilter('moody')">Moody Burgundy</button>
-        </div>
+        <div class="mission-controls">
+          <div id="missionFilterRow" class="chip-scroll">
+            <button class="chip active" data-mfilter="none" onclick="setMissionFilter('none')">Normal</button>
+            <button class="chip" data-mfilter="digicam" onclick="setMissionFilter('digicam')">Digicam Y2K</button>
+            <button class="chip" data-mfilter="pop100" onclick="setMissionFilter('pop100')">POP ISO 100</button>
+            <button class="chip" data-mfilter="night800" onclick="setMissionFilter('night800')">Night ISO 800</button>
+            <button class="chip" data-mfilter="mono400" onclick="setMissionFilter('mono400')">Mono ISO 400</button>
+            <button class="chip" data-mfilter="moody" onclick="setMissionFilter('moody')">Moody Burgundy</button>
+          </div>
 
-        <div id="missionStatus"></div>
+          <div id="missionStatus"></div>
 
-        <div class="cover-btns">
-          <button id="missionShareBtn" class="btn btn-gold btn-full" onclick="missionShareAndSave()">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-              <circle cx="18" cy="5" r="3"></circle>
-              <circle cx="6" cy="12" r="3"></circle>
-              <circle cx="18" cy="19" r="3"></circle>
-              <line x1="8.59" y1="13.51" x2="15.42" y2="17.49"></line>
-              <line x1="15.41" y1="6.51" x2="8.59" y2="10.49"></line>
-            </svg>
-            Bagikan &amp; Simpan
+          <div class="btn-group">
+            <button id="missionShareBtn" class="btn btn-gold" onclick="missionShareAndSave()">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="18" cy="5" r="3"></circle>
+                <circle cx="6" cy="12" r="3"></circle>
+                <circle cx="18" cy="19" r="3"></circle>
+                <line x1="8.59" y1="13.51" x2="15.42" y2="17.49"></line>
+                <line x1="15.41" y1="6.51" x2="8.59" y2="10.49"></line>
+              </svg>
+              Bagikan
+            </button>
+            <button class="btn btn-outline" onclick="document.getElementById('missionCameraInput').click()">
+              Ambil Ulang
+            </button>
+          </div>
+
+          <button class="mission-save-only" onclick="missionDownloadOnly()">
+            Simpan ke galeri saja
           </button>
-          <button class="btn btn-outline btn-full" onclick="document.getElementById('missionCameraInput').click()">
-            Ambil Ulang
-          </button>
         </div>
-
-        <button class="mission-save-only" onclick="missionDownloadOnly()">
-          Simpan ke galeri saja
-        </button>
       </div>
     </div>
   </div>
 
-  <!-- HALAMAN UTAMA (ABADIKAN MOMEN / MULTI-FOTO) -->
+  <!-- HALAMAN UTAMA (MODE ABADIKAN MOMEN) -->
   <div class="container">
     <header>
       <div class="header-top">
@@ -856,7 +916,7 @@
           </svg>
         </button>
         <div class="subtitle">The Wedding Of</div>
-        <div style="width:40px;"></div>
+        <div style="width:38px;"></div>
       </div>
       <h1>Hayyun &amp; Lilis</h1>
       <div id="activeGuestLabel" class="guest-tag">Tamu</div>
@@ -956,7 +1016,7 @@
 
       <div id="filterRow" class="chip-scroll">
         <button class="chip active" onclick="setCamFilter('none', this)">Normal</button>
-        <button class="chip" onclick="setCamFilter('digicam', this)">Digicam Y2K CCD</button>
+        <button class="chip" onclick="setCamFilter('digicam', this)">Digicam Y2K</button>
         <button class="chip" onclick="setCamFilter('pop100', this)">POP ISO 100</button>
         <button class="chip" onclick="setCamFilter('night800', this)">Night ISO 800</button>
         <button class="chip" onclick="setCamFilter('mono400', this)">Mono ISO 400</button>
@@ -988,7 +1048,7 @@
         </svg>
       </button>
       <div id="edCounter" class="cam-badge">Foto 1 / 1</div>
-      <div style="width:40px;"></div>
+      <div style="width:38px;"></div>
     </div>
 
     <div class="editor-stage" id="editorStage">
@@ -1013,7 +1073,7 @@
 
       <div id="edFilterRow" class="chip-scroll">
         <button class="chip" data-efilter="none" onclick="setEdFilter('none')">Normal</button>
-        <button class="chip" data-efilter="digicam" onclick="setEdFilter('digicam')">Digicam Y2K CCD</button>
+        <button class="chip" data-efilter="digicam" onclick="setEdFilter('digicam')">Digicam Y2K</button>
         <button class="chip" data-efilter="pop100" onclick="setEdFilter('pop100')">POP ISO 100</button>
         <button class="chip" data-efilter="night800" onclick="setEdFilter('night800')">Night ISO 800</button>
         <button class="chip" data-efilter="mono400" onclick="setEdFilter('mono400')">Mono ISO 400</button>
@@ -1027,7 +1087,7 @@
         <button class="chip" data-eframe="royal" onclick="setEdFrame('royal')">Royal Gold</button>
       </div>
 
-      <div class="btn-group">
+      <div class="btn-group" style="margin-top:10px;">
         <button class="btn btn-outline" onclick="closeEditor()">Tutup</button>
         <button class="btn btn-gold" onclick="saveAndCloseEditor()">Simpan</button>
       </div>
@@ -1149,7 +1209,7 @@
       document.getElementById("missionCardText").textContent = `"${currentMission}"`;
     }
 
-    // ====== OVERLAY SVG ======
+    // ====== OVERLAY SVG (Royal Gold sudah flawless tanpa blok gelap kaku) ======
     function getOverlaySVG(frameType, w = 900, h = 1200) {
       if (frameType === "minimal") {
         return `
@@ -1176,17 +1236,27 @@
         `;
         return `
         <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${w} ${h}" width="${w}" height="${h}">
-          <rect x="0" y="0" width="${w}" height="105" fill="rgba(26,4,9,0.36)"/>
-          <rect x="0" y="${h - 135}" width="${w}" height="135" fill="rgba(26,4,9,0.68)"/>
+          <defs>
+            <linearGradient id="royalTopGrad" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stop-color="#1a0409" stop-opacity="0.62"/>
+              <stop offset="100%" stop-color="#1a0409" stop-opacity="0"/>
+            </linearGradient>
+            <linearGradient id="royalBotGrad" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stop-color="#1a0409" stop-opacity="0"/>
+              <stop offset="100%" stop-color="#1a0409" stop-opacity="0.78"/>
+            </linearGradient>
+          </defs>
+          <rect x="0" y="0" width="${w}" height="${h * 0.16}" fill="url(#royalTopGrad)"/>
+          <rect x="0" y="${h * 0.78}" width="${w}" height="${h * 0.22}" fill="url(#royalBotGrad)"/>
           <rect x="${m}" y="${m}" width="${w - m*2}" height="${h - m*2}" fill="none" stroke="#d4af37" stroke-width="2.5"/>
           <rect x="${m2}" y="${m2}" width="${w - m2*2}" height="${h - m2*2}" fill="none" stroke="#f0d78c" stroke-width="1" stroke-opacity="0.75"/>
           <g transform="translate(${m2}, ${m2})">${corner}</g>
           <g transform="translate(${w - m2}, ${m2}) scale(-1,1)">${corner}</g>
           <g transform="translate(${m2}, ${h - m2}) scale(1,-1)">${corner}</g>
           <g transform="translate(${w - m2}, ${h - m2}) scale(-1,-1)">${corner}</g>
-          <text x="${w/2}" y="82" text-anchor="middle" fill="#f0d78c" font-family="Plus Jakarta Sans, sans-serif" font-size="16" letter-spacing="8">THE WEDDING OF</text>
-          <text x="${w/2}" y="${h - 70}" text-anchor="middle" fill="#fdf8f2" font-family="Cinzel, serif" font-size="44" font-weight="600" letter-spacing="2.5">Hayyun &amp; Lilis</text>
-          <text x="${w/2}" y="${h - 42}" text-anchor="middle" fill="#f0d78c" font-family="Plus Jakarta Sans, sans-serif" font-size="17" letter-spacing="6">27 · 12 · 2026</text>
+          <text x="${w/2}" y="92" text-anchor="middle" fill="#f0d78c" font-family="Plus Jakarta Sans, sans-serif" font-size="16" letter-spacing="8">THE WEDDING OF</text>
+          <text x="${w/2}" y="${h - 102}" text-anchor="middle" fill="#fdf8f2" font-family="Cinzel, serif" font-size="44" font-weight="600" letter-spacing="2.5">Hayyun &amp; Lilis</text>
+          <text x="${w/2}" y="${h - 68}" text-anchor="middle" fill="#f0d78c" font-family="Plus Jakarta Sans, sans-serif" font-size="17" letter-spacing="6">27 · 12 · 2026</text>
         </svg>`;
       }
       return "";
@@ -1207,7 +1277,6 @@
       return lines.slice(0, 2);
     }
 
-    // Polaroid DI LUAR foto (anti-kepotong) dengan "THE WEDDING OF"
     async function renderComposite(imgEl, filterKey, frameKey, targetCanvas, scale = 1, missionText = "") {
       const vw = imgEl.naturalWidth || imgEl.width;
       const vh = imgEl.naturalHeight || imgEl.height;
@@ -1311,7 +1380,6 @@
       });
     }
 
-    // Siapkan File Polaroid Resolusi Penuh di Awal agar navigator.share() Instan
     async function prepareMissionOutput() {
       if (!missionBaseImg) return;
       await renderComposite(missionBaseImg, missionFilterKey, "polaroid", document.getElementById("missionCanvas"), 0.55, currentMission);
@@ -1355,13 +1423,11 @@
       await prepareMissionOutput();
     }
 
-    // FIX BUG: Upload di latar belakang, panggil navigator.share() LANGSUNG di klik pengguna!
     function missionShareAndSave() {
       if (!missionPreparedDataUrl) return;
       const statusEl = document.getElementById("missionStatus");
       statusEl.textContent = "Menyimpan ke album bersama...";
 
-      // 1. Upload ke Google Drive di latar belakang (TANPA await)
       fetch(SCRIPT_URL, {
         method: "POST",
         body: JSON.stringify({
@@ -1374,7 +1440,6 @@
         loadGallery();
       }).catch(() => {});
 
-      // 2. Panggil menu Share bawaan HP detik itu juga!
       if (missionPreparedFile && navigator.canShare && navigator.canShare({ files: [missionPreparedFile] })) {
         navigator.share({
           files: [missionPreparedFile],
@@ -1477,8 +1542,17 @@
     function updateCamFrameOverlay() {
       const overlay = document.getElementById("frameOverlay");
       if (camFrameKey === "polaroid") {
-        overlay.innerHTML = `<div style="border:10px solid rgba(248,244,236,0.92); border-bottom-width:44px; width:100%; height:100%; box-sizing:border-box;"></div>`;
-      } else overlay.innerHTML = getOverlaySVG(camFrameKey, 900, 1200);
+        overlay.innerHTML = `
+          <div class="live-polaroid">
+            <div class="live-polaroid-text">
+              <div class="lp-sub">THE WEDDING OF</div>
+              <div class="lp-name">Hayyun &amp; Lilis</div>
+              <div class="lp-date">27 · 12 · 2026</div>
+            </div>
+          </div>`;
+      } else {
+        overlay.innerHTML = getOverlaySVG(camFrameKey, 900, 1200);
+      }
     }
 
     function updateCamCounter() {

@@ -1,0 +1,345 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Standing Banner — Hayyun &amp; Lilis</title>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700&family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --burgundy-dark: #1d030a;
+      --burgundy: #4a0e1c;
+      --gold: #d4af37;
+      --gold-soft: #f0d78c;
+      --cream: #fdf8f2;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      background: #120206;
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      padding: 16px;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+    }
+
+    /* Proporsi Standing Banner / X-Banner 60 x 160 cm */
+    .banner {
+      position: relative;
+      width: 100%;
+      max-width: 420px;
+      aspect-ratio: 60 / 160;
+      background: var(--burgundy-dark);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      align-items: center;
+      padding: 66px 34px 58px;
+      text-align: center;
+      color: var(--cream);
+      box-shadow: 0 24px 60px rgba(0,0,0,0.75);
+    }
+
+    /* Background AI-1 disamarkan agar elegan & tidak terlalu mencolok */
+    .banner-bg {
+      position: absolute;
+      inset: -20px;
+      background: url('bg-ai-1.jpg') center top / cover no-repeat;
+      filter: blur(4px) brightness(0.46) saturate(0.88);
+      transform: scale(1.06);
+      z-index: 0;
+    }
+
+    .banner-overlay {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(
+        180deg,
+        rgba(29, 3, 10, 0.90) 0%,
+        rgba(29, 3, 10, 0.44) 30%,
+        rgba(29, 3, 10, 0.68) 62%,
+        rgba(20, 2, 7, 0.96) 100%
+      );
+      z-index: 1;
+    }
+
+    /* Bingkai & Ornamen SVG Khas Kajang + Lily */
+    .frame-svg {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      z-index: 2;
+      pointer-events: none;
+    }
+
+    .content {
+      position: relative;
+      z-index: 3;
+      width: 100%;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    /* Header Pengantin */
+    .kicker {
+      font-size: 10.5px;
+      letter-spacing: 5px;
+      text-transform: uppercase;
+      color: var(--gold-soft);
+      margin-bottom: 10px;
+    }
+
+    .names {
+      font-family: 'Cinzel', serif;
+      font-size: 39px;
+      font-weight: 700;
+      line-height: 1.12;
+      color: var(--gold);
+      letter-spacing: 2px;
+      text-shadow: 0 4px 18px rgba(0,0,0,0.65);
+    }
+
+    .amp {
+      display: block;
+      font-family: 'Cormorant Garamond', serif;
+      font-style: italic;
+      font-size: 30px;
+      font-weight: 500;
+      color: var(--gold-soft);
+      margin: -2px 0;
+    }
+
+    .date-row {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-top: 12px;
+      font-size: 12px;
+      letter-spacing: 3.5px;
+      color: rgba(253, 248, 242, 0.92);
+    }
+
+    .date-line {
+      width: 24px;
+      height: 1px;
+      background: var(--gold);
+      opacity: 0.7;
+    }
+
+    .location {
+      font-size: 10px;
+      letter-spacing: 2.5px;
+      text-transform: uppercase;
+      color: rgba(240, 215, 140, 0.78);
+      margin-top: 6px;
+    }
+
+    /* Divider dengan SVG Lily kecil */
+    .ornament-divider {
+      width: 150px;
+      height: 24px;
+      margin: 18px 0 16px;
+    }
+
+    /* Writing Puitis */
+    .poetic-quote {
+      font-family: 'Cormorant Garamond', serif;
+      font-style: italic;
+      font-size: 18px;
+      line-height: 1.4;
+      color: var(--gold-soft);
+      max-width: 280px;
+      margin-bottom: 12px;
+    }
+
+    .headline {
+      font-family: 'Cinzel', serif;
+      font-size: 20px;
+      font-weight: 600;
+      color: var(--cream);
+      letter-spacing: 1.2px;
+      margin-bottom: 6px;
+    }
+
+    .desc {
+      font-size: 12.2px;
+      line-height: 1.58;
+      color: rgba(253, 248, 242, 0.85);
+      max-width: 270px;
+    }
+
+    /* Kotak QR Code dengan aksen bingkai emas */
+    .qr-frame {
+      position: relative;
+      margin: 22px 0 18px;
+      padding: 13px;
+      background: #fdf8f2;
+      border: 2.5px solid var(--gold);
+      border-radius: 18px;
+      box-shadow: 0 14px 36px rgba(0,0,0,0.6), 0 0 0 5px rgba(212, 175, 55, 0.14);
+    }
+
+    .qr-frame img {
+      display: block;
+      width: 188px;
+      height: 188px;
+    }
+
+    .scan-label {
+      font-family: 'Cinzel', serif;
+      font-size: 15px;
+      font-weight: 700;
+      letter-spacing: 3.5px;
+      color: var(--gold);
+      margin-bottom: 8px;
+    }
+
+    .steps {
+      font-size: 11.8px;
+      line-height: 1.72;
+      color: rgba(253, 248, 242, 0.9);
+    }
+
+    .steps strong {
+      color: var(--gold-soft);
+      font-weight: 600;
+    }
+
+    /* Footer */
+    .url-pill {
+      font-size: 9.8px;
+      letter-spacing: 0.5px;
+      color: var(--gold-soft);
+      border: 1px solid rgba(212, 175, 55, 0.55);
+      background: rgba(20, 2, 7, 0.68);
+      padding: 7px 14px;
+      border-radius: 99px;
+    }
+
+    .footer-note {
+      font-family: 'Cormorant Garamond', serif;
+      font-style: italic;
+      font-size: 15px;
+      letter-spacing: 0.8px;
+      color: rgba(253, 248, 242, 0.78);
+      margin-top: 12px;
+    }
+
+    /* Mode Cetak / Save as PDF Tajam 60 x 160 cm */
+    @media print {
+      body { background: none; padding: 0; }
+      .banner {
+        max-width: none;
+        width: 60cm;
+        height: 160cm;
+        box-shadow: none;
+      }
+      @page {
+        size: 60cm 160cm;
+        margin: 0;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="banner">
+    <div class="banner-bg"></div>
+    <div class="banner-overlay"></div>
+
+    <!-- Ornamen SVG: Bingkai Ganda, Pita Tenun Kajang & Aksen Sudut -->
+    <svg class="frame-svg" viewBox="0 0 600 1600" preserveAspectRatio="none">
+      <!-- Bingkai Luar & Dalam -->
+      <rect x="20" y="20" width="560" height="1560" fill="none" stroke="#d4af37" stroke-width="3"/>
+      <rect x="34" y="34" width="532" height="1532" fill="none" stroke="#f0d78c" stroke-width="1.2" stroke-opacity="0.72"/>
+
+      <!-- Pita Motif Geometris Tenun Kajang (Atas) -->
+      <g stroke="#d4af37" stroke-width="1.8" fill="none" opacity="0.9">
+        <path d="M52,62 L77,46 L102,62 L127,46 L152,62 L177,46 L202,62 L227,46 L252,62 L277,46 L300,62 L323,46 L348,62 L373,46 L398,62 L423,46 L448,62 L473,46 L498,62 L523,46 L548,62"/>
+        <polygon points="300,68 308,76 300,84 292,76" fill="#d4af37"/>
+      </g>
+
+      <!-- Pita Motif Geometris Tenun Kajang (Bawah) -->
+      <g stroke="#d4af37" stroke-width="1.8" fill="none" opacity="0.9">
+        <path d="M52,1538 L77,1554 L102,1538 L127,1554 L152,1538 L177,1554 L202,1538 L227,1554 L252,1538 L277,1554 L300,1538 L323,1554 L348,1538 L373,1554 L398,1538 L423,1554 L448,1538 L473,1554 L498,1538 L523,1554 L548,1538"/>
+        <polygon points="300,1516 308,1524 300,1532 292,1524" fill="#d4af37"/>
+      </g>
+
+      <!-- Ornamen Sudut Melengkung Emas -->
+      <g stroke="#f0d78c" stroke-width="2" fill="none">
+        <path d="M34,116 C64,116 80,100 80,70"/>
+        <path d="M566,116 C536,116 520,100 520,70"/>
+        <path d="M34,1484 C64,1484 80,1500 80,1530"/>
+        <path d="M566,1484 C536,1484 520,1500 520,1530"/>
+      </g>
+      <circle cx="48" cy="48" r="3" fill="#d4af37"/>
+      <circle cx="552" cy="48" r="3" fill="#d4af37"/>
+      <circle cx="48" cy="1552" r="3" fill="#d4af37"/>
+      <circle cx="552" cy="1552" r="3" fill="#d4af37"/>
+    </svg>
+
+    <!-- Bagian Atas -->
+    <div class="content">
+      <div class="kicker">The Wedding Of</div>
+      <div class="names">
+        Hayyun
+        <span class="amp">&amp;</span>
+        Lilis
+      </div>
+      <div class="date-row">
+        <span class="date-line"></span>
+        <span>27 · 12 · 2026</span>
+        <span class="date-line"></span>
+      </div>
+      <div class="location">Salassae · Bulukumba</div>
+    </div>
+
+    <!-- Bagian Tengah: Quote + QR Code -->
+    <div class="content">
+      <!-- Divider SVG Aksen Lily Minimalis -->
+      <svg class="ornament-divider" viewBox="0 0 200 32" fill="none">
+        <line x1="8" y1="16" x2="78" y2="16" stroke="#d4af37" stroke-width="1.2" opacity="0.75"/>
+        <line x1="122" y1="16" x2="192" y2="16" stroke="#d4af37" stroke-width="1.2" opacity="0.75"/>
+        <path d="M100,4 C105,12 108,15 100,26 C92,15 95,12 100,4 Z" stroke="#f0d78c" stroke-width="1.4" fill="rgba(212,175,55,0.22)"/>
+        <path d="M100,14 C110,12 115,15 117,22 C109,22 103,19 100,14 Z" stroke="#d4af37" stroke-width="1.2" fill="none"/>
+        <path d="M100,14 C90,12 85,15 83,22 C91,22 97,19 100,14 Z" stroke="#d4af37" stroke-width="1.2" fill="none"/>
+        <circle cx="100" cy="27" r="2" fill="#d4af37"/>
+      </svg>
+
+      <div class="poetic-quote">
+        “Setiap senyum yang kamu tangkap<br>adalah cerita yang kami simpan selamanya.”
+      </div>
+
+      <div class="headline">Kamera Tamu Digital</div>
+      <p class="desc">Bantu kami mengabadikan momen terbaik hari ini langsung dari kameramu.</p>
+
+      <div class="qr-frame">
+        <img
+          src="https://api.qrserver.com/v1/create-qr-code/?size=600x600&margin=1&color=4a0e1c&bgcolor=fdf8f2&data=https://nurhayyundahri-code.github.io/kamera-hayyun-lilis/"
+          alt="QR Code Kamera Pernikahan Hayyun & Lilis"
+        >
+      </div>
+
+      <div class="scan-label">SCAN DI SINI</div>
+      <div class="steps">
+        1. Arahkan kamera HP ke QR Code<br>
+        2. Pilih <strong>Ikuti Misi</strong> atau <strong>Abadikan Momen</strong><br>
+        3. Fotomu otomatis masuk ke album bersama
+      </div>
+    </div>
+
+    <!-- Bagian Bawah -->
+    <div class="content">
+      <div class="url-pill">nurhayyundahri-code.github.io/kamera-hayyun-lilis</div>
+      <div class="footer-note">Dari kamu, untuk kenangan kami</div>
+    </div>
+  </div>
+
+</body>
+</html>

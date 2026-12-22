@@ -1,0 +1,391 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>Kamera Momen — Hayyun & Lilis</title>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&family=Plus+Jakarta+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --burgundy-dark: #2c0710;
+      --burgundy: #4a0e1c;
+      --burgundy-light: #6b172a;
+      --gold: #d4af37;
+      --gold-soft: #f0d78c;
+      --cream: #fdf8f2;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      background: radial-gradient(circle at top, var(--burgundy-light), var(--burgundy-dark));
+      color: var(--cream);
+      min-height: 100vh;
+      padding: 24px 16px 60px;
+    }
+
+    .container {
+      max-width: 480px;
+      margin: 0 auto;
+    }
+
+    header {
+      text-align: center;
+      margin-bottom: 24px;
+    }
+
+    .subtitle {
+      font-size: 11px;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      color: var(--gold-soft);
+      margin-bottom: 6px;
+    }
+
+    h1 {
+      font-family: 'Cinzel', serif;
+      font-size: 26px;
+      color: var(--gold);
+      margin-bottom: 6px;
+    }
+
+    .desc {
+      font-size: 13px;
+      color: rgba(253, 248, 242, 0.85);
+      line-height: 1.5;
+    }
+
+    .card {
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid rgba(212, 175, 55, 0.35);
+      border-radius: 20px;
+      padding: 22px 18px;
+      backdrop-filter: blur(8px);
+      margin-bottom: 28px;
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.3);
+    }
+
+    label {
+      display: block;
+      font-size: 12px;
+      color: var(--gold-soft);
+      margin-bottom: 6px;
+      font-weight: 500;
+    }
+
+    input[type="text"] {
+      width: 100%;
+      padding: 12px 14px;
+      border-radius: 12px;
+      border: 1px solid rgba(212, 175, 55, 0.4);
+      background: rgba(0, 0, 0, 0.25);
+      color: var(--cream);
+      font-size: 14px;
+      margin-bottom: 16px;
+      outline: none;
+    }
+
+    input[type="text"]::placeholder {
+      color: rgba(253, 248, 242, 0.45);
+    }
+
+    .btn-group {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin-bottom: 16px;
+    }
+
+    .btn {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      padding: 13px 12px;
+      border-radius: 12px;
+      font-size: 13px;
+      font-weight: 600;
+      border: none;
+      cursor: pointer;
+      transition: transform 0.15s ease, opacity 0.2s;
+      text-decoration: none;
+    }
+
+    .btn:active { transform: scale(0.97); }
+
+    .btn-gold {
+      background: linear-gradient(135deg, var(--gold), #b88e1f);
+      color: #24050c;
+    }
+
+    .btn-outline {
+      background: transparent;
+      color: var(--gold-soft);
+      border: 1px solid var(--gold);
+    }
+
+    .btn-full {
+      width: 100%;
+      padding: 14px;
+      font-size: 14px;
+    }
+
+    .btn:disabled {
+      opacity: 0.5;
+      cursor: not-allowed;
+    }
+
+    #previewBox {
+      display: none;
+      margin-bottom: 16px;
+      text-align: center;
+    }
+
+    #previewImg {
+      width: 100%;
+      max-height: 360px;
+      object-fit: cover;
+      border-radius: 14px;
+      border: 1px solid rgba(212, 175, 55, 0.5);
+    }
+
+    #statusText {
+      text-align: center;
+      font-size: 13px;
+      margin-top: 12px;
+      min-height: 18px;
+      color: var(--gold-soft);
+    }
+
+    .gallery-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 14px;
+    }
+
+    .gallery-header h2 {
+      font-family: 'Cinzel', serif;
+      font-size: 18px;
+      color: var(--gold);
+    }
+
+    .gallery-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
+    }
+
+    .photo-item {
+      position: relative;
+      border-radius: 12px;
+      overflow: hidden;
+      border: 1px solid rgba(212, 175, 55, 0.3);
+      background: rgba(0, 0, 0, 0.25);
+      aspect-ratio: 1 / 1;
+    }
+
+    .photo-item img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .dl-btn {
+      position: absolute;
+      bottom: 6px;
+      right: 6px;
+      background: rgba(44, 7, 16, 0.85);
+      color: var(--gold-soft);
+      border: 1px solid var(--gold);
+      border-radius: 8px;
+      padding: 4px 8px;
+      font-size: 11px;
+      text-decoration: none;
+    }
+
+    .empty-msg {
+      grid-column: 1 / -1;
+      text-align: center;
+      font-size: 13px;
+      color: rgba(253, 248, 242, 0.65);
+      padding: 24px 0;
+    }
+
+    .drive-link {
+      display: block;
+      text-align: center;
+      margin-top: 18px;
+      font-size: 12px;
+      color: var(--gold-soft);
+      text-decoration: underline;
+    }
+
+    input[type="file"] { display: none; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <div class="subtitle">Digital Disposable Camera</div>
+      <h1>Hayyun & Lilis</h1>
+      <p class="desc">Abadikan momen serumu dari sudut pandangmu dan bagikan langsung ke album bersama kami!</p>
+    </header>
+
+    <div class="card">
+      <label for="guestName">Nama Kamu (Opsional)</label>
+      <input type="text" id="guestName" placeholder="Misal: Josh / Keluarga Bulukumba">
+
+      <div class="btn-group">
+        <button class="btn btn-gold" onclick="document.getElementById('cameraInput').click()">
+          📷 Ambil Foto
+        </button>
+        <button class="btn btn-outline" onclick="document.getElementById('galleryInput').click()">
+          🖼️ Pilih Galeri
+        </button>
+      </div>
+
+      <input type="file" id="cameraInput" accept="image/*" capture="environment">
+      <input type="file" id="galleryInput" accept="image/*">
+
+      <div id="previewBox">
+        <img id="previewImg" alt="Preview Foto">
+      </div>
+
+      <button id="uploadBtn" class="btn btn-gold btn-full" style="display:none;" onclick="uploadPhoto()">
+        ✨ Kirim Momen ke Album
+      </button>
+
+      <div id="statusText"></div>
+    </div>
+
+    <div class="gallery-header">
+      <h2>Galeri Bersama</h2>
+      <button class="btn btn-outline" style="padding:6px 10px; font-size:11px;" onclick="loadGallery()">↻ Muat Ulang</button>
+    </div>
+
+    <div id="galleryGrid" class="gallery-grid">
+      <div class="empty-msg">Memuat momen terbaru...</div>
+    </div>
+
+    <a id="driveFolderLink" class="drive-link" href="https://drive.google.com/drive/folders/13_jPj2w8GRQLMHBfnMFbTuIle5KeK9VX" target="_blank">
+      Buka Semua Foto di Google Drive →
+    </a>
+  </div>
+
+  <script>
+    const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbymvrvdBxQnOHAJqqF5_o7G90V4JH2PW95too7VYW5A8EVG3qV-5JsYdkOCtLRLfsdc5g/exec";
+    const DRIVE_FOLDER_URL = "https://drive.google.com/drive/folders/13_jPj2w8GRQLMHBfnMFbTuIle5KeK9VX";
+
+    let compressedBase64 = "";
+
+    document.getElementById("cameraInput").addEventListener("change", handleFile);
+    document.getElementById("galleryInput").addEventListener("change", handleFile);
+
+    function handleFile(e) {
+      const file = e.target.files[0];
+      if (!file) return;
+
+      const statusText = document.getElementById("statusText");
+      statusText.textContent = "Menyiapkan & mengompres foto...";
+
+      const reader = new FileReader();
+      reader.onload = function (event) {
+        const img = new Image();
+        img.onload = function () {
+          const canvas = document.createElement("canvas");
+          const MAX_WIDTH = 1280;
+          let width = img.width;
+          let height = img.height;
+
+          if (width > MAX_WIDTH) {
+            height *= MAX_WIDTH / width;
+            width = MAX_WIDTH;
+          }
+
+          canvas.width = width;
+          canvas.height = height;
+          const ctx = canvas.getContext("2d");
+          ctx.drawImage(img, 0, 0, width, height);
+
+          compressedBase64 = canvas.toDataURL("image/jpeg", 0.78);
+
+          document.getElementById("previewImg").src = compressedBase64;
+          document.getElementById("previewBox").style.display = "block";
+          document.getElementById("uploadBtn").style.display = "flex";
+          statusText.textContent = "Foto siap dikirim!";
+        };
+        img.src = event.target.result;
+      };
+      reader.readAsDataURL(file);
+    }
+
+    async function uploadPhoto() {
+      if (!compressedBase64) return;
+
+      const btn = document.getElementById("uploadBtn");
+      const statusText = document.getElementById("statusText");
+      const name = document.getElementById("guestName").value.trim() || "Tamu";
+
+      btn.disabled = true;
+      btn.textContent = "Mengirim...";
+      statusText.textContent = "Sedang mengunggah ke album bersama...";
+
+      try {
+        const response = await fetch(SCRIPT_URL, {
+          method: "POST",
+          body: JSON.stringify({
+            name: name,
+            mimeType: "image/jpeg",
+            image: compressedBase64
+          })
+        });
+
+        const res = await response.json();
+        if (res.status === "success") {
+          statusText.textContent = "✅ Berhasil! Terima kasih sudah berbagi momen.";
+          document.getElementById("previewBox").style.display = "none";
+          btn.style.display = "none";
+          compressedBase64 = "";
+          document.getElementById("cameraInput").value = "";
+          document.getElementById("galleryInput").value = "";
+          loadGallery();
+        } else {
+          throw new Error(res.message);
+        }
+      } catch (err) {
+        statusText.textContent = "❌ Gagal mengunggah. Coba lagi sebentar ya.";
+      } finally {
+        btn.disabled = false;
+        btn.textContent = "✨ Kirim Momen ke Album";
+      }
+    }
+
+    async function loadGallery() {
+      const grid = document.getElementById("galleryGrid");
+      try {
+        const res = await fetch(SCRIPT_URL);
+        const data = await res.json();
+
+        if (!data.photos || data.photos.length === 0) {
+          grid.innerHTML = `<div class="empty-msg">Belum ada foto. Jadilah yang pertama mengabadikan momen!</div>`;
+          return;
+        }
+
+        grid.innerHTML = data.photos.map(p => `
+          <div class="photo-item">
+            <img src="${p.url}" alt="${p.name}" loading="lazy">
+            <a class="dl-btn" href="${p.downloadUrl}" target="_blank">↓ Simpan</a>
+          </div>
+        `).join("");
+      } catch (err) {
+        grid.innerHTML = `<div class="empty-msg">Gagal memuat galeri. Klik Muat Ulang.</div>`;
+      }
+    }
+
+    loadGallery();
+  </script>
+</body>
+</html>

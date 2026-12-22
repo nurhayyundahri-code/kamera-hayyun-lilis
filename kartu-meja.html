@@ -1,0 +1,416 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Kartu QR Meja (3-in-1 A4 Landscape) — Hayyun &amp; Lilis</title>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&family=Cormorant+Garamond:ital,wght@0,600;1,500;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+  <style>
+    :root {
+      --burgundy-dark: #1d030a;
+      --burgundy: #4a0e1c;
+      --gold: #d4af37;
+      --gold-soft: #f0d78c;
+      --cream: #fdf8f2;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      background: #120206;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 18px;
+      padding: 18px 14px 36px;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+    }
+
+    .scroll-hint {
+      font-size: 11.5px;
+      color: rgba(240, 215, 140, 0.8);
+      text-align: center;
+    }
+
+    /* Wrapper agar bisa digeser di layar HP kecil tanpa merusak proporsi A4 Landscape */
+    .preview-scroll {
+      width: 100%;
+      overflow-x: auto;
+      display: flex;
+      justify-content: center;
+      padding: 4px 0;
+    }
+
+    /* Lembar A4 Landscape (297 x 210 mm -> rasio 297:210) */
+    .sheet {
+      width: 1040px;
+      height: 735px;
+      flex-shrink: 0;
+      background: #ffffff;
+      padding: 18px 18px;
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 16px;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.78);
+    }
+
+    /* Slot Kartu dengan Garis Putus-Putus Batas Gunting */
+    .cut-slot {
+      border: 1.5px dashed #8a6c27;
+      padding: 6px;
+      height: 100%;
+      display: flex;
+      position: relative;
+      background: #fdfbf7;
+    }
+
+    /* Kartu Potret */
+    .card {
+      position: relative;
+      flex: 1;
+      height: 100%;
+      background: var(--burgundy-dark);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      align-items: center;
+      padding: 34px 20px 28px;
+      text-align: center;
+      color: var(--cream);
+    }
+
+    .card-bg {
+      position: absolute;
+      inset: -16px;
+      background: url('bg-banner-1.jpg') center top / cover no-repeat;
+      filter: blur(7px) brightness(0.40) saturate(0.78) contrast(0.95);
+      transform: scale(1.08);
+      z-index: 0;
+    }
+
+    .card-overlay {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(
+        180deg,
+        rgba(29, 3, 10, 0.90) 0%,
+        rgba(29, 3, 10, 0.44) 30%,
+        rgba(29, 3, 10, 0.68) 65%,
+        rgba(20, 2, 7, 0.96) 100%
+      );
+      z-index: 1;
+    }
+
+    .frame-svg {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      z-index: 2;
+      pointer-events: none;
+    }
+
+    .content {
+      position: relative;
+      z-index: 3;
+      width: 100%;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    .kicker {
+      font-size: 8px;
+      letter-spacing: 3.5px;
+      text-transform: uppercase;
+      color: var(--gold-soft);
+      margin-bottom: 6px;
+    }
+
+    .names {
+      font-family: 'Cinzel', serif;
+      font-size: 26px;
+      font-weight: 700;
+      line-height: 1.1;
+      color: var(--gold);
+      letter-spacing: 1px;
+    }
+
+    .amp {
+      font-family: 'Cormorant Garamond', serif;
+      font-style: italic;
+      font-size: 21px;
+      color: var(--gold-soft);
+      margin: 0 3px;
+    }
+
+    .date {
+      font-size: 9px;
+      letter-spacing: 2.8px;
+      color: rgba(253, 248, 242, 0.9);
+      margin-top: 6px;
+    }
+
+    .ornament-divider {
+      width: 110px;
+      height: 18px;
+      margin: 12px 0 8px;
+    }
+
+    .headline {
+      font-family: 'Cinzel', serif;
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--cream);
+      letter-spacing: 0.8px;
+      margin-bottom: 5px;
+    }
+
+    .poetic {
+      font-family: 'Cormorant Garamond', serif;
+      font-style: italic;
+      font-size: 13.5px;
+      line-height: 1.32;
+      color: var(--gold-soft);
+      max-width: 220px;
+    }
+
+    .qr-frame {
+      margin: 18px 0 14px;
+      padding: 10px;
+      background: #fdf8f2;
+      border: 2px solid var(--gold);
+      border-radius: 14px;
+      box-shadow: 0 10px 24px rgba(0, 0, 0, 0.55), 0 0 0 4px rgba(212, 175, 55, 0.14);
+    }
+
+    .qr-frame img {
+      display: block;
+      width: 162px;
+      height: 162px;
+    }
+
+    .scan-label {
+      font-family: 'Cinzel', serif;
+      font-size: 12.5px;
+      font-weight: 700;
+      letter-spacing: 2.8px;
+      color: var(--gold);
+      margin-bottom: 6px;
+    }
+
+    .steps {
+      font-size: 9.8px;
+      line-height: 1.62;
+      color: rgba(253, 248, 242, 0.9);
+    }
+
+    .steps strong { color: var(--gold-soft); font-weight: 600; }
+
+    .url-pill {
+      font-size: 7.8px;
+      letter-spacing: 0.3px;
+      color: var(--gold-soft);
+      border: 1px solid rgba(212, 175, 55, 0.5);
+      background: rgba(20, 2, 7, 0.68);
+      padding: 5px 10px;
+      border-radius: 99px;
+    }
+
+    .footer-note {
+      font-family: 'Cormorant Garamond', serif;
+      font-style: italic;
+      font-size: 12px;
+      color: rgba(253, 248, 242, 0.78);
+      margin-top: 8px;
+    }
+
+    /* Area Tombol Save PDF */
+    .action-bar {
+      width: 100%;
+      max-width: 420px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      text-align: center;
+    }
+
+    .btn-save-pdf {
+      width: 100%;
+      padding: 14px 18px;
+      border-radius: 16px;
+      border: none;
+      background: linear-gradient(135deg, var(--gold), #b88e1f);
+      color: #24050c;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 14px;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.45);
+    }
+
+    .btn-save-pdf:active { transform: scale(0.97); }
+    .btn-save-pdf:disabled { opacity: 0.6; cursor: not-allowed; }
+
+    #pdfStatus {
+      font-size: 12px;
+      color: var(--gold-soft);
+      min-height: 16px;
+    }
+
+    @media print {
+      body { background: #fff; padding: 0; gap: 0; }
+      .scroll-hint, .action-bar { display: none; }
+      .preview-scroll { overflow: visible; padding: 0; }
+      .sheet {
+        width: 297mm;
+        height: 210mm;
+        box-shadow: none;
+      }
+      @page {
+        size: A4 landscape;
+        margin: 0;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="scroll-hint">Geser ke samping untuk melihat ke-3 kartu pada lembar A4 Landscape</div>
+
+  <div class="preview-scroll">
+    <div id="sheetCapture" class="sheet"></div>
+  </div>
+
+  <div class="action-bar">
+    <button id="savePdfBtn" class="btn-save-pdf" onclick="saveCardsAsPDF()">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="18" height="18" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+        <polyline points="7 10 12 15 17 10"></polyline>
+        <line x1="12" y1="15" x2="12" y2="3"></line>
+      </svg>
+      Simpan PDF (A4 Landscape · 3 Kartu)
+    </button>
+    <div id="pdfStatus"></div>
+  </div>
+
+  <script>
+    const cardHTML = `
+      <div class="cut-slot">
+        <div class="card">
+          <div class="card-bg"></div>
+          <div class="card-overlay"></div>
+
+          <svg class="frame-svg" viewBox="0 0 320 680" preserveAspectRatio="none">
+            <defs>
+              <linearGradient id="goldGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+                <stop offset="0%" stop-color="#a88022"/>
+                <stop offset="30%" stop-color="#f5df98"/>
+                <stop offset="50%" stop-color="#d4af37"/>
+                <stop offset="70%" stop-color="#f5df98"/>
+                <stop offset="100%" stop-color="#a88022"/>
+              </linearGradient>
+            </defs>
+            <rect x="10" y="10" width="300" height="660" fill="none" stroke="url(#goldGrad)" stroke-width="1.8"/>
+            <rect x="17" y="17" width="286" height="646" fill="none" stroke="#f0d78c" stroke-width="0.9" stroke-opacity="0.65"/>
+            <!-- Sudut Filigree -->
+            <path d="M17,44 C32,44 40,36 40,21" fill="none" stroke="#f0d78c" stroke-width="1.3"/>
+            <path d="M303,44 C288,44 280,36 280,21" fill="none" stroke="#f0d78c" stroke-width="1.3"/>
+            <path d="M17,636 C32,636 40,644 40,659" fill="none" stroke="#f0d78c" stroke-width="1.3"/>
+            <path d="M303,636 C288,636 280,644 280,659" fill="none" stroke="#f0d78c" stroke-width="1.3"/>
+            <!-- Berlian Atas & Bawah -->
+            <polygon points="160,22 166,28 160,34 154,28" fill="#d4af37"/>
+            <polygon points="160,646 166,652 160,658 154,652" fill="#d4af37"/>
+          </svg>
+
+          <div class="content">
+            <div class="kicker">The Wedding Of</div>
+            <div class="names">Hayyun<span class="amp">&amp;</span>Lilis</div>
+            <div class="date">27 · 12 · 2026</div>
+          </div>
+
+          <div class="content">
+            <svg class="ornament-divider" viewBox="0 0 160 24" fill="none">
+              <line x1="6" y1="12" x2="62" y2="12" stroke="#d4af37" stroke-width="1" opacity="0.75"/>
+              <line x1="98" y1="12" x2="154" y2="12" stroke="#d4af37" stroke-width="1" opacity="0.75"/>
+              <path d="M80,2 C84,9 86,12 80,20 C74,12 76,9 80,2 Z" stroke="#f0d78c" stroke-width="1.2" fill="rgba(212,175,55,0.22)"/>
+              <circle cx="80" cy="21" r="1.5" fill="#d4af37"/>
+            </svg>
+            <div class="headline">Kamera Tamu Digital</div>
+            <div class="poetic">“Abadikan senyum terbaikmu hari ini bersama kami.”</div>
+
+            <div class="qr-frame">
+              <img
+                crossorigin="anonymous"
+                src="https://api.qrserver.com/v1/create-qr-code/?size=600x600&margin=1&color=4a0e1c&bgcolor=fdf8f2&data=https://nurhayyundahri-code.github.io/kamera-hayyun-lilis/"
+                alt="QR Code Kamera Pernikahan Hayyun & Lilis"
+              >
+            </div>
+
+            <div class="scan-label">SCAN DI SINI</div>
+            <div class="steps">
+              1. Arahkan kamera HP ke QR<br>
+              2. Pilih <strong>Ikuti Misi</strong> / <strong>Abadikan Momen</strong><br>
+              3. Otomatis masuk ke album bersama
+            </div>
+          </div>
+
+          <div class="content">
+            <div class="url-pill">kamera-hayyun-lilis</div>
+            <div class="footer-note">Dari kamu, untuk kenangan kami</div>
+          </div>
+        </div>
+      </div>
+    `;
+
+    // Cetak 3 kartu potret berdampingan
+    document.getElementById("sheetCapture").innerHTML = cardHTML + cardHTML + cardHTML;
+
+    async function saveCardsAsPDF() {
+      const btn = document.getElementById("savePdfBtn");
+      const status = document.getElementById("pdfStatus");
+      const el = document.getElementById("sheetCapture");
+
+      btn.disabled = true;
+      status.textContent = "Menyiapkan PDF A4 Landscape (3 Kartu)...";
+
+      try {
+        await document.fonts.ready;
+        const canvas = await html2canvas(el, {
+          scale: 3,
+          useCORS: true,
+          allowTaint: false,
+          backgroundColor: "#ffffff",
+          logging: false
+        });
+
+        const imgData = canvas.toDataURL("image/jpeg", 0.95);
+        const { jsPDF } = window.jspdf;
+        // A4 Landscape: 297 x 210 mm
+        const pdf = new jsPDF({
+          orientation: "landscape",
+          unit: "mm",
+          format: "a4"
+        });
+
+        pdf.addImage(imgData, "JPEG", 0, 0, 297, 210);
+        pdf.save("Kartu-QR-Meja-Hayyun-Lilis-A4.pdf");
+        status.textContent = "Berhasil! PDF A4 Landscape (3 kartu) sudah tersimpan di HP.";
+      } catch (err) {
+        status.textContent = "Gagal membuat PDF. Pastikan internet aktif lalu coba lagi.";
+      } finally {
+        btn.disabled = false;
+      }
+    }
+  </script>
+</body>
+</html>

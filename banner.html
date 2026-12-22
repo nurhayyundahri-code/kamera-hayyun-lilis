@@ -5,6 +5,8 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Standing Banner — Hayyun &amp; Lilis</title>
   <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700&family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
   <style>
     :root {
       --burgundy-dark: #1d030a;
@@ -20,9 +22,11 @@
       background: #120206;
       min-height: 100vh;
       display: flex;
+      flex-direction: column;
       justify-content: center;
       align-items: center;
-      padding: 16px;
+      gap: 18px;
+      padding: 16px 16px 36px;
       font-family: 'Plus Jakarta Sans', sans-serif;
     }
 
@@ -86,7 +90,6 @@
       align-items: center;
     }
 
-    /* Header Pengantin */
     .kicker {
       font-size: 10.5px;
       letter-spacing: 5px;
@@ -140,14 +143,12 @@
       margin-top: 6px;
     }
 
-    /* Divider dengan SVG Lily kecil */
     .ornament-divider {
       width: 150px;
       height: 24px;
       margin: 18px 0 16px;
     }
 
-    /* Writing Puitis */
     .poetic-quote {
       font-family: 'Cormorant Garamond', serif;
       font-style: italic;
@@ -174,7 +175,6 @@
       max-width: 270px;
     }
 
-    /* Kotak QR Code dengan aksen bingkai emas */
     .qr-frame {
       position: relative;
       margin: 22px 0 18px;
@@ -211,7 +211,6 @@
       font-weight: 600;
     }
 
-    /* Footer */
     .url-pill {
       font-size: 9.8px;
       letter-spacing: 0.5px;
@@ -231,9 +230,48 @@
       margin-top: 12px;
     }
 
-    /* Mode Cetak / Save as PDF Tajam 60 x 160 cm */
+    /* Area Tombol Save PDF */
+    .action-bar {
+      width: 100%;
+      max-width: 420px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      text-align: center;
+    }
+
+    .btn-save-pdf {
+      width: 100%;
+      padding: 14px 18px;
+      border-radius: 16px;
+      border: none;
+      background: linear-gradient(135deg, var(--gold), #b88e1f);
+      color: #24050c;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 14px;
+      font-weight: 700;
+      letter-spacing: 0.3px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      box-shadow: 0 8px 24px rgba(0,0,0,0.45);
+      transition: transform 0.15s ease, opacity 0.2s;
+    }
+
+    .btn-save-pdf:active { transform: scale(0.97); }
+    .btn-save-pdf:disabled { opacity: 0.6; cursor: not-allowed; }
+
+    #pdfStatus {
+      font-size: 12px;
+      color: var(--gold-soft);
+      min-height: 16px;
+    }
+
     @media print {
-      body { background: none; padding: 0; }
+      body { background: none; padding: 0; gap: 0; }
+      .action-bar { display: none; }
       .banner {
         max-width: none;
         width: 60cm;
@@ -249,7 +287,7 @@
 </head>
 <body>
 
-  <div class="banner">
+  <div id="bannerCapture" class="banner">
     <div class="banner-bg"></div>
     <div class="banner-overlay"></div>
 
@@ -263,18 +301,13 @@
           <stop offset="70%" stop-color="#f5df98"/>
           <stop offset="100%" stop-color="#a88022"/>
         </linearGradient>
-        <!-- Reusable Ornamen Mahkota / Sulur Atas -->
         <g id="crest">
-          <!-- Garis sayap halus -->
           <path d="M90,0 L215,0" stroke="url(#goldGrad)" stroke-width="1.2" opacity="0.7"/>
           <path d="M385,0 L510,0" stroke="url(#goldGrad)" stroke-width="1.2" opacity="0.7"/>
-          <!-- Sulur melengkung simetris -->
           <path d="M300,-20 C285,-4 265,6 240,0 C225,-4 220,-16 232,-20 C244,-24 252,-12 246,-4" fill="none" stroke="url(#goldGrad)" stroke-width="1.8" stroke-linecap="round"/>
           <path d="M300,-20 C315,-4 335,6 360,0 C375,-4 380,-16 368,-20 C356,-24 348,-12 354,-4" fill="none" stroke="url(#goldGrad)" stroke-width="1.8" stroke-linecap="round"/>
-          <!-- Lengkungan dalam -->
           <path d="M300,14 C272,14 256,4 240,12 C226,18 214,10 202,4" fill="none" stroke="#f0d78c" stroke-width="1.1" opacity="0.8"/>
           <path d="M300,14 C328,14 344,4 360,12 C374,18 386,10 398,4" fill="none" stroke="#f0d78c" stroke-width="1.1" opacity="0.8"/>
-          <!-- Berlian tengah & aksen titik -->
           <polygon points="300,-26 309,-10 300,6 291,-10" fill="none" stroke="url(#goldGrad)" stroke-width="1.8"/>
           <polygon points="300,-18 304,-10 300,-2 296,-10" fill="#d4af37"/>
           <circle cx="272" cy="-6" r="2.2" fill="#f0d78c"/>
@@ -282,7 +315,6 @@
           <circle cx="202" cy="4" r="1.8" fill="#d4af37"/>
           <circle cx="398" cy="4" r="1.8" fill="#d4af37"/>
         </g>
-        <!-- Reusable Ornamen Sudut Filigree -->
         <g id="corner">
           <path d="M0,0 L74,0 C60,0 50,10 50,24 C50,36 40,46 28,46 C18,46 12,40 12,32 C12,24 18,18 26,18" fill="none" stroke="url(#goldGrad)" stroke-width="1.6"/>
           <path d="M0,0 L0,74 C0,60 10,50 24,50" fill="none" stroke="url(#goldGrad)" stroke-width="1.6"/>
@@ -291,15 +323,12 @@
         </g>
       </defs>
 
-      <!-- Bingkai Luar & Dalam -->
       <rect x="20" y="20" width="560" height="1560" fill="none" stroke="url(#goldGrad)" stroke-width="2.5"/>
       <rect x="34" y="34" width="532" height="1532" fill="none" stroke="#f0d78c" stroke-width="1" stroke-opacity="0.65"/>
 
-      <!-- Ornamen Crest Atas & Bawah -->
       <use href="#crest" transform="translate(0, 76)"/>
       <use href="#crest" transform="translate(0, 1524) scale(1, -1)"/>
 
-      <!-- 4 Sudut Filigree -->
       <use href="#corner" transform="translate(34, 34)"/>
       <use href="#corner" transform="translate(566, 34) scale(-1, 1)"/>
       <use href="#corner" transform="translate(34, 1566) scale(1, -1)"/>
@@ -324,7 +353,6 @@
 
     <!-- Bagian Tengah: Quote + QR Code -->
     <div class="content">
-      <!-- Divider SVG Aksen Lily Minimalis -->
       <svg class="ornament-divider" viewBox="0 0 200 32" fill="none">
         <line x1="8" y1="16" x2="78" y2="16" stroke="#d4af37" stroke-width="1.2" opacity="0.75"/>
         <line x1="122" y1="16" x2="192" y2="16" stroke="#d4af37" stroke-width="1.2" opacity="0.75"/>
@@ -343,6 +371,7 @@
 
       <div class="qr-frame">
         <img
+          crossorigin="anonymous"
           src="https://api.qrserver.com/v1/create-qr-code/?size=600x600&margin=1&color=4a0e1c&bgcolor=fdf8f2&data=https://nurhayyundahri-code.github.io/kamera-hayyun-lilis/"
           alt="QR Code Kamera Pernikahan Hayyun & Lilis"
         >
@@ -363,5 +392,56 @@
     </div>
   </div>
 
+  <!-- Tombol Save as PDF Ukuran 60 x 160 cm -->
+  <div class="action-bar">
+    <button id="savePdfBtn" class="btn-save-pdf" onclick="saveBannerAsPDF()">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="18" height="18" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+        <polyline points="7 10 12 15 17 10"></polyline>
+        <line x1="12" y1="15" x2="12" y2="3"></line>
+      </svg>
+      Simpan PDF (60 × 160 cm)
+    </button>
+    <div id="pdfStatus"></div>
+  </div>
+
+  <script>
+    async function saveBannerAsPDF() {
+      const btn = document.getElementById("savePdfBtn");
+      const status = document.getElementById("pdfStatus");
+      const el = document.getElementById("bannerCapture");
+
+      btn.disabled = true;
+      status.textContent = "Menyiapkan PDF resolusi tinggi (60 × 160 cm)...";
+
+      try {
+        await document.fonts.ready;
+        const canvas = await html2canvas(el, {
+          scale: 4,
+          useCORS: true,
+          allowTaint: false,
+          backgroundColor: "#1d030a",
+          logging: false
+        });
+
+        const imgData = canvas.toDataURL("image/jpeg", 0.95);
+        const { jsPDF } = window.jspdf;
+        // Ukuran tepat 600 x 1600 mm (60 x 160 cm)
+        const pdf = new jsPDF({
+          orientation: "portrait",
+          unit: "mm",
+          format: [600, 1600]
+        });
+
+        pdf.addImage(imgData, "JPEG", 0, 0, 600, 1600);
+        pdf.save("Standing-Banner-Hayyun-Lilis-60x160cm.pdf");
+        status.textContent = "Berhasil! PDF 60 × 160 cm sudah tersimpan di HP.";
+      } catch (err) {
+        status.textContent = "Gagal membuat PDF. Pastikan internet aktif lalu coba lagi.";
+      } finally {
+        btn.disabled = false;
+      }
+    }
+  </script>
 </body>
 </html>

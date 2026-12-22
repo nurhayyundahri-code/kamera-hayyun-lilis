@@ -22,7 +22,7 @@
       background: radial-gradient(circle at top, var(--burgundy-light), var(--burgundy-dark));
       color: var(--cream);
       min-height: 100vh;
-      padding: 24px 16px 60px;
+      padding: 28px 16px 64px;
     }
 
     .container {
@@ -32,7 +32,7 @@
 
     header {
       text-align: center;
-      margin-bottom: 24px;
+      margin-bottom: 26px;
     }
 
     .subtitle {
@@ -45,71 +45,84 @@
 
     h1 {
       font-family: 'Cinzel', serif;
-      font-size: 26px;
+      font-size: 27px;
       color: var(--gold);
-      margin-bottom: 6px;
+      margin-bottom: 8px;
+      letter-spacing: 0.5px;
     }
 
     .desc {
       font-size: 13px;
       color: rgba(253, 248, 242, 0.85);
-      line-height: 1.5;
+      line-height: 1.55;
     }
 
     .card {
-      background: rgba(255, 255, 255, 0.06);
-      border: 1px solid rgba(212, 175, 55, 0.35);
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid rgba(212, 175, 55, 0.32);
       border-radius: 20px;
       padding: 22px 18px;
-      backdrop-filter: blur(8px);
-      margin-bottom: 28px;
-      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.3);
+      backdrop-filter: blur(10px);
+      margin-bottom: 30px;
+      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.35);
     }
 
     label {
       display: block;
       font-size: 12px;
       color: var(--gold-soft);
-      margin-bottom: 6px;
+      margin-bottom: 7px;
       font-weight: 500;
+      letter-spacing: 0.3px;
     }
 
     input[type="text"] {
       width: 100%;
       padding: 12px 14px;
       border-radius: 12px;
-      border: 1px solid rgba(212, 175, 55, 0.4);
-      background: rgba(0, 0, 0, 0.25);
+      border: 1px solid rgba(212, 175, 55, 0.38);
+      background: rgba(0, 0, 0, 0.28);
       color: var(--cream);
       font-size: 14px;
       margin-bottom: 16px;
       outline: none;
+      transition: border-color 0.2s;
+    }
+
+    input[type="text"]:focus {
+      border-color: var(--gold);
     }
 
     input[type="text"]::placeholder {
-      color: rgba(253, 248, 242, 0.45);
+      color: rgba(253, 248, 242, 0.42);
     }
 
     .btn-group {
       display: grid;
       grid-template-columns: 1fr 1fr;
       gap: 10px;
-      margin-bottom: 16px;
+      margin-bottom: 14px;
     }
 
     .btn {
-      display: flex;
+      display: inline-flex;
       align-items: center;
       justify-content: center;
-      gap: 6px;
+      gap: 8px;
       padding: 13px 12px;
       border-radius: 12px;
       font-size: 13px;
       font-weight: 600;
       border: none;
       cursor: pointer;
-      transition: transform 0.15s ease, opacity 0.2s;
+      transition: transform 0.15s ease, opacity 0.2s, background 0.2s;
       text-decoration: none;
+    }
+
+    .btn svg {
+      width: 17px;
+      height: 17px;
+      flex-shrink: 0;
     }
 
     .btn:active { transform: scale(0.97); }
@@ -120,34 +133,92 @@
     }
 
     .btn-outline {
-      background: transparent;
+      background: rgba(0, 0, 0, 0.15);
       color: var(--gold-soft);
-      border: 1px solid var(--gold);
+      border: 1px solid rgba(212, 175, 55, 0.6);
     }
 
     .btn-full {
       width: 100%;
       padding: 14px;
       font-size: 14px;
+      margin-top: 6px;
     }
 
     .btn:disabled {
-      opacity: 0.5;
+      opacity: 0.55;
       cursor: not-allowed;
     }
 
-    #previewBox {
+    /* Antrean Multi-Foto */
+    #queueSection {
       display: none;
-      margin-bottom: 16px;
-      text-align: center;
+      margin-top: 16px;
+      padding-top: 16px;
+      border-top: 1px solid rgba(212, 175, 55, 0.2);
     }
 
-    #previewImg {
+    .queue-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 12px;
+      color: var(--gold-soft);
+      margin-bottom: 10px;
+    }
+
+    .queue-clear {
+      background: none;
+      border: none;
+      color: rgba(253, 248, 242, 0.65);
+      font-size: 12px;
+      cursor: pointer;
+      text-decoration: underline;
+    }
+
+    .queue-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+      margin-bottom: 14px;
+    }
+
+    .queue-item {
+      position: relative;
+      aspect-ratio: 1 / 1;
+      border-radius: 10px;
+      overflow: hidden;
+      border: 1px solid rgba(212, 175, 55, 0.45);
+      background: rgba(0, 0, 0, 0.3);
+    }
+
+    .queue-item img {
       width: 100%;
-      max-height: 360px;
+      height: 100%;
       object-fit: cover;
-      border-radius: 14px;
-      border: 1px solid rgba(212, 175, 55, 0.5);
+      display: block;
+    }
+
+    .remove-btn {
+      position: absolute;
+      top: 4px;
+      right: 4px;
+      width: 22px;
+      height: 22px;
+      border-radius: 50%;
+      background: rgba(44, 7, 16, 0.88);
+      border: 1px solid rgba(212, 175, 55, 0.7);
+      color: var(--cream);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      padding: 0;
+    }
+
+    .remove-btn svg {
+      width: 12px;
+      height: 12px;
     }
 
     #statusText {
@@ -156,6 +227,7 @@
       margin-top: 12px;
       min-height: 18px;
       color: var(--gold-soft);
+      line-height: 1.4;
     }
 
     .gallery-header {
@@ -167,22 +239,22 @@
 
     .gallery-header h2 {
       font-family: 'Cinzel', serif;
-      font-size: 18px;
+      font-size: 19px;
       color: var(--gold);
     }
 
     .gallery-grid {
       display: grid;
       grid-template-columns: repeat(2, 1fr);
-      gap: 10px;
+      gap: 12px;
     }
 
     .photo-item {
       position: relative;
-      border-radius: 12px;
+      border-radius: 14px;
       overflow: hidden;
-      border: 1px solid rgba(212, 175, 55, 0.3);
-      background: rgba(0, 0, 0, 0.25);
+      border: 1px solid rgba(212, 175, 55, 0.28);
+      background: rgba(0, 0, 0, 0.28);
       aspect-ratio: 1 / 1;
     }
 
@@ -195,15 +267,24 @@
 
     .dl-btn {
       position: absolute;
-      bottom: 6px;
-      right: 6px;
-      background: rgba(44, 7, 16, 0.85);
+      bottom: 8px;
+      right: 8px;
+      background: rgba(44, 7, 16, 0.82);
       color: var(--gold-soft);
-      border: 1px solid var(--gold);
-      border-radius: 8px;
-      padding: 4px 8px;
-      font-size: 11px;
+      border: 1px solid rgba(212, 175, 55, 0.65);
+      border-radius: 50%;
+      width: 34px;
+      height: 34px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
       text-decoration: none;
+      backdrop-filter: blur(4px);
+    }
+
+    .dl-btn svg {
+      width: 15px;
+      height: 15px;
     }
 
     .empty-msg {
@@ -211,16 +292,23 @@
       text-align: center;
       font-size: 13px;
       color: rgba(253, 248, 242, 0.65);
-      padding: 24px 0;
+      padding: 28px 0;
     }
 
     .drive-link {
-      display: block;
-      text-align: center;
-      margin-top: 18px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      margin-top: 22px;
       font-size: 12px;
       color: var(--gold-soft);
-      text-decoration: underline;
+      text-decoration: none;
+      border-bottom: 1px solid rgba(240, 215, 140, 0.4);
+      padding-bottom: 2px;
+      width: fit-content;
+      margin-left: auto;
+      margin-right: auto;
     }
 
     input[type="file"] { display: none; }
@@ -231,39 +319,66 @@
     <header>
       <div class="subtitle">Digital Disposable Camera</div>
       <h1>Hayyun & Lilis</h1>
-      <p class="desc">Abadikan momen serumu dari sudut pandangmu dan bagikan langsung ke album bersama kami!</p>
+      <p class="desc">Abadikan momen serumu dari sudut pandangmu. Ambil beberapa foto sekaligus, lalu kirim bersama ke album kami.</p>
     </header>
 
     <div class="card">
       <label for="guestName">Nama Kamu (Opsional)</label>
-      <input type="text" id="guestName" placeholder="Misal: Josh / Keluarga Bulukumba">
+      <input type="text" id="guestName" placeholder="Contoh: Andi - Teman Kuliah">
 
       <div class="btn-group">
         <button class="btn btn-gold" onclick="document.getElementById('cameraInput').click()">
-          📷 Ambil Foto
+          <!-- Ikon Kamera Line SVG -->
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"></path>
+            <circle cx="12" cy="13" r="4"></circle>
+          </svg>
+          Ambil Foto
         </button>
         <button class="btn btn-outline" onclick="document.getElementById('galleryInput').click()">
-          🖼️ Pilih Galeri
+          <!-- Ikon Galeri Line SVG -->
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="3" y="3" width="18" height="18" rx="2" ry="2"></rect>
+            <circle cx="8.5" cy="8.5" r="1.5"></circle>
+            <polyline points="21 15 16 10 5 21"></polyline>
+          </svg>
+          Pilih Galeri
         </button>
       </div>
 
       <input type="file" id="cameraInput" accept="image/*" capture="environment">
-      <input type="file" id="galleryInput" accept="image/*">
+      <input type="file" id="galleryInput" accept="image/*" multiple>
 
-      <div id="previewBox">
-        <img id="previewImg" alt="Preview Foto">
+      <!-- Antrean Multi-Foto -->
+      <div id="queueSection">
+        <div class="queue-header">
+          <span id="queueCount">0 foto siap dikirim</span>
+          <button class="queue-clear" onclick="clearQueue()">Hapus semua</button>
+        </div>
+        <div id="queueGrid" class="queue-grid"></div>
+        <button id="uploadBtn" class="btn btn-gold btn-full" onclick="uploadAllPhotos()">
+          <!-- Ikon Upload Line SVG -->
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <line x1="22" y1="2" x2="11" y2="13"></line>
+            <polygon points="22 2 15 22 11 13 2 9 22 2"></polygon>
+          </svg>
+          Kirim Semua Foto
+        </button>
       </div>
-
-      <button id="uploadBtn" class="btn btn-gold btn-full" style="display:none;" onclick="uploadPhoto()">
-        ✨ Kirim Momen ke Album
-      </button>
 
       <div id="statusText"></div>
     </div>
 
     <div class="gallery-header">
       <h2>Galeri Bersama</h2>
-      <button class="btn btn-outline" style="padding:6px 10px; font-size:11px;" onclick="loadGallery()">↻ Muat Ulang</button>
+      <button class="btn btn-outline" style="padding:7px 12px; font-size:11px;" onclick="loadGallery()">
+        <!-- Ikon Refresh Line SVG -->
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" style="width:13px;height:13px;">
+          <polyline points="23 4 23 10 17 10"></polyline>
+          <path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10"></path>
+        </svg>
+        Muat Ulang
+      </button>
     </div>
 
     <div id="galleryGrid" class="gallery-grid">
@@ -271,96 +386,152 @@
     </div>
 
     <a id="driveFolderLink" class="drive-link" href="https://drive.google.com/drive/folders/13_jPj2w8GRQLMHBfnMFbTuIle5KeK9VX" target="_blank">
-      Buka Semua Foto di Google Drive →
+      Buka Semua Foto di Google Drive
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" style="width:13px;height:13px;">
+        <line x1="5" y1="12" x2="19" y2="12"></line>
+        <polyline points="12 5 19 12 12 19"></polyline>
+      </svg>
     </a>
   </div>
 
   <script>
     const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbymvrvdBxQnOHAJqqF5_o7G90V4JH2PW95too7VYW5A8EVG3qV-5JsYdkOCtLRLfsdc5g/exec";
-    const DRIVE_FOLDER_URL = "https://drive.google.com/drive/folders/13_jPj2w8GRQLMHBfnMFbTuIle5KeK9VX";
+    let photoQueue = [];
 
-    let compressedBase64 = "";
+    document.getElementById("cameraInput").addEventListener("change", handleFiles);
+    document.getElementById("galleryInput").addEventListener("change", handleFiles);
 
-    document.getElementById("cameraInput").addEventListener("change", handleFile);
-    document.getElementById("galleryInput").addEventListener("change", handleFile);
+    function compressImage(file) {
+      return new Promise((resolve) => {
+        const reader = new FileReader();
+        reader.onload = function (event) {
+          const img = new Image();
+          img.onload = function () {
+            const canvas = document.createElement("canvas");
+            const MAX_WIDTH = 1280;
+            let width = img.width;
+            let height = img.height;
 
-    function handleFile(e) {
-      const file = e.target.files[0];
-      if (!file) return;
+            if (width > MAX_WIDTH) {
+              height *= MAX_WIDTH / width;
+              width = MAX_WIDTH;
+            }
 
-      const statusText = document.getElementById("statusText");
-      statusText.textContent = "Menyiapkan & mengompres foto...";
+            canvas.width = width;
+            canvas.height = height;
+            const ctx = canvas.getContext("2d");
+            ctx.drawImage(img, 0, 0, width, height);
 
-      const reader = new FileReader();
-      reader.onload = function (event) {
-        const img = new Image();
-        img.onload = function () {
-          const canvas = document.createElement("canvas");
-          const MAX_WIDTH = 1280;
-          let width = img.width;
-          let height = img.height;
-
-          if (width > MAX_WIDTH) {
-            height *= MAX_WIDTH / width;
-            width = MAX_WIDTH;
-          }
-
-          canvas.width = width;
-          canvas.height = height;
-          const ctx = canvas.getContext("2d");
-          ctx.drawImage(img, 0, 0, width, height);
-
-          compressedBase64 = canvas.toDataURL("image/jpeg", 0.78);
-
-          document.getElementById("previewImg").src = compressedBase64;
-          document.getElementById("previewBox").style.display = "block";
-          document.getElementById("uploadBtn").style.display = "flex";
-          statusText.textContent = "Foto siap dikirim!";
+            resolve(canvas.toDataURL("image/jpeg", 0.78));
+          };
+          img.src = event.target.result;
         };
-        img.src = event.target.result;
-      };
-      reader.readAsDataURL(file);
+        reader.readAsDataURL(file);
+      });
     }
 
-    async function uploadPhoto() {
-      if (!compressedBase64) return;
+    async function handleFiles(e) {
+      const files = Array.from(e.target.files);
+      if (files.length === 0) return;
+
+      const statusText = document.getElementById("statusText");
+      statusText.textContent = "Menambahkan ke antrean...";
+
+      for (const file of files) {
+        const compressed = await compressImage(file);
+        photoQueue.push(compressed);
+      }
+
+      e.target.value = "";
+      renderQueue();
+      statusText.textContent = "Foto ditambahkan. Silakan ambil foto lagi atau kirim sekarang.";
+    }
+
+    function renderQueue() {
+      const section = document.getElementById("queueSection");
+      const grid = document.getElementById("queueGrid");
+      const count = document.getElementById("queueCount");
+      const btn = document.getElementById("uploadBtn");
+
+      if (photoQueue.length === 0) {
+        section.style.display = "none";
+        return;
+      }
+
+      section.style.display = "block";
+      count.textContent = `${photoQueue.length} foto siap dikirim`;
+      btn.innerHTML = `
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" style="width:17px;height:17px;">
+          <line x1="22" y1="2" x2="11" y2="13"></line>
+          <polygon points="22 2 15 22 11 13 2 9 22 2"></polygon>
+        </svg>
+        Kirim Semua (${photoQueue.length} Foto)
+      `;
+
+      grid.innerHTML = photoQueue.map((src, idx) => `
+        <div class="queue-item">
+          <img src="${src}" alt="Antrean ${idx + 1}">
+          <button class="remove-btn" onclick="removePhoto(${idx})" aria-label="Hapus">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <line x1="18" y1="6" x2="6" y2="18"></line>
+              <line x1="6" y1="6" x2="18" y2="18"></line>
+            </svg>
+          </button>
+        </div>
+      `).join("");
+    }
+
+    function removePhoto(idx) {
+      photoQueue.splice(idx, 1);
+      renderQueue();
+    }
+
+    function clearQueue() {
+      photoQueue = [];
+      renderQueue();
+      document.getElementById("statusText").textContent = "";
+    }
+
+    async function uploadAllPhotos() {
+      if (photoQueue.length === 0) return;
 
       const btn = document.getElementById("uploadBtn");
       const statusText = document.getElementById("statusText");
       const name = document.getElementById("guestName").value.trim() || "Tamu";
+      const total = photoQueue.length;
+      let successCount = 0;
 
       btn.disabled = true;
-      btn.textContent = "Mengirim...";
-      statusText.textContent = "Sedang mengunggah ke album bersama...";
 
-      try {
-        const response = await fetch(SCRIPT_URL, {
-          method: "POST",
-          body: JSON.stringify({
-            name: name,
-            mimeType: "image/jpeg",
-            image: compressedBase64
-          })
-        });
-
-        const res = await response.json();
-        if (res.status === "success") {
-          statusText.textContent = "✅ Berhasil! Terima kasih sudah berbagi momen.";
-          document.getElementById("previewBox").style.display = "none";
-          btn.style.display = "none";
-          compressedBase64 = "";
-          document.getElementById("cameraInput").value = "";
-          document.getElementById("galleryInput").value = "";
-          loadGallery();
-        } else {
-          throw new Error(res.message);
+      for (let i = 0; i < total; i++) {
+        statusText.textContent = `Mengunggah foto ${i + 1} dari ${total}...`;
+        try {
+          const response = await fetch(SCRIPT_URL, {
+            method: "POST",
+            body: JSON.stringify({
+              name: name,
+              mimeType: "image/jpeg",
+              image: photoQueue[i]
+            })
+          });
+          const res = await response.json();
+          if (res.status === "success") successCount++;
+        } catch (err) {
+          // Lanjut ke foto berikutnya jika satu gagal
         }
-      } catch (err) {
-        statusText.textContent = "❌ Gagal mengunggah. Coba lagi sebentar ya.";
-      } finally {
-        btn.disabled = false;
-        btn.textContent = "✨ Kirim Momen ke Album";
       }
+
+      btn.disabled = false;
+      photoQueue = [];
+      renderQueue();
+
+      if (successCount === total) {
+        statusText.textContent = `${successCount} foto berhasil terkirim. Terima kasih sudah berbagi momen!`;
+      } else {
+        statusText.textContent = `${successCount} dari ${total} foto berhasil terkirim.`;
+      }
+
+      loadGallery();
     }
 
     async function loadGallery() {
@@ -370,18 +541,24 @@
         const data = await res.json();
 
         if (!data.photos || data.photos.length === 0) {
-          grid.innerHTML = `<div class="empty-msg">Belum ada foto. Jadilah yang pertama mengabadikan momen!</div>`;
+          grid.innerHTML = `<div class="empty-msg">Belum ada foto. Jadilah yang pertama mengabadikan momen.</div>`;
           return;
         }
 
         grid.innerHTML = data.photos.map(p => `
           <div class="photo-item">
             <img src="${p.url}" alt="${p.name}" loading="lazy">
-            <a class="dl-btn" href="${p.downloadUrl}" target="_blank">↓ Simpan</a>
+            <a class="dl-btn" href="${p.downloadUrl}" target="_blank" aria-label="Simpan foto">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+                <polyline points="7 10 12 15 17 10"></polyline>
+                <line x1="12" y1="15" x2="12" y2="3"></line>
+              </svg>
+            </a>
           </div>
         `).join("");
       } catch (err) {
-        grid.innerHTML = `<div class="empty-msg">Gagal memuat galeri. Klik Muat Ulang.</div>`;
+        grid.innerHTML = `<div class="empty-msg">Gagal memuat galeri. Ketuk Muat Ulang.</div>`;
       }
     }
 

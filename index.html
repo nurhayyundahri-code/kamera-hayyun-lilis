@@ -121,7 +121,170 @@
       gap: 10px;
     }
 
-    /* ================= HALAMAN UTAMA ================= */
+    /* ================= TOMBOL UMUM ================= */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 13px 12px;
+      border-radius: 12px;
+      font-size: 13px;
+      font-weight: 600;
+      border: none;
+      cursor: pointer;
+      transition: transform 0.15s ease, opacity 0.2s;
+      text-decoration: none;
+    }
+
+    .btn svg { width: 17px; height: 17px; flex-shrink: 0; }
+    .btn:active { transform: scale(0.97); }
+    .btn:disabled { opacity: 0.55; cursor: not-allowed; }
+
+    .btn-gold {
+      background: linear-gradient(135deg, var(--gold), #b88e1f);
+      color: #24050c;
+    }
+
+    .btn-outline {
+      background: rgba(0, 0, 0, 0.2);
+      color: var(--gold-soft);
+      border: 1px solid rgba(212, 175, 55, 0.58);
+    }
+
+    .btn-full {
+      width: 100%;
+      padding: 14px;
+      font-size: 14px;
+    }
+
+    .btn-group {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+
+    input[type="file"] { display: none; }
+
+    /* ================= LAYAR MISI (HUNTING 1 FOTO) ================= */
+    #missionScreen {
+      display: none;
+      position: fixed;
+      inset: 0;
+      z-index: 1500;
+      background: radial-gradient(circle at top, var(--burgundy-light), var(--burgundy-dark));
+      flex-direction: column;
+      overflow-y: auto;
+      padding: 20px 18px 36px;
+    }
+
+    .mission-wrap {
+      max-width: 420px;
+      width: 100%;
+      margin: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+    }
+
+    .mission-top-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 12px;
+      color: var(--gold-soft);
+    }
+
+    .mission-back-btn {
+      background: none;
+      border: none;
+      color: var(--gold-soft);
+      font-size: 12px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+    }
+
+    .mission-hero {
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid rgba(212, 175, 55, 0.45);
+      border-radius: 22px;
+      padding: 30px 22px;
+      text-align: center;
+      box-shadow: 0 16px 40px rgba(0, 0, 0, 0.4);
+    }
+
+    .mission-badge {
+      display: inline-block;
+      font-size: 10px;
+      letter-spacing: 2.8px;
+      text-transform: uppercase;
+      color: var(--gold);
+      border: 1px solid rgba(212, 175, 55, 0.5);
+      padding: 5px 12px;
+      border-radius: 20px;
+      margin-bottom: 16px;
+    }
+
+    #missionCardText {
+      font-family: 'Cinzel', serif;
+      font-size: 20px;
+      line-height: 1.5;
+      color: var(--cream);
+      margin-bottom: 12px;
+    }
+
+    .mission-sub {
+      font-size: 12px;
+      color: rgba(253, 248, 242, 0.72);
+      line-height: 1.5;
+      margin-bottom: 22px;
+    }
+
+    /* Pratinjau Hasil Misi (1 Foto Polaroid) */
+    #missionPreviewBox {
+      display: none;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .mission-canvas-wrap {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      background: rgba(0, 0, 0, 0.25);
+      border-radius: 16px;
+      padding: 12px;
+      border: 1px solid rgba(212, 175, 55, 0.25);
+    }
+
+    #missionCanvas {
+      max-width: 100%;
+      max-height: 56vh;
+      border-radius: 6px;
+      box-shadow: 0 14px 30px rgba(0, 0, 0, 0.55);
+    }
+
+    #missionStatus {
+      text-align: center;
+      font-size: 13px;
+      color: var(--gold-soft);
+      min-height: 18px;
+    }
+
+    .mission-save-only {
+      background: none;
+      border: none;
+      color: rgba(253, 248, 242, 0.78);
+      font-size: 12px;
+      text-decoration: underline;
+      cursor: pointer;
+      margin: 4px auto 0;
+      display: block;
+    }
+
+    /* ================= HALAMAN UTAMA (MODE BEBAS) ================= */
     .container {
       max-width: 480px;
       margin: 0 auto;
@@ -166,52 +329,6 @@
       cursor: pointer;
     }
 
-    /* Kartu Misi Tantangan */
-    #missionCard {
-      display: none;
-      background: linear-gradient(135deg, rgba(212, 175, 55, 0.14), rgba(74, 14, 28, 0.45));
-      border: 1px solid rgba(212, 175, 55, 0.52);
-      border-radius: 16px;
-      padding: 15px 16px;
-      margin-bottom: 18px;
-      text-align: center;
-    }
-
-    .mission-tag {
-      font-size: 10px;
-      letter-spacing: 2.5px;
-      text-transform: uppercase;
-      color: var(--gold);
-      margin-bottom: 6px;
-      font-weight: 600;
-    }
-
-    #missionText {
-      font-size: 14px;
-      color: var(--cream);
-      line-height: 1.5;
-      font-weight: 500;
-      margin-bottom: 10px;
-    }
-
-    .mission-actions {
-      display: flex;
-      justify-content: center;
-      gap: 14px;
-    }
-
-    .mini-link-btn {
-      background: none;
-      border: none;
-      color: var(--gold-soft);
-      font-size: 11px;
-      cursor: pointer;
-      display: inline-flex;
-      align-items: center;
-      gap: 4px;
-      text-decoration: underline;
-    }
-
     .card {
       background: rgba(255, 255, 255, 0.05);
       border: 1px solid rgba(212, 175, 55, 0.3);
@@ -220,49 +337,6 @@
       backdrop-filter: blur(10px);
       margin-bottom: 28px;
       box-shadow: 0 12px 32px rgba(0, 0, 0, 0.35);
-    }
-
-    .btn-group {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 10px;
-    }
-
-    .btn {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 8px;
-      padding: 13px 12px;
-      border-radius: 12px;
-      font-size: 13px;
-      font-weight: 600;
-      border: none;
-      cursor: pointer;
-      transition: transform 0.15s ease, opacity 0.2s;
-      text-decoration: none;
-    }
-
-    .btn svg { width: 17px; height: 17px; flex-shrink: 0; }
-    .btn:active { transform: scale(0.97); }
-    .btn:disabled { opacity: 0.55; cursor: not-allowed; }
-
-    .btn-gold {
-      background: linear-gradient(135deg, var(--gold), #b88e1f);
-      color: #24050c;
-    }
-
-    .btn-outline {
-      background: rgba(0, 0, 0, 0.2);
-      color: var(--gold-soft);
-      border: 1px solid rgba(212, 175, 55, 0.58);
-    }
-
-    .btn-full {
-      width: 100%;
-      padding: 14px;
-      font-size: 14px;
-      margin-top: 6px;
     }
 
     /* Antrean Multi-Foto */
@@ -315,8 +389,7 @@
     }
 
     .queue-item img {
-      width: 100%;
-      height: 100%;
+      width: 100%; height: 100%;
       object-fit: cover;
       display: block;
     }
@@ -413,12 +486,6 @@
       line-height: 1.4;
     }
 
-    #shareAfterBox {
-      display: none;
-      margin-top: 10px;
-      text-align: center;
-    }
-
     /* Galeri Bersama */
     .gallery-header {
       display: flex;
@@ -492,8 +559,6 @@
       margin-left: auto;
       margin-right: auto;
     }
-
-    input[type="file"] { display: none; }
 
     /* ================= FULLSCREEN LIVE CAMERA & EDITOR ================= */
     #cameraModal, #editorModal {
@@ -713,17 +778,11 @@
       background: rgba(212, 175, 55, 0.18);
       color: var(--gold);
     }
-
-    .editor-actions {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 10px;
-    }
   </style>
 </head>
 <body>
 
-  <!-- COVER LAYAR PENUH DENGAN BACKGROUND bg-ai-1.jpg BLUR -->
+  <!-- COVER LAYAR PENUH -->
   <div id="coverScreen">
     <div class="cover-bg"></div>
     <div class="cover-overlay"></div>
@@ -736,17 +795,89 @@
       <input type="text" id="coverGuestName" placeholder="Contoh: Hayyun - Teman Kuliah">
 
       <div class="cover-btns">
-        <button class="btn btn-gold btn-full" onclick="enterApp(true)">
+        <button class="btn btn-gold btn-full" onclick="enterMissionMode()">
           Ikuti Misi Seru
         </button>
-        <button class="btn btn-outline btn-full" onclick="enterApp(false)">
+        <button class="btn btn-outline btn-full" onclick="enterFreeMode()">
           Abadikan Momen
         </button>
       </div>
     </div>
   </div>
 
-  <!-- HALAMAN UTAMA -->
+  <!-- LAYAR MISI (HUNTING 1 FOTO KUALITAS MAKSIMAL) -->
+  <div id="missionScreen">
+    <div class="mission-wrap">
+      <div class="mission-top-bar">
+        <button class="mission-back-btn" onclick="backToCoverFromMission()">
+          ← Kembali
+        </button>
+        <span id="missionGuestLabel">Tamu</span>
+      </div>
+
+      <!-- Input Kamera Bawaan HP (Kualitas Maksimal 1x Jepret) -->
+      <input type="file" id="missionCameraInput" accept="image/*" capture="environment">
+
+      <!-- Tahap 1: Kartu Misi -->
+      <div id="missionPromptBox" class="mission-hero">
+        <div class="mission-badge">Misi Rahasia Kamu</div>
+        <div id="missionCardText"></div>
+        <p class="mission-sub">Gunakan kamera bawaan HP untuk hasil terbaik. Setelah 1× jepret, foto langsung berbingkai Polaroid dan siap dibagikan!</p>
+        <div class="cover-btns">
+          <button class="btn btn-gold btn-full" onclick="document.getElementById('missionCameraInput').click()">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"></path>
+              <circle cx="12" cy="13" r="4"></circle>
+            </svg>
+            Buka Kamera
+          </button>
+          <button class="btn btn-outline btn-full" onclick="randomizeMission()">
+            Acak Misi Lain
+          </button>
+        </div>
+      </div>
+
+      <!-- Tahap 2: Pratinjau Polaroid + Filter + Flowless Share -->
+      <div id="missionPreviewBox">
+        <div class="mission-canvas-wrap">
+          <canvas id="missionCanvas"></canvas>
+        </div>
+
+        <div id="missionFilterRow" class="chip-scroll">
+          <button class="chip active" data-mfilter="none" onclick="setMissionFilter('none')">Normal</button>
+          <button class="chip" data-mfilter="digicam" onclick="setMissionFilter('digicam')">Digicam Y2K CCD</button>
+          <button class="chip" data-mfilter="pop100" onclick="setMissionFilter('pop100')">POP ISO 100</button>
+          <button class="chip" data-mfilter="night800" onclick="setMissionFilter('night800')">Night ISO 800</button>
+          <button class="chip" data-mfilter="mono400" onclick="setMissionFilter('mono400')">Mono ISO 400</button>
+          <button class="chip" data-mfilter="moody" onclick="setMissionFilter('moody')">Moody Burgundy</button>
+        </div>
+
+        <div id="missionStatus"></div>
+
+        <div class="cover-btns">
+          <button id="missionShareBtn" class="btn btn-gold btn-full" onclick="missionUploadAndAction('share')">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="18" cy="5" r="3"></circle>
+              <circle cx="6" cy="12" r="3"></circle>
+              <circle cx="18" cy="19" r="3"></circle>
+              <line x1="8.59" y1="13.51" x2="15.42" y2="17.49"></line>
+              <line x1="15.41" y1="6.51" x2="8.59" y2="10.49"></line>
+            </svg>
+            Bagikan &amp; Simpan
+          </button>
+          <button class="btn btn-outline btn-full" onclick="document.getElementById('missionCameraInput').click()">
+            Ambil Ulang
+          </button>
+        </div>
+
+        <button class="mission-save-only" onclick="missionUploadAndAction('download')">
+          Simpan ke galeri saja
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- HALAMAN UTAMA (MODE ABADIKAN MOMEN / MULTI-FOTO) -->
   <div class="container">
     <header>
       <div class="subtitle">Momen Pernikahan</div>
@@ -756,16 +887,6 @@
         <button class="change-name-btn" onclick="openCover()">Ubah nama / mode</button>
       </div>
     </header>
-
-    <!-- KARTU MISI -->
-    <div id="missionCard">
-      <div class="mission-tag">Misi Rahasia Kamu</div>
-      <div id="missionText"></div>
-      <div class="mission-actions">
-        <button class="mini-link-btn" onclick="randomizeMission()">Acak misi lain</button>
-        <button class="mini-link-btn" onclick="toggleMissionMode(false)">Matikan misi</button>
-      </div>
-    </div>
 
     <div class="card">
       <div class="btn-group">
@@ -793,7 +914,7 @@
           <span id="queueCount">0 / 10 foto</span>
           <button class="queue-clear" onclick="clearQueue()">Hapus semua</button>
         </div>
-        <div class="queue-hint">Ketuk foto untuk pratinjau, ganti filter/frame, atau bagikan ke IG Story, TikTok, FB &amp; WA.</div>
+        <div class="queue-hint">Ketuk foto untuk pratinjau, menggeser, atau ganti filter &amp; frame.</div>
         <div id="queueGrid" class="queue-grid"></div>
         <button id="uploadBtn" class="btn btn-gold btn-full" onclick="uploadAllPhotos()">
           Bagikan ke Album
@@ -812,27 +933,11 @@
       </div>
 
       <div id="statusText"></div>
-      <div id="shareAfterBox">
-        <button class="btn btn-outline btn-full" onclick="shareLastUploaded()">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-            <circle cx="18" cy="5" r="3"></circle>
-            <circle cx="6" cy="12" r="3"></circle>
-            <circle cx="18" cy="19" r="3"></circle>
-            <line x1="8.59" y1="13.51" x2="15.42" y2="17.49"></line>
-            <line x1="15.41" y1="6.51" x2="8.59" y2="10.49"></line>
-          </svg>
-          Bagikan ke IG Story / TikTok / FB / WA
-        </button>
-      </div>
     </div>
 
     <div class="gallery-header">
       <h2>Galeri Bersama</h2>
       <button class="btn btn-outline" style="padding:7px 12px; font-size:11px;" onclick="loadGallery()">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" style="width:13px;height:13px;">
-          <polyline points="23 4 23 10 17 10"></polyline>
-          <path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10"></path>
-        </svg>
         Muat Ulang
       </button>
     </div>
@@ -846,7 +951,7 @@
     </a>
   </div>
 
-  <!-- FULLSCREEN LIVE CAMERA MODAL -->
+  <!-- FULLSCREEN LIVE CAMERA (MODE BEBAS) -->
   <div id="cameraModal">
     <div class="cam-top">
       <button class="cam-icon-btn" onclick="closeCamera()" aria-label="Tutup">
@@ -901,7 +1006,7 @@
     </div>
   </div>
 
-  <!-- EDITOR PRATINJAU + SWIPE + SHARE -->
+  <!-- EDITOR PRATINJAU (MODE BEBAS) -->
   <div id="editorModal">
     <div class="cam-top">
       <button class="cam-icon-btn" onclick="closeEditor()" aria-label="Tutup">
@@ -911,15 +1016,7 @@
         </svg>
       </button>
       <div id="edCounter" class="cam-badge">Foto 1 / 1</div>
-      <button class="cam-icon-btn" onclick="shareCurrentEdit()" aria-label="Bagikan ke Sosmed">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" width="17" height="17">
-          <circle cx="18" cy="5" r="3"></circle>
-          <circle cx="6" cy="12" r="3"></circle>
-          <circle cx="18" cy="19" r="3"></circle>
-          <line x1="8.59" y1="13.51" x2="15.42" y2="17.49"></line>
-          <line x1="15.41" y1="6.51" x2="8.59" y2="10.49"></line>
-        </svg>
-      </button>
+      <div style="width:40px;"></div>
     </div>
 
     <div class="editor-stage" id="editorStage">
@@ -928,9 +1025,7 @@
           <polyline points="15 18 9 12 15 6"></polyline>
         </svg>
       </button>
-
       <canvas id="editorCanvas"></canvas>
-
       <button id="edNextBtn" class="nav-arrow right" onclick="handleRightNav()" aria-label="Berikutnya">
         <svg id="edNextIcon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="20" height="20">
           <polyline points="9 18 15 12 9 6"></polyline>
@@ -960,8 +1055,8 @@
         <button class="chip" data-eframe="royal" onclick="setEdFrame('royal')">Royal Gold</button>
       </div>
 
-      <div class="editor-actions">
-        <button class="btn btn-outline" onclick="shareCurrentEdit()">Bagikan Sosmed</button>
+      <div class="btn-group">
+        <button class="btn btn-outline" onclick="closeEditor()">Tutup</button>
         <button class="btn btn-gold" onclick="saveAndCloseEditor()">Simpan</button>
       </div>
     </div>
@@ -973,7 +1068,6 @@
     const BASE_W = 1440;
     const BASE_H = 1920;
 
-    // 5 Filter Digicam/ISO + Normal
     const FILTERS = {
       none: "none",
       digicam: "contrast(1.16) saturate(1.22) brightness(1.03) hue-rotate(-5deg)",
@@ -983,7 +1077,6 @@
       moody: "contrast(1.18) brightness(0.92) saturate(1.12) sepia(0.18)"
     };
 
-    // 35 Misi Seru-Seruan
     const MISSIONS = [
       "Foto tamu yang kelihatan paling kelaparan di dekat prasmanan",
       "Tangkap momen tamu yang diam-diam ketiduran",
@@ -1011,7 +1104,7 @@
       "Foto tangan yang lagi sibuk mengambil lauk terbaik",
       "Foto senyum paling tulus yang kamu temui hari ini",
       "Foto orang yang paling semangat berfoto ria",
-      "Foto gaya candids saat temanmu sedang tertawa",
+      "Foto gaya candid saat temanmu sedang tertawa",
       "Foto buket bunga atau hiasan meja dari jarak dekat",
       "Foto tamu yang pakai kacamata paling keren hari ini",
       "Foto momen penuh kehangatan bersama keluarga besar",
@@ -1023,17 +1116,19 @@
     ];
 
     let guestName = "Tamu";
-    let missionMode = false;
-    let currentMission = "";
 
+    // State Mode Misi
+    let currentMission = "";
+    let missionBaseImg = null;
+    let missionFilterKey = "none";
+
+    // State Mode Bebas
     let photoQueue = [];
-    let lastUploadedDataUrl = "";
     let currentStream = null;
     let imageCapture = null;
     let facingMode = "environment";
     let camFilterKey = "none";
     let camFrameKey = "none";
-
     let editingIndex = -1;
     let edFilterKey = "none";
     let edFrameKey = "none";
@@ -1041,40 +1136,47 @@
     let edDirty = false;
     let touchStartX = 0;
 
-    // ====== COVER & MISI ======
-    function enterApp(withMission) {
-      const inputName = document.getElementById("coverGuestName").value.trim();
-      guestName = inputName || "Tamu";
+    function getGuestNameFromCover() {
+      const val = document.getElementById("coverGuestName").value.trim();
+      guestName = val || "Tamu";
       document.getElementById("activeGuestLabel").textContent = guestName;
-      document.getElementById("coverScreen").style.display = "none";
-
-      toggleMissionMode(withMission);
+      document.getElementById("missionGuestLabel").textContent = guestName;
     }
 
     function openCover() {
+      document.getElementById("missionScreen").style.display = "none";
       document.getElementById("coverScreen").style.display = "flex";
     }
 
-    function toggleMissionMode(enable) {
-      missionMode = enable;
-      const card = document.getElementById("missionCard");
-      if (enable) {
-        card.style.display = "block";
-        if (!currentMission) randomizeMission();
-        // Otomatis pilihkan frame Polaroid di mode misi
-        camFrameKey = "polaroid";
-      } else {
-        card.style.display = "none";
-      }
+    function enterFreeMode() {
+      getGuestNameFromCover();
+      document.getElementById("coverScreen").style.display = "none";
+      document.getElementById("missionScreen").style.display = "none";
+    }
+
+    function enterMissionMode() {
+      getGuestNameFromCover();
+      document.getElementById("coverScreen").style.display = "none";
+      document.getElementById("missionScreen").style.display = "flex";
+      document.getElementById("missionPromptBox").style.display = "block";
+      document.getElementById("missionPreviewBox").style.display = "none";
+      document.getElementById("missionStatus").textContent = "";
+      missionBaseImg = null;
+      missionFilterKey = "none";
+      randomizeMission();
+    }
+
+    function backToCoverFromMission() {
+      document.getElementById("missionScreen").style.display = "none";
+      document.getElementById("coverScreen").style.display = "flex";
     }
 
     function randomizeMission() {
-      const idx = Math.floor(Math.random() * MISSIONS.length);
-      currentMission = MISSIONS[idx];
-      document.getElementById("missionText").textContent = currentMission;
+      currentMission = MISSIONS[Math.floor(Math.random() * MISSIONS.length)];
+      document.getElementById("missionCardText").textContent = currentMission;
     }
 
-    // ====== SVG OVERLAY (Untuk Minimalis & Royal Gold) ======
+    // ====== SVG OVERLAY (Minimalis & Royal Gold) ======
     function getOverlaySVG(frameType, w = 900, h = 1200) {
       if (frameType === "minimal") {
         return `
@@ -1126,21 +1228,17 @@
         if (ctx.measureText(test).width > maxWidth && line) {
           lines.push(line);
           line = words[i];
-        } else {
-          line = test;
-        }
+        } else line = test;
       }
       if (line) lines.push(line);
       return lines.slice(0, 2);
     }
 
-    // Render Composite: Polaroid dibuat DI LUAR gambar (anti-kepotong!)
     async function renderComposite(imgEl, filterKey, frameKey, targetCanvas, scale = 1, missionText = "") {
       const vw = imgEl.naturalWidth || imgEl.width;
       const vh = imgEl.naturalHeight || imgEl.height;
 
       if (frameKey === "polaroid") {
-        // Ukuran foto asli utuh 100%, ditambah bingkai ivory di luar foto
         const imgW = Math.round(BASE_W * scale);
         const imgH = Math.round((vh / vw) * imgW);
         const pad = Math.round(72 * scale);
@@ -1150,22 +1248,18 @@
         targetCanvas.height = imgH + pad + bottomPad;
         const ctx = targetCanvas.getContext("2d");
 
-        // Latar kertas Polaroid Ivory
         ctx.fillStyle = "#f8f4ec";
         ctx.fillRect(0, 0, targetCanvas.width, targetCanvas.height);
 
-        // Gambar foto asli 100% utuh di tengah
         ctx.save();
         ctx.filter = FILTERS[filterKey] || "none";
         ctx.drawImage(imgEl, pad, pad, imgW, imgH);
         ctx.restore();
 
-        // Garis tipis emas mengelilingi foto
         ctx.strokeStyle = "#d4af37";
         ctx.lineWidth = Math.max(1.5, 3 * scale);
         ctx.strokeRect(pad, pad, imgW, imgH);
 
-        // Teks di area bawah Polaroid
         const cx = targetCanvas.width / 2;
         let yCursor = pad + imgH + Math.round(88 * scale);
 
@@ -1192,7 +1286,6 @@
         return;
       }
 
-      // Frame Non-Polaroid (Polos, Minimalis, Royal Gold)
       const cw = Math.round(BASE_W * scale);
       const ch = Math.round(BASE_H * scale);
       targetCanvas.width = cw;
@@ -1239,7 +1332,100 @@
       });
     }
 
-    // ====== LIVE CAMERA ======
+    // ====== LOGIKA MODE MISI (1 FOTO → FLOWLESS SHARE) ======
+    document.getElementById("missionCameraInput").addEventListener("change", async function(e) {
+      const file = e.target.files[0];
+      if (!file) return;
+
+      const rawDataUrl = await readAndCapGalleryFile(file);
+      missionBaseImg = await loadImage(rawDataUrl);
+      missionFilterKey = "none";
+      e.target.value = "";
+
+      document.getElementById("missionPromptBox").style.display = "none";
+      document.getElementById("missionPreviewBox").style.display = "flex";
+      document.getElementById("missionStatus").textContent = "";
+
+      document.querySelectorAll("#missionFilterRow .chip").forEach(c => {
+        c.classList.toggle("active", c.dataset.mfilter === "none");
+      });
+
+      await renderComposite(missionBaseImg, missionFilterKey, "polaroid", document.getElementById("missionCanvas"), 0.55, currentMission);
+    });
+
+    async function setMissionFilter(key) {
+      missionFilterKey = key;
+      document.querySelectorAll("#missionFilterRow .chip").forEach(c => {
+        c.classList.toggle("active", c.dataset.mfilter === key);
+      });
+      if (missionBaseImg) {
+        await renderComposite(missionBaseImg, key, "polaroid", document.getElementById("missionCanvas"), 0.55, currentMission);
+      }
+    }
+
+    async function missionUploadAndAction(actionType) {
+      if (!missionBaseImg) return;
+
+      const btn = document.getElementById("missionShareBtn");
+      const statusEl = document.getElementById("missionStatus");
+      btn.disabled = true;
+      statusEl.textContent = "Menyimpan kenangan ke album bersama...";
+
+      // Render resolusi penuh untuk di-upload & di-share
+      const fullCanvas = document.createElement("canvas");
+      await renderComposite(missionBaseImg, missionFilterKey, "polaroid", fullCanvas, 1, currentMission);
+      const dataUrl = fullCanvas.toDataURL("image/jpeg", 0.93);
+
+      try {
+        await fetch(SCRIPT_URL, {
+          method: "POST",
+          body: JSON.stringify({
+            name: `${guestName} (Misi)`,
+            mimeType: "image/jpeg",
+            image: dataUrl
+          })
+        });
+        statusEl.textContent = "Tersimpan di album! Membuka menu...";
+        loadGallery();
+      } catch (err) {
+        statusEl.textContent = "Lanjut menyimpan ke HP...";
+      }
+
+      if (actionType === "share") {
+        try {
+          const res = await fetch(dataUrl);
+          const blob = await res.blob();
+          const file = new File([blob], "misi-hayyun-lilis.jpg", { type: "image/jpeg" });
+          if (navigator.canShare && navigator.canShare({ files: [file] })) {
+            await navigator.share({
+              files: [file],
+              title: "Misi Seru — Hayyun & Lilis",
+              text: `Misi: ${currentMission}`
+            });
+            statusEl.textContent = "Terima kasih sudah ikut seru-seruan!";
+          } else {
+            triggerDownload(dataUrl, "misi-hayyun-lilis.jpg");
+            statusEl.textContent = "Tersimpan di album & terunduh ke galeri HP.";
+          }
+        } catch (e) {
+          statusEl.textContent = "Tersimpan di album Hayyun & Lilis.";
+        }
+      } else {
+        triggerDownload(dataUrl, "misi-hayyun-lilis.jpg");
+        statusEl.textContent = "Tersimpan di album & terunduh ke galeri HP.";
+      }
+
+      btn.disabled = false;
+    }
+
+    function triggerDownload(dataUrl, filename) {
+      const a = document.createElement("a");
+      a.href = dataUrl;
+      a.download = filename;
+      a.click();
+    }
+
+    // ====== LOGIKA MODE BEBAS (MULTI-FOTO) ======
     async function openCamera() {
       if (photoQueue.length >= MAX_PHOTOS) {
         document.getElementById("statusText").textContent = `Sudah ${MAX_PHOTOS} foto terkumpul. Bagikan dulu ke album ya.`;
@@ -1361,44 +1547,36 @@
         rawDataUrl = rawCanvas.toDataURL("image/jpeg", 0.94);
       }
 
-      const activeMission = missionMode ? currentMission : "";
       const baseImg = await loadImage(rawDataUrl);
       const outCanvas = document.createElement("canvas");
-      await renderComposite(baseImg, camFilterKey, camFrameKey, outCanvas, 1, activeMission);
+      await renderComposite(baseImg, camFilterKey, camFrameKey, outCanvas, 1, "");
       photoQueue.push({
         raw: rawDataUrl,
         preview: outCanvas.toDataURL("image/jpeg", 0.93),
         filter: camFilterKey,
-        frame: camFrameKey,
-        mission: activeMission
+        frame: camFrameKey
       });
       updateCamCounter();
     }
 
-    // ====== GALERI HP ======
     document.getElementById("galleryInput").addEventListener("change", async function(e) {
       const files = Array.from(e.target.files);
       if (!files.length) return;
 
       document.getElementById("statusText").textContent = "Menyiapkan foto dari galeri...";
-      const activeMission = missionMode ? currentMission : "";
-      const defaultFrame = missionMode ? "polaroid" : "none";
-
       for (const file of files) {
         if (photoQueue.length >= MAX_PHOTOS) break;
         const rawDataUrl = await readAndCapGalleryFile(file);
         const baseImg = await loadImage(rawDataUrl);
         const outCanvas = document.createElement("canvas");
-        await renderComposite(baseImg, "none", defaultFrame, outCanvas, 1, activeMission);
+        await renderComposite(baseImg, "none", "none", outCanvas, 1, "");
         photoQueue.push({
           raw: rawDataUrl,
           preview: outCanvas.toDataURL("image/jpeg", 0.93),
           filter: "none",
-          frame: defaultFrame,
-          mission: activeMission
+          frame: "none"
         });
       }
-
       e.target.value = "";
       document.getElementById("statusText").textContent = "";
       renderQueue();
@@ -1427,7 +1605,6 @@
       });
     }
 
-    // ====== ANTREAN ======
     function renderQueue() {
       const section = document.getElementById("queueSection");
       const grid = document.getElementById("queueGrid");
@@ -1482,18 +1659,16 @@
       document.getElementById("statusText").textContent = "";
     }
 
-    // ====== EDITOR + SWIPE + SHARE SOSMED ======
+    // ====== EDITOR + SWIPE ======
     async function openEditor(idx) {
       editingIndex = idx;
       const item = photoQueue[idx];
       edFilterKey = item.filter;
       edFrameKey = item.frame;
       edDirty = false;
-
       document.getElementById("editorModal").style.display = "flex";
       updateEditorNavUI();
       syncEditorChips();
-
       edBaseImg = await loadImage(item.raw);
       await renderEditorPreview();
     }
@@ -1501,7 +1676,6 @@
     function updateEditorNavUI() {
       document.getElementById("edCounter").textContent = `Foto ${editingIndex + 1} / ${photoQueue.length}`;
       document.getElementById("edPrevBtn").style.display = editingIndex > 0 ? "flex" : "none";
-
       const nextBtn = document.getElementById("edNextBtn");
       const nextIcon = document.getElementById("edNextIcon");
 
@@ -1521,7 +1695,7 @@
     async function persistCurrentEdit() {
       if (!edDirty || editingIndex < 0 || !edBaseImg) return;
       const finalCanvas = document.createElement("canvas");
-      await renderComposite(edBaseImg, edFilterKey, edFrameKey, finalCanvas, 1, photoQueue[editingIndex].mission);
+      await renderComposite(edBaseImg, edFilterKey, edFrameKey, finalCanvas, 1, "");
       photoQueue[editingIndex].filter = edFilterKey;
       photoQueue[editingIndex].frame = edFrameKey;
       photoQueue[editingIndex].preview = finalCanvas.toDataURL("image/jpeg", 0.93);
@@ -1536,9 +1710,8 @@
     }
 
     async function handleRightNav() {
-      if (editingIndex < photoQueue.length - 1) {
-        await navigateEditor(1);
-      } else if (photoQueue.length < MAX_PHOTOS) {
+      if (editingIndex < photoQueue.length - 1) await navigateEditor(1);
+      else if (photoQueue.length < MAX_PHOTOS) {
         await persistCurrentEdit();
         closeEditor();
         document.getElementById("galleryInput").click();
@@ -1546,9 +1719,7 @@
     }
 
     const editorStage = document.getElementById("editorStage");
-    editorStage.addEventListener("touchstart", (e) => {
-      touchStartX = e.changedTouches[0].screenX;
-    }, { passive: true });
+    editorStage.addEventListener("touchstart", (e) => { touchStartX = e.changedTouches[0].screenX; }, { passive: true });
     editorStage.addEventListener("touchend", async (e) => {
       const diff = e.changedTouches[0].screenX - touchStartX;
       if (Math.abs(diff) < 55) return;
@@ -1576,63 +1747,20 @@
     }
 
     function syncEditorChips() {
-      document.querySelectorAll("#edFilterRow .chip").forEach(c => {
-        c.classList.toggle("active", c.dataset.efilter === edFilterKey);
-      });
-      document.querySelectorAll("#edFrameRow .chip").forEach(c => {
-        c.classList.toggle("active", c.dataset.eframe === edFrameKey);
-      });
+      document.querySelectorAll("#edFilterRow .chip").forEach(c => c.classList.toggle("active", c.dataset.efilter === edFilterKey));
+      document.querySelectorAll("#edFrameRow .chip").forEach(c => c.classList.toggle("active", c.dataset.eframe === edFrameKey));
     }
 
-    async function setEdFilter(key) {
-      edFilterKey = key; edDirty = true; syncEditorChips(); await renderEditorPreview();
-    }
-
-    async function setEdFrame(key) {
-      edFrameKey = key; edDirty = true; syncEditorChips(); await renderEditorPreview();
-    }
-
+    async function setEdFilter(key) { edFilterKey = key; edDirty = true; syncEditorChips(); await renderEditorPreview(); }
+    async function setEdFrame(key) { edFrameKey = key; edDirty = true; syncEditorChips(); await renderEditorPreview(); }
     async function renderEditorPreview() {
       if (!edBaseImg || editingIndex < 0) return;
-      await renderComposite(edBaseImg, edFilterKey, edFrameKey, document.getElementById("editorCanvas"), 0.55, photoQueue[editingIndex].mission);
-    }
-
-    // Bagikan ke IG Story / TikTok / FB / WA
-    async function shareDataUrl(dataUrl) {
-      try {
-        const res = await fetch(dataUrl);
-        const blob = await res.blob();
-        const file = new File([blob], "momen-hayyun-lilis.jpg", { type: "image/jpeg" });
-        if (navigator.canShare && navigator.canShare({ files: [file] })) {
-          await navigator.share({
-            files: [file],
-            title: "Hayyun & Lilis — 27.12.2026",
-            text: "Kenangan seru dari hari bahagia Hayyun & Lilis!"
-          });
-        } else {
-          // Fallback download jika browser tidak mendukung Share langsung
-          const a = document.createElement("a");
-          a.href = dataUrl;
-          a.download = "momen-hayyun-lilis.jpg";
-          a.click();
-        }
-      } catch (e) {}
-    }
-
-    async function shareCurrentEdit() {
-      if (editingIndex < 0) return;
-      await persistCurrentEdit();
-      await shareDataUrl(photoQueue[editingIndex].preview);
-    }
-
-    async function shareLastUploaded() {
-      if (lastUploadedDataUrl) await shareDataUrl(lastUploadedDataUrl);
+      await renderComposite(edBaseImg, edFilterKey, edFrameKey, document.getElementById("editorCanvas"), 0.55, "");
     }
 
     // ====== UPLOAD DENGAN PROGRESS BAR ======
     async function uploadAllPhotos() {
       if (photoQueue.length === 0) return;
-
       const btn = document.getElementById("uploadBtn");
       const progressBox = document.getElementById("uploadProgressBox");
       const progressLabel = document.getElementById("progressLabel");
@@ -1643,11 +1771,9 @@
 
       const total = photoQueue.length;
       let successCount = 0;
-      lastUploadedDataUrl = photoQueue[photoQueue.length - 1].preview;
 
       btn.disabled = true;
       statusText.textContent = "";
-      document.getElementById("shareAfterBox").style.display = "none";
       progressBox.style.display = "block";
       progressFill.style.width = "0%";
 
@@ -1681,16 +1807,11 @@
       btn.disabled = false;
       photoQueue = [];
       renderQueue();
-
       setTimeout(() => { progressBox.style.display = "none"; }, 1200);
 
       statusText.textContent = successCount === total
         ? `Terima kasih! ${successCount} foto sudah tersimpan di album Hayyun & Lilis.`
         : `${successCount} dari ${total} foto berhasil tersimpan.`;
-
-      if (successCount > 0) {
-        document.getElementById("shareAfterBox").style.display = "block";
-      }
 
       loadGallery();
     }
@@ -1700,12 +1821,10 @@
       try {
         const res = await fetch(SCRIPT_URL);
         const data = await res.json();
-
         if (!data.photos || data.photos.length === 0) {
           grid.innerHTML = `<div class="empty-msg">Belum ada foto. Jadilah yang pertama berbagi momen hari ini.</div>`;
           return;
         }
-
         grid.innerHTML = data.photos.map(p => `
           <div class="photo-item">
             <img src="${p.url}" alt="${p.name}" loading="lazy">

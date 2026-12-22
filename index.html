@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
   <title>Momen Pernikahan — Hayyun & Lilis</title>
-  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700&family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500;1,600&family=Plus+Jakarta+Sans:wght@400;500;600&display=swap" rel="stylesheet">
   <style>
     :root {
       --burgundy-dark: #1d030a;
@@ -44,7 +44,7 @@
     }
 
     /* ================= COVER 1 LAYAR TANPA SCROLL (bg-ai-1.jpg) ================= */
-    #coverScreen {
+    #coverScreen, #memoryCoverScreen {
       position: fixed;
       inset: 0;
       height: 100dvh;
@@ -56,6 +56,48 @@
       padding: 42px 22px 26px;
       overflow: hidden;
       background: var(--burgundy-dark);
+    }
+
+    #memoryCoverScreen {
+      display: none;
+      z-index: 2100;
+      justify-content: center;
+      padding: 36px 24px;
+      transition: opacity 0.6s ease, transform 0.6s ease;
+    }
+
+    .memory-frame {
+      position: absolute;
+      inset: 16px;
+      border: 1.5px solid rgba(212, 175, 55, 0.58);
+      border-radius: 18px;
+      pointer-events: none;
+      z-index: 2;
+    }
+
+    .memory-content {
+      position: relative;
+      z-index: 3;
+      max-width: 350px;
+      width: 100%;
+      text-align: center;
+    }
+
+    .memory-divider {
+      width: 96px;
+      height: 1px;
+      background: linear-gradient(90deg, transparent, var(--gold), transparent);
+      margin: 22px auto;
+    }
+
+    .memory-quote {
+      font-family: 'Cormorant Garamond', serif;
+      font-style: italic;
+      font-size: 20px;
+      line-height: 1.48;
+      color: var(--cream);
+      margin-bottom: 28px;
+      text-shadow: 0 2px 10px rgba(0,0,0,0.65);
     }
 
     .cover-bg {
@@ -228,6 +270,47 @@
       border: 1px solid rgba(212, 175, 55, 0.35);
     }
 
+    /* Tombol Musik Mengambang (Mode Album Kenangan) */
+    #musicBtn {
+      position: fixed;
+      bottom: 18px;
+      right: 18px;
+      width: 46px;
+      height: 46px;
+      border-radius: 50%;
+      border: 1.5px solid var(--gold);
+      background: rgba(29, 3, 10, 0.9);
+      color: var(--gold);
+      font-size: 18px;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 8px 22px rgba(0,0,0,0.55);
+      cursor: pointer;
+      z-index: 120;
+    }
+    #musicBtn.playing { animation: spinMusic 6s linear infinite; }
+    @keyframes spinMusic {
+      from { transform: rotate(0deg); }
+      to { transform: rotate(360deg); }
+    }
+
+    .lock-notice {
+      text-align: center;
+      padding: 8px 4px;
+    }
+    .lock-notice h3 {
+      font-family: 'Cinzel', serif;
+      color: var(--gold);
+      font-size: 16px;
+      margin-bottom: 6px;
+    }
+    .lock-notice p {
+      font-size: 12.5px;
+      line-height: 1.55;
+      color: rgba(253, 248, 242, 0.88);
+    }
+
     input[type="file"] { display: none; }
 
     /* ================= LAYAR MISI 1 LAYAR TANPA SCROLL (bg-ai-3.jpg) ================= */
@@ -361,7 +444,6 @@
       flex-shrink: 0;
     }
 
-    /* Bar Progres Berjalan (Shimmer) untuk Upload Misi */
     #missionProgressWrap {
       display: none;
       width: 100%;
@@ -594,7 +676,6 @@
       color: var(--gold-soft);
     }
 
-    /* Sticky Header Galeri Bersama — Full-width Gradasi Blur Elegan */
     .gallery-sticky-bar {
       position: sticky;
       top: 0;
@@ -896,7 +977,10 @@
   <div class="page-bg"></div>
   <div class="page-vignette"></div>
 
-  <!-- COVER 1 LAYAR TANPA SCROLL (bg-ai-1.jpg) -->
+  <!-- Audio Latar (format sama seperti undangan) -->
+  <audio id="bgMusic" src="musik.mp3" loop preload="auto"></audio>
+
+  <!-- COVER NORMAL (Selama Acara Berlangsung) -->
   <div id="coverScreen">
     <div class="cover-bg"></div>
     <div class="cover-overlay"></div>
@@ -929,6 +1013,25 @@
     </div>
   </div>
 
+  <!-- COVER BARU: ALBUM KENANGAN (Aktif otomatis 28 Des 2026 00:00 WITA atau ?mode=galeri) -->
+  <div id="memoryCoverScreen">
+    <div class="cover-bg"></div>
+    <div class="cover-overlay"></div>
+    <div class="memory-frame"></div>
+
+    <div class="memory-content">
+      <div class="cover-sub">Terima Kasih Telah Hadir</div>
+      <div class="cover-title" style="font-size:36px;">Hayyun &amp; Lilis</div>
+      <div class="cover-date">Salassae · Bulukumba</div>
+      <div class="memory-divider"></div>
+      <p class="memory-quote">“Pesta telah usai, namun setiap senyum, tawa, dan doa baik yang kamu abadikan akan selalu hidup di sini.”</p>
+      <button class="btn btn-gold btn-full" onclick="openMemoryGallery()">
+        Buka Galeri Kenangan
+      </button>
+      <div class="cover-foot" style="margin-top:20px;">Unggahan foto telah ditutup</div>
+    </div>
+  </div>
+
   <!-- LAYAR MISI 1 LAYAR TANPA SCROLL (bg-ai-3.jpg) -->
   <div id="missionScreen">
     <div class="mission-bg"></div>
@@ -945,7 +1048,6 @@
 
       <input type="file" id="missionCameraInput" accept="image/*" capture="environment">
 
-      <!-- Tahap 1: Teks Misi Bersih di Tengah Tanpa Bingkai -->
       <div id="missionPromptBox">
         <div></div>
         <div class="mission-center-group">
@@ -967,7 +1069,6 @@
         </div>
       </div>
 
-      <!-- Tahap 2: Pratinjau Polaroid 1 Layar -->
       <div id="missionPreviewBox">
         <div class="mission-canvas-wrap">
           <canvas id="missionCanvas"></canvas>
@@ -1029,7 +1130,7 @@
       <div id="activeGuestLabel" class="guest-tag">Tamu</div>
     </header>
 
-    <div class="card">
+    <div id="uploadCard" class="card">
       <div class="btn-group">
         <button class="btn btn-gold" onclick="openCamera()">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
@@ -1074,7 +1175,6 @@
       <div id="statusText"></div>
     </div>
 
-    <!-- Sticky Bar Elegan: Full-width Blur Tanpa Kotak Kaku -->
     <div id="gallerySection" class="gallery-sticky-bar">
       <h2>Galeri Bersama</h2>
       <button class="icon-ghost-btn" onclick="loadGallery()" aria-label="Muat Ulang">
@@ -1093,6 +1193,9 @@
       Lihat Semua Foto di Google Drive
     </a>
   </div>
+
+  <!-- Tombol Musik Play/Pause (Muncul saat Mode Album Kenangan dibuka) -->
+  <button id="musicBtn" onclick="toggleMusic()" aria-label="Putar / Jeda Musik">♫</button>
 
   <!-- LIGHTBOX PRATINJAU GALERI (Swipe Kiri/Kanan + Unduh) -->
   <div id="lightboxModal">
@@ -1250,6 +1353,143 @@
     const BASE_W = 1440;
     const BASE_H = 1920;
 
+    // ====== PENGAMAN WAKTU (ANTI-CURANG) & 2 TITIK LOKASI (GEOFENCING) ======
+    const UPLOAD_DEADLINE = new Date("2026-12-28T00:00:00+08:00").getTime();
+    const VENUE_POINTS = [
+      { name: "Akad (Bolongnge)", lat: -5.3782050, lng: 120.2199702, radius: 400 },
+      { name: "Resepsi (Bontotangnga)", lat: -5.3733148, lng: 120.1976200, radius: 400 }
+    ];
+    let serverTimeOffset = 0;
+    let isMemoryMode = false;
+    let locationDeniedLocked = false;
+    const forcePreviewGallery = new URLSearchParams(window.location.search).get("mode") === "galeri";
+
+    async function syncServerTime() {
+      try {
+        const res = await fetch(window.location.href, { method: "HEAD", cache: "no-store" });
+        const dateHeader = res.headers.get("Date");
+        if (dateHeader) {
+          serverTimeOffset = new Date(dateHeader).getTime() - Date.now();
+        }
+      } catch (e) {
+        serverTimeOffset = 0;
+      }
+    }
+
+    function getRealNow() {
+      return Date.now() + serverTimeOffset;
+    }
+
+    function getDistanceMeter(lat1, lon1, lat2, lon2) {
+      const R = 6371000;
+      const toRad = (deg) => deg * (Math.PI / 180);
+      const dLat = toRad(lat2 - lat1);
+      const dLon = toRad(lon2 - lon1);
+      const a = Math.sin(dLat / 2) ** 2 +
+        Math.cos(toRad(lat1)) * Math.cos(toRad(lat2)) * Math.sin(dLon / 2) ** 2;
+      return R * (2 * Math.atan2(Math.sqrt(a), Math.sqrt(1 - a)));
+    }
+
+    function activateMemoryMode() {
+      isMemoryMode = true;
+      document.getElementById("coverScreen").style.display = "none";
+      document.getElementById("missionScreen").style.display = "none";
+      document.getElementById("uploadCard").style.display = "none";
+      document.getElementById("mainBackBtn").style.display = "none";
+      document.getElementById("activeGuestLabel").textContent = "Album Kenangan · Terima Kasih Telah Hadir";
+      document.getElementById("memoryCoverScreen").style.display = "flex";
+    }
+
+    function openMemoryGallery() {
+      const cover = document.getElementById("memoryCoverScreen");
+      cover.style.opacity = "0";
+      cover.style.transform = "translateY(-18px)";
+      setTimeout(() => { cover.style.display = "none"; }, 550);
+      currentView = "free";
+      history.replaceState({ view: "free" }, "");
+      playMusic();
+    }
+
+    function playMusic() {
+      const audio = document.getElementById("bgMusic");
+      const btn = document.getElementById("musicBtn");
+      btn.style.display = "flex";
+      audio.play().then(() => {
+        btn.classList.add("playing");
+        btn.textContent = "♫";
+      }).catch(() => {
+        btn.classList.remove("playing");
+        btn.textContent = "▶";
+      });
+    }
+
+    function toggleMusic() {
+      const audio = document.getElementById("bgMusic");
+      const btn = document.getElementById("musicBtn");
+      if (audio.paused) {
+        audio.play();
+        btn.classList.add("playing");
+        btn.textContent = "♫";
+      } else {
+        audio.pause();
+        btn.classList.remove("playing");
+        btn.textContent = "▶";
+      }
+    }
+
+    function lockUploadBecauseLocationDenied() {
+      locationDeniedLocked = true;
+      const uploadCard = document.getElementById("uploadCard");
+      if (uploadCard) {
+        uploadCard.innerHTML = `
+          <div class="lock-notice">
+            <h3>Fitur Unggah Dikunci</h3>
+            <p>Karena izin lokasi tidak diberikan, fitur kamera dan unggah foto dinonaktifkan. Kamu tetap bisa melihat dan mengunduh semua foto di <strong>Galeri Bersama</strong> di bawah ini.</p>
+          </div>
+        `;
+      }
+    }
+
+    // 1 Kali Klik: Cek Waktu Internet -> Cek Lokasi 2 Titik -> Lanjut Upload
+    async function verifyBeforeUpload(onStatus) {
+      await syncServerTime();
+      if (forcePreviewGallery || getRealNow() >= UPLOAD_DEADLINE) {
+        activateMemoryMode();
+        return false;
+      }
+      if (locationDeniedLocked) {
+        return false;
+      }
+      if (!navigator.geolocation) {
+        lockUploadBecauseLocationDenied();
+        return false;
+      }
+
+      if (onStatus) onStatus("Memeriksa lokasi acara...");
+
+      return new Promise((resolve) => {
+        navigator.geolocation.getCurrentPosition(
+          (pos) => {
+            const uLat = pos.coords.latitude;
+            const uLng = pos.coords.longitude;
+            const inside = VENUE_POINTS.some(v => getDistanceMeter(uLat, uLng, v.lat, v.lng) <= v.radius);
+            if (!inside) {
+              if (onStatus) onStatus("Gagal membagikan momen karena kamu berada di luar lokasi acara.");
+              resolve(false);
+            } else {
+              resolve(true);
+            }
+          },
+          () => {
+            lockUploadBecauseLocationDenied();
+            if (onStatus) onStatus("Izin lokasi ditolak. Fitur unggah dikunci, hanya bisa unduh foto.");
+            resolve(false);
+          },
+          { enableHighAccuracy: true, timeout: 10000, maximumAge: 60000 }
+        );
+      });
+    }
+
     const FILTERS = {
       none: "none",
       digicam: "contrast(1.32) saturate(1.48) brightness(1.06) hue-rotate(-8deg)",
@@ -1323,7 +1563,6 @@
     let edDirty = false;
     let touchStartX = 0;
 
-    // ====== NAVIGASI & TOMBOL KEMBALI HP (POPSTATE) ======
     let currentView = "cover";
     history.replaceState({ view: "cover" }, "");
 
@@ -1336,28 +1575,19 @@
 
     function requestCloseCurrentView() {
       if (missionBusy) return;
-      if (currentView !== "cover") {
-        history.back();
-      }
+      if (currentView !== "cover") history.back();
     }
 
     window.addEventListener("popstate", (e) => {
       const target = (e.state && e.state.view) ? e.state.view : "cover";
-
-      // Jika sedang upload foto misi, cegah keluar dengan mengembalikan state
-      if (missionBusy) {
-        history.pushState({ view: currentView }, "");
-        return;
-      }
+      if (missionBusy) { history.pushState({ view: currentView }, ""); return; }
 
       if (currentView === "lightbox") {
         document.getElementById("lightboxModal").style.display = "none";
         lightboxIdx = -1;
       } else if (currentView === "editor") {
         document.getElementById("editorModal").style.display = "none";
-        editingIndex = -1;
-        edBaseImg = null;
-        renderQueue();
+        editingIndex = -1; edBaseImg = null; renderQueue();
       } else if (currentView === "camera") {
         if (currentStream) { currentStream.getTracks().forEach(t => t.stop()); currentStream = null; }
         imageCapture = null;
@@ -1366,7 +1596,11 @@
       }
 
       currentView = target;
-
+      if (isMemoryMode) {
+        document.getElementById("coverScreen").style.display = "none";
+        document.getElementById("missionScreen").style.display = "none";
+        return;
+      }
       if (target === "cover") {
         document.getElementById("coverScreen").style.display = "flex";
         document.getElementById("missionScreen").style.display = "none";
@@ -1387,12 +1621,7 @@
     });
 
     function getMissionFilename() {
-      const words = currentMission
-        .replace(/[^a-zA-Z0-9\s]/g, "")
-        .trim()
-        .split(/\s+/)
-        .slice(0, 4)
-        .join("-");
+      const words = currentMission.replace(/[^a-zA-Z0-9\s]/g, "").trim().split(/\s+/).slice(0, 4).join("-");
       return `Wedding-Hyun-Lis_${words || "Misi"}.jpg`;
     }
 
@@ -1429,18 +1658,13 @@
       document.getElementById("missionStatus").textContent = "";
       document.getElementById("missionProgressWrap").style.display = "none";
       document.getElementById("missionToGalleryBtn").style.display = "none";
-      missionBaseImg = null;
-      missionFilterKey = "none";
-      missionPreparedDataUrl = "";
-      missionPreparedFile = null;
-      missionUploaded = false;
+      missionBaseImg = null; missionFilterKey = "none";
+      missionPreparedDataUrl = ""; missionPreparedFile = null; missionUploaded = false;
       randomizeMission();
       pushView("mission");
     }
 
-    function handleMissionBackClick() {
-      requestCloseCurrentView();
-    }
+    function handleMissionBackClick() { requestCloseCurrentView(); }
 
     function goToGalleryFromMission() {
       if (missionBusy) return;
@@ -1457,13 +1681,11 @@
     function randomizeMission() {
       currentMission = MISSIONS[Math.floor(Math.random() * MISSIONS.length)];
       const el = document.getElementById("missionCardText");
-      el.style.animation = "none";
-      el.offsetHeight;
+      el.style.animation = "none"; el.offsetHeight;
       el.style.animation = "textReveal 0.45s ease, softGlowText 3.2s ease-in-out infinite";
       el.textContent = `"${currentMission}"`;
     }
 
-    // ====== OVERLAY SVG ======
     function getOverlaySVG(frameType, w = 900, h = 1200) {
       if (frameType === "minimal") {
         return `
@@ -1517,15 +1739,11 @@
     }
 
     function wrapTextLines(ctx, text, maxWidth) {
-      const words = text.split(" ");
-      const lines = [];
-      let line = "";
+      const words = text.split(" "); const lines = []; let line = "";
       for (let i = 0; i < words.length; i++) {
         const test = line ? line + " " + words[i] : words[i];
-        if (ctx.measureText(test).width > maxWidth && line) {
-          lines.push(line);
-          line = words[i];
-        } else line = test;
+        if (ctx.measureText(test).width > maxWidth && line) { lines.push(line); line = words[i]; }
+        else line = test;
       }
       if (line) lines.push(line);
       return lines.slice(0, 2);
@@ -1597,13 +1815,8 @@
       const targetRatio = cw / ch;
       const imgRatio = vw / vh;
       let sx = 0, sy = 0, sw = vw, sh = vh;
-      if (imgRatio > targetRatio) {
-        sw = vh * targetRatio;
-        sx = (vw - sw) / 2;
-      } else {
-        sh = vw / targetRatio;
-        sy = (vh - sh) / 2;
-      }
+      if (imgRatio > targetRatio) { sw = vh * targetRatio; sx = (vw - sw) / 2; }
+      else { sh = vw / targetRatio; sy = (vh - sh) / 2; }
 
       ctx.save();
       ctx.filter = FILTERS[filterKey] || "none";
@@ -1616,11 +1829,7 @@
         const url = URL.createObjectURL(svgBlob);
         await new Promise((resolve) => {
           const overlay = new Image();
-          overlay.onload = () => {
-            ctx.drawImage(overlay, 0, 0, cw, ch);
-            URL.revokeObjectURL(url);
-            resolve();
-          };
+          overlay.onload = () => { ctx.drawImage(overlay, 0, 0, cw, ch); URL.revokeObjectURL(url); resolve(); };
           overlay.src = url;
         });
       }
@@ -1637,96 +1846,92 @@
     async function prepareMissionOutput() {
       if (!missionBaseImg) return;
       await renderComposite(missionBaseImg, missionFilterKey, "polaroid", document.getElementById("missionCanvas"), 0.55, currentMission);
-
       const fullCanvas = document.createElement("canvas");
       await renderComposite(missionBaseImg, missionFilterKey, "polaroid", fullCanvas, 1, currentMission);
       missionPreparedDataUrl = fullCanvas.toDataURL("image/jpeg", 0.93);
-
       const filename = getMissionFilename();
       fullCanvas.toBlob((blob) => {
-        if (blob) {
-          missionPreparedFile = new File([blob], filename, { type: "image/jpeg" });
-        }
+        if (blob) missionPreparedFile = new File([blob], filename, { type: "image/jpeg" });
       }, "image/jpeg", 0.93);
     }
 
     document.getElementById("missionCameraInput").addEventListener("change", async function(e) {
       const file = e.target.files[0];
       if (!file) return;
-
       const rawDataUrl = await readAndCapGalleryFile(file);
       missionBaseImg = await loadImage(rawDataUrl);
-      missionFilterKey = "none";
-      missionUploaded = false;
-      e.target.value = "";
-
+      missionFilterKey = "none"; missionUploaded = false; e.target.value = "";
       document.getElementById("missionPromptBox").style.display = "none";
       document.getElementById("missionPreviewBox").style.display = "flex";
       document.getElementById("missionStatus").textContent = "";
       document.getElementById("missionProgressWrap").style.display = "none";
       document.getElementById("missionToGalleryBtn").style.display = "none";
-
-      document.querySelectorAll("#missionFilterRow .chip").forEach(c => {
-        c.classList.toggle("active", c.dataset.mfilter === "none");
-      });
-
+      document.querySelectorAll("#missionFilterRow .chip").forEach(c => { c.classList.toggle("active", c.dataset.mfilter === "none"); });
       pushView("missionPreview");
       await prepareMissionOutput();
     });
 
     async function setMissionFilter(key) {
       if (missionBusy) return;
-      missionFilterKey = key;
-      missionUploaded = false;
+      missionFilterKey = key; missionUploaded = false;
       document.getElementById("missionStatus").textContent = "";
       document.getElementById("missionProgressWrap").style.display = "none";
       document.getElementById("missionToGalleryBtn").style.display = "none";
-      document.querySelectorAll("#missionFilterRow .chip").forEach(c => {
-        c.classList.toggle("active", c.dataset.mfilter === key);
-      });
+      document.querySelectorAll("#missionFilterRow .chip").forEach(c => { c.classList.toggle("active", c.dataset.mfilter === key); });
       await prepareMissionOutput();
     }
 
-    function uploadMissionIfNeeded() {
+    async function uploadMissionIfNeeded() {
       const statusEl = document.getElementById("missionStatus");
       const progWrap = document.getElementById("missionProgressWrap");
       const progBar = document.getElementById("missionProgressBar");
 
       if (missionUploaded) {
         statusEl.textContent = "Foto ini sudah tersimpan di album bersama.";
-        return;
+        return true;
       }
 
       setMissionBusy(true);
+      const allowed = await verifyBeforeUpload((msg) => { statusEl.textContent = msg; });
+      if (!allowed) {
+        setMissionBusy(false);
+        return false;
+      }
+
       progWrap.style.display = "block";
       progBar.classList.remove("done");
       statusEl.textContent = "Mengunggah ke album bersama...";
 
-      fetch(SCRIPT_URL, {
-        method: "POST",
-        body: JSON.stringify({
-          name: `${guestName} (Misi)`,
-          mimeType: "image/jpeg",
-          image: missionPreparedDataUrl
-        })
-      }).then((r) => r.json()).then(() => {
+      try {
+        const r = await fetch(SCRIPT_URL, {
+          method: "POST",
+          body: JSON.stringify({
+            name: `${guestName} (Misi)`,
+            mimeType: "image/jpeg",
+            image: missionPreparedDataUrl
+          })
+        });
+        await r.json();
         missionUploaded = true;
         progBar.classList.add("done");
         statusEl.textContent = "Tersimpan di album Hayyun & Lilis!";
         document.getElementById("missionToGalleryBtn").style.display = "inline-block";
         loadGallery();
-      }).catch(() => {
+        return true;
+      } catch (e) {
         missionUploaded = false;
         progWrap.style.display = "none";
         statusEl.textContent = "Gagal mengunggah, coba tekan lagi.";
-      }).finally(() => {
+        return false;
+      } finally {
         setMissionBusy(false);
-      });
+      }
     }
 
-    function missionShareAndSave() {
+    async function missionShareAndSave() {
       if (!missionPreparedDataUrl || missionBusy) return;
-      uploadMissionIfNeeded();
+      const ok = await uploadMissionIfNeeded();
+      if (!ok) return;
 
       if (missionPreparedFile && navigator.canShare && navigator.canShare({ files: [missionPreparedFile] })) {
         navigator.share({
@@ -1739,20 +1944,17 @@
       }
     }
 
-    function missionDownloadOnly() {
+    async function missionDownloadOnly() {
       if (!missionPreparedDataUrl || missionBusy) return;
-      uploadMissionIfNeeded();
+      await uploadMissionIfNeeded();
       triggerDownload(missionPreparedDataUrl, getMissionFilename());
     }
 
     function triggerDownload(dataUrl, filename) {
       const a = document.createElement("a");
-      a.href = dataUrl;
-      a.download = filename;
-      a.click();
+      a.href = dataUrl; a.download = filename; a.click();
     }
 
-    // ====== LIGHTBOX PRATINJAU GALERI (Swipe + Unduh) ======
     function openLightbox(idx) {
       if (!galleryPhotos.length) return;
       lightboxIdx = idx;
@@ -1773,8 +1975,7 @@
     function navigateLightbox(delta) {
       const next = lightboxIdx + delta;
       if (next < 0 || next >= galleryPhotos.length) return;
-      lightboxIdx = next;
-      updateLightboxUI();
+      lightboxIdx = next; updateLightboxUI();
     }
 
     const lbStage = document.getElementById("lightboxStage");
@@ -1782,17 +1983,13 @@
     lbStage.addEventListener("touchend", (e) => {
       const diff = e.changedTouches[0].screenX - lbTouchStartX;
       if (Math.abs(diff) < 55) return;
-      if (diff < 0) navigateLightbox(1);
-      else navigateLightbox(-1);
+      if (diff < 0) navigateLightbox(1); else navigateLightbox(-1);
     }, { passive: true });
 
-    // ====== MODE BEBAS (MULTI-FOTO) ======
     async function openCamera() {
-      if (photoQueue.length >= MAX_PHOTOS) return;
+      if (photoQueue.length >= MAX_PHOTOS || locationDeniedLocked || isMemoryMode) return;
       document.getElementById("cameraModal").style.display = "flex";
-      updateCamCounter();
-      updateCamFrameOverlay();
-      pushView("camera");
+      updateCamCounter(); updateCamFrameOverlay(); pushView("camera");
       await startStream();
     }
 
@@ -1855,9 +2052,7 @@
               <div class="lp-date">27 · 12 · 2026</div>
             </div>
           </div>`;
-      } else {
-        overlay.innerHTML = getOverlaySVG(camFrameKey, 900, 1200);
-      }
+      } else overlay.innerHTML = getOverlaySVG(camFrameKey, 900, 1200);
     }
 
     function updateCamCounter() {
@@ -1888,7 +2083,6 @@
           });
         } catch (e) { rawDataUrl = ""; }
       }
-
       if (!rawDataUrl) {
         const rawCanvas = document.createElement("canvas");
         rawCanvas.width = video.videoWidth; rawCanvas.height = video.videoHeight;
@@ -1911,6 +2105,7 @@
     }
 
     document.getElementById("galleryInput").addEventListener("change", async function(e) {
+      if (locationDeniedLocked || isMemoryMode) return;
       const files = Array.from(e.target.files);
       if (!files.length) return;
       document.getElementById("statusText").textContent = "Menyiapkan foto...";
@@ -1980,8 +2175,7 @@
       const item = photoQueue[idx];
       edFilterKey = item.filter; edFrameKey = item.frame; edDirty = false;
       document.getElementById("editorModal").style.display = "flex";
-      updateEditorNavUI(); syncEditorChips();
-      pushView("editor");
+      updateEditorNavUI(); syncEditorChips(); pushView("editor");
       edBaseImg = await loadImage(item.raw);
       await renderEditorPreview();
     }
@@ -2069,10 +2263,18 @@
       const progressPercent = document.getElementById("progressPercent");
       const progressFill = document.getElementById("progressFill");
       const statusText = document.getElementById("statusText");
+
+      btn.disabled = true;
+      const allowed = await verifyBeforeUpload((msg) => { statusText.textContent = msg; });
+      if (!allowed) {
+        btn.disabled = false;
+        return;
+      }
+
       const total = photoQueue.length;
       let successCount = 0;
 
-      btn.disabled = true; statusText.textContent = "";
+      statusText.textContent = "";
       progressBox.style.display = "block"; progressFill.style.width = "0%";
 
       for (let i = 0; i < total; i++) {
@@ -2124,7 +2326,13 @@
       }
     }
 
-    loadGallery();
+    (async function initApp() {
+      await syncServerTime();
+      if (forcePreviewGallery || getRealNow() >= UPLOAD_DEADLINE) {
+        activateMemoryMode();
+      }
+      loadGallery();
+    })();
   </script>
 </body>
 </html>

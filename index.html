@@ -295,22 +295,6 @@
       to { transform: rotate(360deg); }
     }
 
-    .lock-notice {
-      text-align: center;
-      padding: 8px 4px;
-    }
-    .lock-notice h3 {
-      font-family: 'Cinzel', serif;
-      color: var(--gold);
-      font-size: 16px;
-      margin-bottom: 6px;
-    }
-    .lock-notice p {
-      font-size: 12.5px;
-      line-height: 1.55;
-      color: rgba(253, 248, 242, 0.88);
-    }
-
     input[type="file"] { display: none; }
 
     /* ================= LAYAR MISI 1 LAYAR TANPA SCROLL (bg-ai-3.jpg) ================= */
@@ -1353,15 +1337,10 @@
     const BASE_W = 1440;
     const BASE_H = 1920;
 
-    // ====== PENGAMAN WAKTU (ANTI-CURANG) & 2 TITIK LOKASI (GEOFENCING) ======
+    // ====== PENGAMAN WAKTU ANTI-CURANG (TANPA BATAS LOKASI) ======
     const UPLOAD_DEADLINE = new Date("2026-12-28T00:00:00+08:00").getTime();
-    const VENUE_POINTS = [
-      { name: "Akad (Bolongnge)", lat: -5.3782050, lng: 120.2199702, radius: 400 },
-      { name: "Resepsi (Bontotangnga)", lat: -5.3733148, lng: 120.1976200, radius: 400 }
-    ];
     let serverTimeOffset = 0;
     let isMemoryMode = false;
-    let locationDeniedLocked = false;
     const forcePreviewGallery = new URLSearchParams(window.location.search).get("mode") === "galeri";
 
     async function syncServerTime() {
@@ -1378,16 +1357,6 @@
 
     function getRealNow() {
       return Date.now() + serverTimeOffset;
-    }
-
-    function getDistanceMeter(lat1, lon1, lat2, lon2) {
-      const R = 6371000;
-      const toRad = (deg) => deg * (Math.PI / 180);
-      const dLat = toRad(lat2 - lat1);
-      const dLon = toRad(lon2 - lon1);
-      const a = Math.sin(dLat / 2) ** 2 +
-        Math.cos(toRad(lat1)) * Math.cos(toRad(lat2)) * Math.sin(dLon / 2) ** 2;
-      return R * (2 * Math.atan2(Math.sqrt(a), Math.sqrt(1 - a)));
     }
 
     function activateMemoryMode() {
@@ -1437,57 +1406,14 @@
       }
     }
 
-    function lockUploadBecauseLocationDenied() {
-      locationDeniedLocked = true;
-      const uploadCard = document.getElementById("uploadCard");
-      if (uploadCard) {
-        uploadCard.innerHTML = `
-          <div class="lock-notice">
-            <h3>Fitur Unggah Dikunci</h3>
-            <p>Karena izin lokasi tidak diberikan, fitur kamera dan unggah foto dinonaktifkan. Kamu tetap bisa melihat dan mengunduh semua foto di <strong>Galeri Bersama</strong> di bawah ini.</p>
-          </div>
-        `;
-      }
-    }
-
-    // 1 Kali Klik: Cek Waktu Internet -> Cek Lokasi 2 Titik -> Lanjut Upload
-    async function verifyBeforeUpload(onStatus) {
+    // 1 Kali Klik: Cek Waktu Internet Saja (Batas Lokasi Dihapus)
+    async function verifyBeforeUpload() {
       await syncServerTime();
       if (forcePreviewGallery || getRealNow() >= UPLOAD_DEADLINE) {
         activateMemoryMode();
         return false;
       }
-      if (locationDeniedLocked) {
-        return false;
-      }
-      if (!navigator.geolocation) {
-        lockUploadBecauseLocationDenied();
-        return false;
-      }
-
-      if (onStatus) onStatus("Memeriksa lokasi acara...");
-
-      return new Promise((resolve) => {
-        navigator.geolocation.getCurrentPosition(
-          (pos) => {
-            const uLat = pos.coords.latitude;
-            const uLng = pos.coords.longitude;
-            const inside = VENUE_POINTS.some(v => getDistanceMeter(uLat, uLng, v.lat, v.lng) <= v.radius);
-            if (!inside) {
-              if (onStatus) onStatus("Gagal membagikan momen karena kamu berada di luar lokasi acara.");
-              resolve(false);
-            } else {
-              resolve(true);
-            }
-          },
-          () => {
-            lockUploadBecauseLocationDenied();
-            if (onStatus) onStatus("Izin lokasi ditolak. Fitur unggah dikunci, hanya bisa unduh foto.");
-            resolve(false);
-          },
-          { enableHighAccuracy: true, timeout: 10000, maximumAge: 60000 }
-        );
-      });
+      return true;
     }
 
     const FILTERS = {
@@ -1892,7 +1818,7 @@
       }
 
       setMissionBusy(true);
-      const allowed = await verifyBeforeUpload((msg) => { statusEl.textContent = msg; });
+      const allowed = await verifyBeforeUpload();
       if (!allowed) {
         setMissionBusy(false);
         return false;
@@ -1987,7 +1913,7 @@
     }, { passive: true });
 
     async function openCamera() {
-      if (photoQueue.length >= MAX_PHOTOS || locationDeniedLocked || isMemoryMode) return;
+      if (photoQueue.length >= MAX_PHOTOS || isMemoryMode) return;
       document.getElementById("cameraModal").style.display = "flex";
       updateCamCounter(); updateCamFrameOverlay(); pushView("camera");
       await startStream();
@@ -2105,7 +2031,7 @@
     }
 
     document.getElementById("galleryInput").addEventListener("change", async function(e) {
-      if (locationDeniedLocked || isMemoryMode) return;
+      if (isMemoryMode) return;
       const files = Array.from(e.target.files);
       if (!files.length) return;
       document.getElementById("statusText").textContent = "Menyiapkan foto...";
@@ -2265,7 +2191,7 @@
       const statusText = document.getElementById("statusText");
 
       btn.disabled = true;
-      const allowed = await verifyBeforeUpload((msg) => { statusText.textContent = msg; });
+      const allowed = await verifyBeforeUpload();
       if (!allowed) {
         btn.disabled = false;
         return;

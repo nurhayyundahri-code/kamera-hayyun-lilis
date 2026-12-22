@@ -158,7 +158,7 @@
 
     .btn svg { width: 16px; height: 16px; flex-shrink: 0; }
     .btn:active { transform: scale(0.97); }
-    .btn:disabled { opacity: 0.55; cursor: not-allowed; }
+    .btn:disabled { opacity: 0.5; cursor: not-allowed; }
 
     .btn-gold {
       background: linear-gradient(135deg, var(--gold), #b88e1f);
@@ -199,7 +199,8 @@
       flex-shrink: 0;
     }
 
-    /* Ghost button minimalis untuk Sticky Bar */
+    .icon-circle-btn:disabled { opacity: 0.45; cursor: not-allowed; }
+
     .icon-ghost-btn {
       width: 36px; height: 36px;
       border-radius: 50%;
@@ -214,9 +215,7 @@
       transition: background 0.15s ease;
     }
 
-    .icon-ghost-btn:active {
-      background: rgba(212, 175, 55, 0.16);
-    }
+    .icon-ghost-btn:active { background: rgba(212, 175, 55, 0.16); }
 
     /* Tombol Kembali Tunggal — Fixed di Pojok Kiri Atas */
     #mainBackBtn {
@@ -362,6 +361,39 @@
       flex-shrink: 0;
     }
 
+    /* Bar Progres Berjalan (Shimmer) untuk Upload Misi */
+    #missionProgressWrap {
+      display: none;
+      width: 100%;
+      height: 5px;
+      border-radius: 99px;
+      background: rgba(255, 255, 255, 0.14);
+      overflow: hidden;
+      position: relative;
+    }
+
+    @keyframes indeterminateSlide {
+      0% { left: -40%; width: 40%; }
+      50% { left: 30%; width: 55%; }
+      100% { left: 100%; width: 40%; }
+    }
+
+    .mission-progress-bar {
+      position: absolute;
+      top: 0; bottom: 0;
+      border-radius: 99px;
+      background: linear-gradient(90deg, #b88e1f, var(--gold-soft), #b88e1f);
+      animation: indeterminateSlide 1.3s ease-in-out infinite;
+    }
+
+    .mission-progress-bar.done {
+      position: static;
+      width: 100%;
+      height: 100%;
+      animation: none;
+      background: linear-gradient(90deg, #b88e1f, var(--gold-soft));
+    }
+
     #missionStatus {
       text-align: center;
       font-size: 12px;
@@ -385,6 +417,8 @@
       text-decoration: underline;
       cursor: pointer;
     }
+
+    .mission-link-btn:disabled { opacity: 0.45; cursor: not-allowed; }
 
     #missionToGalleryBtn {
       display: none;
@@ -589,7 +623,6 @@
       gap: 12px;
     }
 
-    /* Thumbnail di-zoom sedikit agar pinggiran frame terpotong rapi */
     .photo-item {
       position: relative;
       border-radius: 14px;
@@ -784,6 +817,7 @@
     }
 
     .chip.active { background: var(--gold); color: #24050c; border-color: var(--gold); font-weight: 600; }
+    .chip:disabled { opacity: 0.45; cursor: not-allowed; }
 
     .shutter-row {
       display: grid;
@@ -902,7 +936,7 @@
 
     <div class="mission-wrap">
       <div class="mission-top-bar">
-        <button class="icon-circle-btn" onclick="backToCoverFromMission()" aria-label="Kembali">
+        <button id="missionBackBtn" class="icon-circle-btn" onclick="handleMissionBackClick()" aria-label="Kembali">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="18" height="18">
             <polyline points="15 18 9 12 15 6"></polyline>
           </svg>
@@ -949,6 +983,10 @@
             <button class="chip" data-mfilter="moody" onclick="setMissionFilter('moody')">Moody Burgundy</button>
           </div>
 
+          <div id="missionProgressWrap">
+            <div id="missionProgressBar" class="mission-progress-bar"></div>
+          </div>
+
           <div id="missionStatus"></div>
 
           <div class="btn-group">
@@ -962,13 +1000,13 @@
               </svg>
               Bagikan
             </button>
-            <button class="btn btn-outline" onclick="document.getElementById('missionCameraInput').click()">
+            <button id="missionRetakeBtn" class="btn btn-outline" onclick="document.getElementById('missionCameraInput').click()">
               Ambil Ulang
             </button>
           </div>
 
           <div class="mission-bottom-links">
-            <button class="mission-link-btn" onclick="missionDownloadOnly()">Unduh Foto</button>
+            <button id="missionDownloadBtn" class="mission-link-btn" onclick="missionDownloadOnly()">Unduh Foto</button>
             <button id="missionToGalleryBtn" class="mission-link-btn" onclick="goToGalleryFromMission()">Lihat Galeri Bersama</button>
           </div>
         </div>
@@ -977,7 +1015,7 @@
   </div>
 
   <!-- TOMBOL KEMBALI TUNGGAL — POJOK KIRI ATAS HALAMAN UTAMA -->
-  <button id="mainBackBtn" class="icon-ghost-btn" onclick="openCover()" aria-label="Kembali">
+  <button id="mainBackBtn" class="icon-ghost-btn" onclick="requestCloseCurrentView()" aria-label="Kembali">
     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="20" height="20">
       <polyline points="15 18 9 12 15 6"></polyline>
     </svg>
@@ -1059,7 +1097,7 @@
   <!-- LIGHTBOX PRATINJAU GALERI (Swipe Kiri/Kanan + Unduh) -->
   <div id="lightboxModal">
     <div class="cam-top">
-      <button class="icon-circle-btn" onclick="closeLightbox()" aria-label="Tutup">
+      <button class="icon-circle-btn" onclick="requestCloseCurrentView()" aria-label="Tutup">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="18" height="18">
           <line x1="18" y1="6" x2="6" y2="18"></line>
           <line x1="6" y1="6" x2="18" y2="18"></line>
@@ -1098,7 +1136,7 @@
   <!-- FULLSCREEN LIVE CAMERA (MODE BEBAS) -->
   <div id="cameraModal">
     <div class="cam-top">
-      <button class="icon-circle-btn" onclick="closeCamera()" aria-label="Tutup">
+      <button class="icon-circle-btn" onclick="requestCloseCurrentView()" aria-label="Tutup">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="18" height="18">
           <line x1="18" y1="6" x2="6" y2="18"></line>
           <line x1="6" y1="6" x2="18" y2="18"></line>
@@ -1145,7 +1183,7 @@
       <div class="shutter-row">
         <div></div>
         <button class="shutter-btn" onclick="captureShot()" aria-label="Jepret Foto"></button>
-        <button id="camDoneBtn" class="done-btn" onclick="closeCamera()" disabled>Selesai</button>
+        <button id="camDoneBtn" class="done-btn" onclick="requestCloseCurrentView()" disabled>Selesai</button>
       </div>
     </div>
   </div>
@@ -1153,7 +1191,7 @@
   <!-- EDITOR PRATINJAU (MODE BEBAS) -->
   <div id="editorModal">
     <div class="cam-top">
-      <button class="icon-circle-btn" onclick="closeEditor()" aria-label="Tutup">
+      <button class="icon-circle-btn" onclick="requestCloseCurrentView()" aria-label="Tutup">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="18" height="18">
           <line x1="18" y1="6" x2="6" y2="18"></line>
           <line x1="6" y1="6" x2="18" y2="18"></line>
@@ -1200,7 +1238,7 @@
       </div>
 
       <div class="btn-group" style="margin-top:10px;">
-        <button class="btn btn-outline" onclick="closeEditor()">Tutup</button>
+        <button class="btn btn-outline" onclick="requestCloseCurrentView()">Tutup</button>
         <button class="btn btn-gold" onclick="saveAndCloseEditor()">Simpan</button>
       </div>
     </div>
@@ -1212,7 +1250,6 @@
     const BASE_W = 1440;
     const BASE_H = 1920;
 
-    // Filter sudah di-upgrade supaya lebih tegas dan berkarakter
     const FILTERS = {
       none: "none",
       digicam: "contrast(1.32) saturate(1.48) brightness(1.06) hue-rotate(-8deg)",
@@ -1267,6 +1304,7 @@
     let missionPreparedDataUrl = "";
     let missionPreparedFile = null;
     let missionUploaded = false;
+    let missionBusy = false;
 
     let galleryPhotos = [];
     let lightboxIdx = -1;
@@ -1285,6 +1323,89 @@
     let edDirty = false;
     let touchStartX = 0;
 
+    // ====== NAVIGASI & TOMBOL KEMBALI HP (POPSTATE) ======
+    let currentView = "cover";
+    history.replaceState({ view: "cover" }, "");
+
+    function pushView(view) {
+      if (currentView !== view) {
+        currentView = view;
+        history.pushState({ view }, "");
+      }
+    }
+
+    function requestCloseCurrentView() {
+      if (missionBusy) return;
+      if (currentView !== "cover") {
+        history.back();
+      }
+    }
+
+    window.addEventListener("popstate", (e) => {
+      const target = (e.state && e.state.view) ? e.state.view : "cover";
+
+      // Jika sedang upload foto misi, cegah keluar dengan mengembalikan state
+      if (missionBusy) {
+        history.pushState({ view: currentView }, "");
+        return;
+      }
+
+      if (currentView === "lightbox") {
+        document.getElementById("lightboxModal").style.display = "none";
+        lightboxIdx = -1;
+      } else if (currentView === "editor") {
+        document.getElementById("editorModal").style.display = "none";
+        editingIndex = -1;
+        edBaseImg = null;
+        renderQueue();
+      } else if (currentView === "camera") {
+        if (currentStream) { currentStream.getTracks().forEach(t => t.stop()); currentStream = null; }
+        imageCapture = null;
+        document.getElementById("cameraModal").style.display = "none";
+        renderQueue();
+      }
+
+      currentView = target;
+
+      if (target === "cover") {
+        document.getElementById("coverScreen").style.display = "flex";
+        document.getElementById("missionScreen").style.display = "none";
+      } else if (target === "mission") {
+        document.getElementById("coverScreen").style.display = "none";
+        document.getElementById("missionScreen").style.display = "flex";
+        document.getElementById("missionPromptBox").style.display = "flex";
+        document.getElementById("missionPreviewBox").style.display = "none";
+      } else if (target === "missionPreview") {
+        document.getElementById("coverScreen").style.display = "none";
+        document.getElementById("missionScreen").style.display = "flex";
+        document.getElementById("missionPromptBox").style.display = "none";
+        document.getElementById("missionPreviewBox").style.display = "flex";
+      } else if (target === "free") {
+        document.getElementById("coverScreen").style.display = "none";
+        document.getElementById("missionScreen").style.display = "none";
+      }
+    });
+
+    function getMissionFilename() {
+      const words = currentMission
+        .replace(/[^a-zA-Z0-9\s]/g, "")
+        .trim()
+        .split(/\s+/)
+        .slice(0, 4)
+        .join("-");
+      return `Wedding-Hyun-Lis_${words || "Misi"}.jpg`;
+    }
+
+    function setMissionBusy(busy) {
+      missionBusy = busy;
+      document.getElementById("missionShareBtn").disabled = busy;
+      document.getElementById("missionRetakeBtn").disabled = busy;
+      document.getElementById("missionDownloadBtn").disabled = busy;
+      document.getElementById("missionToGalleryBtn").disabled = busy;
+      document.getElementById("missionBackBtn").disabled = busy;
+      document.querySelectorAll("#missionFilterRow .chip").forEach(c => { c.disabled = busy; });
+    }
+
     function getGuestNameFromCover() {
       const val = document.getElementById("coverGuestName").value.trim();
       guestName = val || "Tamu";
@@ -1292,15 +1413,11 @@
       document.getElementById("missionGreeting").textContent = `Hai, ${guestName}!`;
     }
 
-    function openCover() {
-      document.getElementById("missionScreen").style.display = "none";
-      document.getElementById("coverScreen").style.display = "flex";
-    }
-
     function enterFreeMode() {
       getGuestNameFromCover();
       document.getElementById("coverScreen").style.display = "none";
       document.getElementById("missionScreen").style.display = "none";
+      pushView("free");
     }
 
     function enterMissionMode() {
@@ -1310,6 +1427,7 @@
       document.getElementById("missionPromptBox").style.display = "flex";
       document.getElementById("missionPreviewBox").style.display = "none";
       document.getElementById("missionStatus").textContent = "";
+      document.getElementById("missionProgressWrap").style.display = "none";
       document.getElementById("missionToGalleryBtn").style.display = "none";
       missionBaseImg = null;
       missionFilterKey = "none";
@@ -1317,16 +1435,19 @@
       missionPreparedFile = null;
       missionUploaded = false;
       randomizeMission();
+      pushView("mission");
     }
 
-    function backToCoverFromMission() {
-      document.getElementById("missionScreen").style.display = "none";
-      document.getElementById("coverScreen").style.display = "flex";
+    function handleMissionBackClick() {
+      requestCloseCurrentView();
     }
 
     function goToGalleryFromMission() {
+      if (missionBusy) return;
       document.getElementById("missionScreen").style.display = "none";
       document.getElementById("coverScreen").style.display = "none";
+      currentView = "free";
+      history.replaceState({ view: "free" }, "");
       loadGallery();
       setTimeout(() => {
         document.getElementById("gallerySection").scrollIntoView({ behavior: "smooth", block: "start" });
@@ -1521,9 +1642,10 @@
       await renderComposite(missionBaseImg, missionFilterKey, "polaroid", fullCanvas, 1, currentMission);
       missionPreparedDataUrl = fullCanvas.toDataURL("image/jpeg", 0.93);
 
+      const filename = getMissionFilename();
       fullCanvas.toBlob((blob) => {
         if (blob) {
-          missionPreparedFile = new File([blob], "misi-hayyun-lilis.jpg", { type: "image/jpeg" });
+          missionPreparedFile = new File([blob], filename, { type: "image/jpeg" });
         }
       }, "image/jpeg", 0.93);
     }
@@ -1541,19 +1663,23 @@
       document.getElementById("missionPromptBox").style.display = "none";
       document.getElementById("missionPreviewBox").style.display = "flex";
       document.getElementById("missionStatus").textContent = "";
+      document.getElementById("missionProgressWrap").style.display = "none";
       document.getElementById("missionToGalleryBtn").style.display = "none";
 
       document.querySelectorAll("#missionFilterRow .chip").forEach(c => {
         c.classList.toggle("active", c.dataset.mfilter === "none");
       });
 
+      pushView("missionPreview");
       await prepareMissionOutput();
     });
 
     async function setMissionFilter(key) {
+      if (missionBusy) return;
       missionFilterKey = key;
       missionUploaded = false;
       document.getElementById("missionStatus").textContent = "";
+      document.getElementById("missionProgressWrap").style.display = "none";
       document.getElementById("missionToGalleryBtn").style.display = "none";
       document.querySelectorAll("#missionFilterRow .chip").forEach(c => {
         c.classList.toggle("active", c.dataset.mfilter === key);
@@ -1563,13 +1689,18 @@
 
     function uploadMissionIfNeeded() {
       const statusEl = document.getElementById("missionStatus");
+      const progWrap = document.getElementById("missionProgressWrap");
+      const progBar = document.getElementById("missionProgressBar");
+
       if (missionUploaded) {
         statusEl.textContent = "Foto ini sudah tersimpan di album bersama.";
         return;
       }
-      missionUploaded = true;
-      statusEl.textContent = "Menyimpan ke album bersama...";
-      document.getElementById("missionToGalleryBtn").style.display = "inline-block";
+
+      setMissionBusy(true);
+      progWrap.style.display = "block";
+      progBar.classList.remove("done");
+      statusEl.textContent = "Mengunggah ke album bersama...";
 
       fetch(SCRIPT_URL, {
         method: "POST",
@@ -1578,16 +1709,23 @@
           mimeType: "image/jpeg",
           image: missionPreparedDataUrl
         })
-      }).then(() => {
+      }).then((r) => r.json()).then(() => {
+        missionUploaded = true;
+        progBar.classList.add("done");
         statusEl.textContent = "Tersimpan di album Hayyun & Lilis!";
+        document.getElementById("missionToGalleryBtn").style.display = "inline-block";
         loadGallery();
       }).catch(() => {
         missionUploaded = false;
+        progWrap.style.display = "none";
+        statusEl.textContent = "Gagal mengunggah, coba tekan lagi.";
+      }).finally(() => {
+        setMissionBusy(false);
       });
     }
 
     function missionShareAndSave() {
-      if (!missionPreparedDataUrl) return;
+      if (!missionPreparedDataUrl || missionBusy) return;
       uploadMissionIfNeeded();
 
       if (missionPreparedFile && navigator.canShare && navigator.canShare({ files: [missionPreparedFile] })) {
@@ -1597,14 +1735,14 @@
           text: `Misi: ${currentMission}`
         }).catch(() => {});
       } else {
-        triggerDownload(missionPreparedDataUrl, "misi-hayyun-lilis.jpg");
+        triggerDownload(missionPreparedDataUrl, getMissionFilename());
       }
     }
 
     function missionDownloadOnly() {
-      if (!missionPreparedDataUrl) return;
+      if (!missionPreparedDataUrl || missionBusy) return;
       uploadMissionIfNeeded();
-      triggerDownload(missionPreparedDataUrl, "misi-hayyun-lilis.jpg");
+      triggerDownload(missionPreparedDataUrl, getMissionFilename());
     }
 
     function triggerDownload(dataUrl, filename) {
@@ -1620,11 +1758,7 @@
       lightboxIdx = idx;
       document.getElementById("lightboxModal").style.display = "flex";
       updateLightboxUI();
-    }
-
-    function closeLightbox() {
-      document.getElementById("lightboxModal").style.display = "none";
-      lightboxIdx = -1;
+      pushView("lightbox");
     }
 
     function updateLightboxUI() {
@@ -1658,6 +1792,7 @@
       document.getElementById("cameraModal").style.display = "flex";
       updateCamCounter();
       updateCamFrameOverlay();
+      pushView("camera");
       await startStream();
     }
 
@@ -1679,15 +1814,8 @@
         video.style.transform = facingMode === "user" ? "scaleX(-1)" : "none";
       } catch (err) {
         alert("Mohon izinkan akses kamera di browser HP kamu ya.");
-        closeCamera();
+        requestCloseCurrentView();
       }
-    }
-
-    function closeCamera() {
-      if (currentStream) { currentStream.getTracks().forEach(t => t.stop()); currentStream = null; }
-      imageCapture = null;
-      document.getElementById("cameraModal").style.display = "none";
-      renderQueue();
     }
 
     async function switchCamera() {
@@ -1853,6 +1981,7 @@
       edFilterKey = item.filter; edFrameKey = item.frame; edDirty = false;
       document.getElementById("editorModal").style.display = "flex";
       updateEditorNavUI(); syncEditorChips();
+      pushView("editor");
       edBaseImg = await loadImage(item.raw);
       await renderEditorPreview();
     }
@@ -1885,14 +2014,20 @@
       const target = editingIndex + delta;
       if (target < 0 || target >= photoQueue.length) return;
       await persistCurrentEdit();
-      await openEditor(target);
+      editingIndex = target;
+      const item = photoQueue[target];
+      edFilterKey = item.filter; edFrameKey = item.frame; edDirty = false;
+      updateEditorNavUI(); syncEditorChips();
+      edBaseImg = await loadImage(item.raw);
+      await renderEditorPreview();
     }
 
     async function handleRightNav() {
       if (editingIndex < photoQueue.length - 1) await navigateEditor(1);
       else if (photoQueue.length < MAX_PHOTOS) {
-        await persistCurrentEdit(); closeEditor();
-        document.getElementById("galleryInput").click();
+        await persistCurrentEdit();
+        requestCloseCurrentView();
+        setTimeout(() => document.getElementById("galleryInput").click(), 120);
       }
     }
 
@@ -1904,8 +2039,11 @@
       if (diff < 0) await handleRightNav(); else await navigateEditor(-1);
     }, { passive: true });
 
-    function closeEditor() { document.getElementById("editorModal").style.display = "none"; editingIndex = -1; edBaseImg = null; renderQueue(); }
-    async function saveAndCloseEditor() { await persistCurrentEdit(); closeEditor(); }
+    async function saveAndCloseEditor() {
+      await persistCurrentEdit();
+      requestCloseCurrentView();
+    }
+
     function switchEdTab(tab) {
       document.getElementById("edTabFilter").classList.toggle("active", tab === "filter");
       document.getElementById("edTabFrame").classList.toggle("active", tab === "frame");

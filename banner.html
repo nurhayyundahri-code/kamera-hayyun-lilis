@@ -48,13 +48,13 @@
       box-shadow: 0 24px 60px rgba(0,0,0,0.78);
     }
 
-    /* Background AI disamarkan agar mewah & tidak bertabrakan dengan teks */
+    /* Background AI disamarkan lebih halus untuk ukuran cetak besar */
     .banner-bg {
       position: absolute;
-      inset: -20px;
+      inset: -24px;
       background: url('bg-banner-1.jpg') center top / cover no-repeat;
-      filter: blur(3.5px) brightness(0.45) saturate(0.88);
-      transform: scale(1.05);
+      filter: blur(7px) brightness(0.40) saturate(0.78) contrast(0.95);
+      transform: scale(1.08);
       z-index: 0;
     }
 
@@ -426,7 +426,6 @@
 
         const imgData = canvas.toDataURL("image/jpeg", 0.95);
         const { jsPDF } = window.jspdf;
-        // Ukuran tepat 600 x 1600 mm (60 x 160 cm)
         const pdf = new jsPDF({
           orientation: "portrait",
           unit: "mm",

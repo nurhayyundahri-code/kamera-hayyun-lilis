@@ -1,0 +1,425 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Poster QR F4 Portrait — Hayyun &amp; Lilis</title>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700&family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+  <style>
+    :root {
+      --burgundy-dark: #1d030a;
+      --burgundy: #4a0e1c;
+      --gold: #d4af37;
+      --gold-soft: #f0d78c;
+      --cream: #fdf8f2;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      background: #120206;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      gap: 18px;
+      padding: 18px 14px 36px;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+    }
+
+    /* Proporsi F4 / Folio Portrait (215 x 330 mm) */
+    .poster {
+      position: relative;
+      width: 100%;
+      max-width: 480px;
+      aspect-ratio: 215 / 330;
+      background: var(--burgundy-dark);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      align-items: center;
+      padding: 58px 34px 54px;
+      text-align: center;
+      color: var(--cream);
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.78);
+    }
+
+    /* Background AI (bg-ai-3.jpg) disamarkan agar elegan & tidak terlihat AI */
+    .poster-bg {
+      position: absolute;
+      inset: -24px;
+      background: url('bg-ai-3.jpg') center / cover no-repeat;
+      filter: blur(7px) brightness(0.40) saturate(0.78) contrast(0.95);
+      transform: scale(1.08);
+      z-index: 0;
+    }
+
+    .poster-overlay {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(
+        180deg,
+        rgba(29, 3, 10, 0.90) 0%,
+        rgba(29, 3, 10, 0.44) 32%,
+        rgba(29, 3, 10, 0.68) 65%,
+        rgba(20, 2, 7, 0.96) 100%
+      );
+      z-index: 1;
+    }
+
+    /* Bingkai & Ornamen SVG Ukiran Mewah */
+    .frame-svg {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      z-index: 2;
+      pointer-events: none;
+    }
+
+    .content {
+      position: relative;
+      z-index: 3;
+      width: 100%;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    .kicker {
+      font-size: 10px;
+      letter-spacing: 4.5px;
+      text-transform: uppercase;
+      color: var(--gold-soft);
+      margin-bottom: 6px;
+    }
+
+    .names {
+      font-family: 'Cinzel', serif;
+      font-size: 34px;
+      font-weight: 700;
+      line-height: 1.12;
+      color: var(--gold);
+      letter-spacing: 1.5px;
+      text-shadow: 0 4px 18px rgba(0, 0, 0, 0.65);
+    }
+
+    .amp {
+      font-family: 'Cormorant Garamond', serif;
+      font-style: italic;
+      font-size: 28px;
+      font-weight: 500;
+      color: var(--gold-soft);
+      margin: 0 4px;
+    }
+
+    .date-row {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-top: 8px;
+      font-size: 11.5px;
+      letter-spacing: 3.2px;
+      color: rgba(253, 248, 242, 0.92);
+    }
+
+    .date-line {
+      width: 22px;
+      height: 1px;
+      background: var(--gold);
+      opacity: 0.7;
+    }
+
+    .location {
+      font-size: 9.5px;
+      letter-spacing: 2.4px;
+      text-transform: uppercase;
+      color: rgba(240, 215, 140, 0.78);
+      margin-top: 5px;
+    }
+
+    .ornament-divider {
+      width: 140px;
+      height: 22px;
+      margin: 14px 0 10px;
+    }
+
+    .headline {
+      font-family: 'Cinzel', serif;
+      font-size: 19px;
+      font-weight: 600;
+      color: var(--cream);
+      letter-spacing: 1.2px;
+      margin-bottom: 5px;
+    }
+
+    .poetic-quote {
+      font-family: 'Cormorant Garamond', serif;
+      font-style: italic;
+      font-size: 16px;
+      line-height: 1.38;
+      color: var(--gold-soft);
+      max-width: 300px;
+    }
+
+    /* Kotak QR Code Besar */
+    .qr-group {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      margin: 18px 0 12px;
+    }
+
+    .qr-frame {
+      padding: 13px;
+      background: #fdf8f2;
+      border: 2.5px solid var(--gold);
+      border-radius: 18px;
+      box-shadow: 0 14px 36px rgba(0, 0, 0, 0.6), 0 0 0 5px rgba(212, 175, 55, 0.14);
+    }
+
+    .qr-frame img {
+      display: block;
+      width: 210px;
+      height: 210px;
+    }
+
+    .scan-label {
+      font-family: 'Cinzel', serif;
+      font-size: 14.5px;
+      font-weight: 700;
+      letter-spacing: 3.5px;
+      color: var(--gold);
+      margin-top: 10px;
+    }
+
+    .steps {
+      font-size: 11.5px;
+      line-height: 1.68;
+      color: rgba(253, 248, 242, 0.9);
+      margin-bottom: 8px;
+    }
+
+    .steps strong { color: var(--gold-soft); font-weight: 600; }
+
+    .deadline {
+      font-size: 10px;
+      letter-spacing: 0.4px;
+      color: var(--gold-soft);
+      border: 1px solid rgba(212, 175, 55, 0.48);
+      background: rgba(20, 2, 7, 0.62);
+      padding: 6px 14px;
+      border-radius: 99px;
+      margin-top: 4px;
+    }
+
+    .footer-note {
+      font-family: 'Cormorant Garamond', serif;
+      font-style: italic;
+      font-size: 14px;
+      letter-spacing: 0.6px;
+      color: rgba(253, 248, 242, 0.78);
+      margin-top: 10px;
+    }
+
+    /* Area Tombol Save PDF */
+    .action-bar {
+      width: 100%;
+      max-width: 480px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      text-align: center;
+    }
+
+    .btn-save-pdf {
+      width: 100%;
+      padding: 14px 18px;
+      border-radius: 16px;
+      border: none;
+      background: linear-gradient(135deg, var(--gold), #b88e1f);
+      color: #24050c;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 14px;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.45);
+    }
+
+    .btn-save-pdf:active { transform: scale(0.97); }
+    .btn-save-pdf:disabled { opacity: 0.6; cursor: not-allowed; }
+    #pdfStatus { font-size: 12px; color: var(--gold-soft); min-height: 16px; }
+
+    @media print {
+      body { background: none; padding: 0; gap: 0; }
+      .action-bar { display: none; }
+      .poster {
+        max-width: none;
+        width: 215mm;
+        height: 330mm;
+        box-shadow: none;
+      }
+      @page {
+        size: 215mm 330mm;
+        margin: 0;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <div id="posterCapture" class="poster">
+    <div class="poster-bg"></div>
+    <div class="poster-overlay"></div>
+
+    <!-- Ornamen SVG Mewah: Bingkai Ganda, Crest Sulur Atas & Bawah, 4 Sudut Filigree -->
+    <svg class="frame-svg" viewBox="0 0 600 920" preserveAspectRatio="none">
+      <defs>
+        <linearGradient id="goldGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+          <stop offset="0%" stop-color="#a88022"/>
+          <stop offset="30%" stop-color="#f5df98"/>
+          <stop offset="50%" stop-color="#d4af37"/>
+          <stop offset="70%" stop-color="#f5df98"/>
+          <stop offset="100%" stop-color="#a88022"/>
+        </linearGradient>
+        <g id="crest">
+          <path d="M90,0 L215,0" stroke="url(#goldGrad)" stroke-width="1.2" opacity="0.72"/>
+          <path d="M385,0 L510,0" stroke="url(#goldGrad)" stroke-width="1.2" opacity="0.72"/>
+          <path d="M300,-18 C286,-4 268,6 244,0 C230,-4 225,-15 236,-18 C247,-22 254,-11 249,-4" fill="none" stroke="url(#goldGrad)" stroke-width="1.7" stroke-linecap="round"/>
+          <path d="M300,-18 C314,-4 332,6 356,0 C370,-4 375,-15 364,-18 C353,-22 346,-11 351,-4" fill="none" stroke="url(#goldGrad)" stroke-width="1.7" stroke-linecap="round"/>
+          <polygon points="300,-24 309,-9 300,6 291,-9" fill="none" stroke="url(#goldGrad)" stroke-width="1.7"/>
+          <polygon points="300,-16 304,-9 300,-2 296,-9" fill="#d4af37"/>
+          <circle cx="272" cy="-5" r="2.2" fill="#f0d78c"/>
+          <circle cx="328" cy="-5" r="2.2" fill="#f0d78c"/>
+        </g>
+        <g id="corner">
+          <path d="M0,0 L68,0 C55,0 46,9 46,22 C46,33 37,42 26,42 C17,42 11,36 11,29 C11,22 17,17 24,17" fill="none" stroke="url(#goldGrad)" stroke-width="1.5"/>
+          <path d="M0,0 L0,68 C0,55 9,46 22,46" fill="none" stroke="url(#goldGrad)" stroke-width="1.5"/>
+          <polygon points="10,10 16,16 10,22 4,16" fill="#d4af37" opacity="0.85"/>
+        </g>
+      </defs>
+
+      <rect x="18" y="18" width="564" height="884" fill="none" stroke="url(#goldGrad)" stroke-width="2.4"/>
+      <rect x="30" y="30" width="540" height="860" fill="none" stroke="#f0d78c" stroke-width="1" stroke-opacity="0.65"/>
+
+      <use href="#crest" transform="translate(0, 56)"/>
+      <use href="#crest" transform="translate(0, 864) scale(1, -1)"/>
+
+      <use href="#corner" transform="translate(30, 30)"/>
+      <use href="#corner" transform="translate(570, 30) scale(-1, 1)"/>
+      <use href="#corner" transform="translate(30, 890) scale(1, -1)"/>
+      <use href="#corner" transform="translate(570, 890) scale(-1, -1)"/>
+    </svg>
+
+    <!-- Bagian Atas -->
+    <div class="content">
+      <div class="kicker">The Wedding Of</div>
+      <div class="names">Hayyun<span class="amp">&amp;</span>Lilis</div>
+      <div class="date-row">
+        <span class="date-line"></span>
+        <span>27 · 12 · 2026</span>
+        <span class="date-line"></span>
+      </div>
+      <div class="location">Salassae · Bulukumba</div>
+    </div>
+
+    <!-- Bagian Tengah: Headline + QR Code Besar -->
+    <div class="content">
+      <svg class="ornament-divider" viewBox="0 0 200 32" fill="none">
+        <line x1="8" y1="16" x2="78" y2="16" stroke="#d4af37" stroke-width="1.2" opacity="0.75"/>
+        <line x1="122" y1="16" x2="192" y2="16" stroke="#d4af37" stroke-width="1.2" opacity="0.75"/>
+        <path d="M100,4 C105,12 108,15 100,26 C92,15 95,12 100,4 Z" stroke="#f0d78c" stroke-width="1.4" fill="rgba(212,175,55,0.22)"/>
+        <path d="M100,14 C110,12 115,15 117,22 C109,22 103,19 100,14 Z" stroke="#d4af37" stroke-width="1.2" fill="none"/>
+        <path d="M100,14 C90,12 85,15 83,22 C91,22 97,19 100,14 Z" stroke="#d4af37" stroke-width="1.2" fill="none"/>
+        <circle cx="100" cy="27" r="2" fill="#d4af37"/>
+      </svg>
+
+      <div class="headline">Kamera Tamu Digital</div>
+      <div class="poetic-quote">“Setiap senyum yang kamu tangkap adalah cerita yang kami simpan selamanya.”</div>
+
+      <div class="qr-group">
+        <div class="qr-frame">
+          <img
+            crossorigin="anonymous"
+            src="https://api.qrserver.com/v1/create-qr-code/?size=700x700&margin=1&color=4a0e1c&bgcolor=fdf8f2&data=https://nurhayyundahri-code.github.io/kamera-hayyun-lilis/"
+            alt="QR Code Kamera Pernikahan Hayyun & Lilis"
+          >
+        </div>
+        <div class="scan-label">SCAN DI SINI</div>
+      </div>
+
+      <div class="steps">
+        1. Arahkan kamera HP ke QR Code<br>
+        2. Pilih <strong>Ikuti Misi</strong> atau <strong>Abadikan Momen</strong><br>
+        3. Fotomu otomatis tersimpan di album bersama
+      </div>
+    </div>
+
+    <!-- Bagian Bawah -->
+    <div class="content">
+      <div class="deadline">Unggahan ditutup 28 Des 2026 malam</div>
+      <div class="footer-note">Dari kamu, untuk kenangan kami</div>
+    </div>
+  </div>
+
+  <!-- Tombol Save as PDF F4 Portrait -->
+  <div class="action-bar">
+    <button id="savePdfBtn" class="btn-save-pdf" onclick="savePosterPDF()">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="18" height="18" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+        <polyline points="7 10 12 15 17 10"></polyline>
+        <line x1="12" y1="15" x2="12" y2="3"></line>
+      </svg>
+      Simpan PDF (F4 Portrait · 215 × 330 mm)
+    </button>
+    <div id="pdfStatus"></div>
+  </div>
+
+  <script>
+    async function savePosterPDF() {
+      const btn = document.getElementById("savePdfBtn");
+      const status = document.getElementById("pdfStatus");
+      const el = document.getElementById("posterCapture");
+
+      btn.disabled = true;
+      status.textContent = "Menyiapkan PDF F4 Portrait resolusi tinggi...";
+
+      try {
+        await document.fonts.ready;
+        const canvas = await html2canvas(el, {
+          scale: 4,
+          useCORS: true,
+          allowTaint: false,
+          backgroundColor: "#1d030a",
+          logging: false
+        });
+
+        const imgData = canvas.toDataURL("image/jpeg", 0.95);
+        const { jsPDF } = window.jspdf;
+        // F4 / Folio Portrait: 215 x 330 mm
+        const pdf = new jsPDF({
+          orientation: "portrait",
+          unit: "mm",
+          format: [215, 330]
+        });
+
+        pdf.addImage(imgData, "JPEG", 0, 0, 215, 330);
+        pdf.save("Poster-QR-Hayyun-Lilis-F4.pdf");
+        status.textContent = "Berhasil! PDF F4 Portrait sudah tersimpan di HP.";
+      } catch (err) {
+        status.textContent = "Gagal membuat PDF. Pastikan internet aktif lalu coba lagi.";
+      } finally {
+        btn.disabled = false;
+      }
+    }
+  </script>
+</body>
+</html>

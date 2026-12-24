@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Poster QR F4 Monoline SVG (4 Desain) — Hayyun &amp; Lilis</title>
+  <title>Poster QR F4 Monoline SVG (5 Desain) — Hayyun &amp; Lilis</title>
   <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Pinyon+Script&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
   <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
@@ -201,6 +201,54 @@
       margin-top: 2px;
     }
 
+    /* Label langkah 1 baris rapi di Desain 4 */
+    .step-label {
+      font-size: 8.2px;
+      font-weight: 700;
+      color: #4a0e1c;
+      letter-spacing: 0.4px;
+      white-space: nowrap;
+    }
+
+    /* Polaroid mini di Desain 5 */
+    .polaroid-row {
+      width: 100%;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 10px;
+      padding: 4px 0;
+    }
+
+    .polaroid-card {
+      width: 78px;
+      background: #ffffff;
+      border: 1.2px solid rgba(184, 146, 58, 0.7);
+      border-radius: 4px;
+      padding: 5px 5px 12px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 4px;
+    }
+
+    .polaroid-card .p-inner {
+      width: 100%;
+      height: 54px;
+      border: 1px solid rgba(74, 14, 28, 0.25);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .polaroid-card span {
+      font-size: 6.5px;
+      letter-spacing: 0.8px;
+      text-transform: uppercase;
+      color: var(--burgundy-soft);
+      white-space: nowrap;
+    }
+
     @media print {
       body { background: #fff; padding: 0; gap: 0; }
       .top-bar, .page-label, .btn-outline { display: none; }
@@ -213,9 +261,9 @@
 <body>
 
   <div class="top-bar">
-    <h1>Poster QR F4 — Monoline SVG (4 Desain)</h1>
+    <h1>Poster QR F4 — Monoline SVG (5 Desain)</h1>
     <p>Latar putih murni (hemat tinta) · Layout aman anti-timpa · Ukuran F4 Portrait (215 × 330 mm)</p>
-    <button id="btnAll" class="btn-gold" onclick="downloadAllPDF()">Simpan Semua (PDF F4 · 4 Halaman)</button>
+    <button id="btnAll" class="btn-gold" onclick="downloadAllPDF()">Simpan Semua (PDF F4 · 5 Halaman)</button>
     <div id="statusText"></div>
   </div>
 
@@ -328,11 +376,11 @@
     <button class="btn-outline" onclick="downloadSingle('page3', 'Poster-F4-Monoline-3-Heritage.pdf')">Unduh Desain 3 (PDF F4)</button>
   </div>
 
-  <!-- DESAIN 4: VISUAL STORYBOARD (KOMUNIKATIF MELALUI GAMBAR SVG) -->
+  <!-- DESAIN 4: VISUAL STORYBOARD (LABEL 1 BARIS RAPI) -->
   <div class="page-block">
     <div class="page-label">Desain 4 · Visual Storyboard Monoline</div>
     <div id="page4" class="f4-page">
-      <div class="inner-frame" style="padding: 32px 26px 30px; gap: 10px;">
+      <div class="inner-frame" style="padding: 32px 24px 30px; gap: 10px;">
 
         <div class="group" style="gap: 4px;">
           <div class="title-serif" style="font-size: 24px; letter-spacing: 2px;">Abadikan &amp; Bagikan</div>
@@ -365,39 +413,39 @@
           <div class="scan-text" style="font-size: 11.5px;">ARAHKAN KAMERA HP KE SINI</div>
         </div>
 
-        <div style="width: 100%; display: flex; align-items: flex-start; justify-content: space-between; gap: 6px; padding: 10px 6px; border-top: 1px solid rgba(184,146,58,0.35); border-bottom: 1px solid rgba(184,146,58,0.35);">
+        <div style="width: 100%; display: flex; align-items: flex-start; justify-content: space-between; gap: 4px; padding: 10px 4px; border-top: 1px solid rgba(184,146,58,0.35); border-bottom: 1px solid rgba(184,146,58,0.35);">
           <div style="flex: 1; display: flex; flex-direction: column; align-items: center; gap: 5px;">
-            <svg width="36" height="36" viewBox="0 0 36 36" fill="none">
+            <svg width="34" height="34" viewBox="0 0 36 36" fill="none">
               <path d="M6 12 V7 H11 M25 7 H30 V12 M30 24 V29 H25 M11 29 H6 V24" stroke="#4a0e1c" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
               <line x1="9" y1="18" x2="27" y2="18" stroke="#b8923a" stroke-width="1.5" stroke-linecap="round"/>
             </svg>
-            <div style="font-size: 9px; font-weight: 700; color: #4a0e1c; letter-spacing: 0.5px;">1. SCAN QR</div>
+            <div class="step-label">1. SCAN QR</div>
           </div>
 
-          <svg width="14" height="36" viewBox="0 0 14 36" fill="none" style="flex-shrink:0;">
+          <svg width="12" height="34" viewBox="0 0 14 36" fill="none" style="flex-shrink:0;">
             <path d="M3 18 H11 M8 14 L11.5 18 L8 22" stroke="#b8923a" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/>
           </svg>
 
           <div style="flex: 1; display: flex; flex-direction: column; align-items: center; gap: 5px;">
-            <svg width="36" height="36" viewBox="0 0 36 36" fill="none">
+            <svg width="34" height="34" viewBox="0 0 36 36" fill="none">
               <rect x="4" y="11" width="28" height="19" rx="4" stroke="#4a0e1c" stroke-width="1.5"/>
               <path d="M12 11 L14.5 7 H21.5 L24 11" stroke="#4a0e1c" stroke-width="1.5" stroke-linejoin="round"/>
               <circle cx="18" cy="20.5" r="5.5" stroke="#b8923a" stroke-width="1.5"/>
               <circle cx="27" cy="15.5" r="1.4" fill="#b8923a"/>
             </svg>
-            <div style="font-size: 9px; font-weight: 700; color: #4a0e1c; letter-spacing: 0.5px;">2. JEPRET</div>
+            <div class="step-label">2. JEPRET</div>
           </div>
 
-          <svg width="14" height="36" viewBox="0 0 14 36" fill="none" style="flex-shrink:0;">
+          <svg width="12" height="34" viewBox="0 0 14 36" fill="none" style="flex-shrink:0;">
             <path d="M3 18 H11 M8 14 L11.5 18 L8 22" stroke="#b8923a" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/>
           </svg>
 
           <div style="flex: 1; display: flex; flex-direction: column; align-items: center; gap: 5px;">
-            <svg width="36" height="36" viewBox="0 0 36 36" fill="none">
+            <svg width="34" height="34" viewBox="0 0 36 36" fill="none">
               <rect x="5" y="7" width="26" height="22" rx="3" stroke="#4a0e1c" stroke-width="1.5"/>
               <path d="M18 23.5 C18 23.5 11.5 19.2 11.5 14.8 C11.5 12.6 13.2 11 15.2 11 C16.5 11 17.5 11.7 18 12.6 C18.5 11.7 19.5 11 20.8 11 C22.8 11 24.5 12.6 24.5 14.8 C24.5 19.2 18 23.5 18 23.5 Z" stroke="#b8923a" stroke-width="1.4" stroke-linejoin="round"/>
             </svg>
-            <div style="font-size: 9px; font-weight: 700; color: #4a0e1c; letter-spacing: 0.5px;">3. TERSIMPAN</div>
+            <div class="step-label">3. SIMPAN</div>
           </div>
         </div>
 
@@ -410,6 +458,72 @@
       </div>
     </div>
     <button class="btn-outline" onclick="downloadSingle('page4', 'Poster-F4-Monoline-4-Storyboard.pdf')">Unduh Desain 4 (PDF F4)</button>
+  </div>
+
+  <!-- DESAIN 5: POLAROID GALLERY (KOMUNIKATIF & KREATIF) -->
+  <div class="page-block">
+    <div class="page-label">Desain 5 · Polaroid Gallery Monoline</div>
+    <div id="page5" class="f4-page">
+      <div class="inner-frame" style="padding: 34px 26px 32px; gap: 12px;">
+
+        <div class="group" style="gap: 4px;">
+          <div class="meta" style="color:#6e2d3b;">Album Kenangan Bersama</div>
+          <div class="title-serif" style="font-size: 26px; letter-spacing: 2px;">Jadi Bagian dari</div>
+          <div class="title-script" style="font-size: 32px; margin: 0;">cerita kami</div>
+        </div>
+
+        <!-- 3 Polaroid Mini Monoline SVG -->
+        <div class="polaroid-row">
+          <div class="polaroid-card" style="transform: rotate(-5deg);">
+            <div class="p-inner">
+              <svg width="28" height="28" viewBox="0 0 28 28" fill="none">
+                <circle cx="14" cy="14" r="10" stroke="#4a0e1c" stroke-width="1.3"/>
+                <circle cx="10.5" cy="12" r="1.2" fill="#b8923a"/>
+                <circle cx="17.5" cy="12" r="1.2" fill="#b8923a"/>
+                <path d="M10 16.5 C11.5 18.8, 16.5 18.8, 18 16.5" stroke="#4a0e1c" stroke-width="1.3" stroke-linecap="round"/>
+              </svg>
+            </div>
+            <span>Senyum</span>
+          </div>
+
+          <div class="polaroid-card" style="transform: translateY(-4px);">
+            <div class="p-inner">
+              <svg width="30" height="28" viewBox="0 0 30 28" fill="none">
+                <circle cx="11.5" cy="15" r="6.5" stroke="#b8923a" stroke-width="1.4"/>
+                <circle cx="18.5" cy="15" r="6.5" stroke="#4a0e1c" stroke-width="1.4"/>
+                <polygon points="15,4 17.5,7.5 15,10 12.5,7.5" stroke="#b8923a" stroke-width="1.1" fill="none"/>
+              </svg>
+            </div>
+            <span>Momen</span>
+          </div>
+
+          <div class="polaroid-card" style="transform: rotate(5deg);">
+            <div class="p-inner">
+              <svg width="28" height="28" viewBox="0 0 28 28" fill="none">
+                <path d="M14 22 C14 22 6 16.8 6 11.2 C6 8.5 8.1 6.5 10.6 6.5 C12.1 6.5 13.4 7.3 14 8.5 C14.6 7.3 15.9 6.5 17.4 6.5 C19.9 6.5 22 8.5 22 11.2 C22 16.8 14 22 14 22 Z" stroke="#b8923a" stroke-width="1.4" stroke-linejoin="round"/>
+              </svg>
+            </div>
+            <span>Kenangan</span>
+          </div>
+        </div>
+
+        <div class="group" style="gap: 6px;">
+          <div class="qr-box" style="padding: 10px;">
+            <img crossorigin="anonymous" style="width: 178px; height: 178px;" src="https://api.qrserver.com/v1/create-qr-code/?size=700x700&margin=0&color=4a0e1c&bgcolor=ffffff&data=https://nurhayyundahri-code.github.io/kamera-hayyun-lilis/" alt="QR">
+          </div>
+          <div class="scan-text" style="font-size: 12px;">SCAN &amp; UPLOAD FOTOMU</div>
+          <p class="sub" style="font-size: 10px;">Semua foto dari tamu otomatis terkumpul rapi di satu album bersama</p>
+        </div>
+
+        <div class="group" style="gap: 2px;">
+          <div class="names" style="font-size: 32px;">Hayyun &amp; Lilis</div>
+          <div class="meta">27 · 12 · 2026 · Salassae, Bulukumba</div>
+          <div class="deadline">Unggahan ditutup 28 Des 2026 malam</div>
+        </div>
+
+      </div>
+    </div>
+    <button class="btn-outline" onclick="downloadSingle('page5', 'Poster-F4-Monoline-5-Polaroid.pdf')">Unduh Desain 5 (PDF F4)</button>
   </div>
 
   <script>
@@ -445,19 +559,19 @@
       const btn = document.getElementById("btnAll");
       const status = document.getElementById("statusText");
       btn.disabled = true;
-      status.textContent = "Merender 4 halaman F4...";
+      status.textContent = "Merender 5 halaman F4...";
       try {
         const { jsPDF } = window.jspdf;
         const pdf = new jsPDF({ orientation: "portrait", unit: "mm", format: [215, 330] });
-        const ids = ["page1", "page2", "page3", "page4"];
+        const ids = ["page1", "page2", "page3", "page4", "page5"];
         for (let i = 0; i < ids.length; i++) {
-          status.textContent = `Menyiapkan halaman ${i + 1} dari 4...`;
+          status.textContent = `Menyiapkan halaman ${i + 1} dari 5...`;
           const imgData = await capturePage(ids[i]);
           if (i > 0) pdf.addPage([215, 330], "portrait");
           pdf.addImage(imgData, "JPEG", 0, 0, 215, 330);
         }
         pdf.save("Koleksi-Poster-QR-F4-Monoline-Hayyun-Lilis.pdf");
-        status.textContent = "Selesai! PDF 4 halaman F4 sudah tersimpan.";
+        status.textContent = "Selesai! PDF 5 halaman F4 sudah tersimpan.";
       } catch (e) {
         status.textContent = "Gagal membuat PDF. Pastikan internet aktif lalu coba lagi.";
       } finally {

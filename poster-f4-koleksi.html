@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Poster QR F4 Monoline SVG (3 Desain) — Hayyun &amp; Lilis</title>
+  <title>Poster QR F4 Monoline SVG (4 Desain) — Hayyun &amp; Lilis</title>
   <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Pinyon+Script&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
   <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
@@ -100,7 +100,7 @@
       color: #f0d78c;
     }
 
-    /* Lembar F4 Portrait (215 x 330 mm) — murni padding luar tanpa position absolute yang nabrak teks */
+    /* Lembar F4 Portrait (215 x 330 mm) */
     .f4-page {
       width: 100%;
       aspect-ratio: 215 / 330;
@@ -110,7 +110,6 @@
       box-shadow: 0 24px 60px rgba(0, 0, 0, 0.72);
     }
 
-    /* Bingkai garis tipis di luar konten (konten tetap punya padding aman di dalamnya) */
     .inner-frame {
       flex: 1;
       border: 1px solid rgba(184, 146, 58, 0.6);
@@ -214,9 +213,9 @@
 <body>
 
   <div class="top-bar">
-    <h1>Poster QR F4 — Monoline SVG (3 Desain)</h1>
+    <h1>Poster QR F4 — Monoline SVG (4 Desain)</h1>
     <p>Latar putih murni (hemat tinta) · Layout aman anti-timpa · Ukuran F4 Portrait (215 × 330 mm)</p>
-    <button id="btnAll" class="btn-gold" onclick="downloadAllPDF()">Simpan Semua (PDF F4 · 3 Halaman)</button>
+    <button id="btnAll" class="btn-gold" onclick="downloadAllPDF()">Simpan Semua (PDF F4 · 4 Halaman)</button>
     <div id="statusText"></div>
   </div>
 
@@ -329,6 +328,90 @@
     <button class="btn-outline" onclick="downloadSingle('page3', 'Poster-F4-Monoline-3-Heritage.pdf')">Unduh Desain 3 (PDF F4)</button>
   </div>
 
+  <!-- DESAIN 4: VISUAL STORYBOARD (KOMUNIKATIF MELALUI GAMBAR SVG) -->
+  <div class="page-block">
+    <div class="page-label">Desain 4 · Visual Storyboard Monoline</div>
+    <div id="page4" class="f4-page">
+      <div class="inner-frame" style="padding: 32px 26px 30px; gap: 10px;">
+
+        <div class="group" style="gap: 4px;">
+          <div class="title-serif" style="font-size: 24px; letter-spacing: 2px;">Abadikan &amp; Bagikan</div>
+          <div class="title-script" style="font-size: 30px; margin: 0;">tanpa install aplikasi</div>
+
+          <svg width="160" height="82" viewBox="0 0 160 82" fill="none" style="margin-top: 4px;">
+            <path d="M18 44 C26 24, 42 18, 52 18" stroke="#d4af37" stroke-width="0.9" stroke-dasharray="3 3"/>
+            <path d="M142 44 C134 24, 118 18, 108 18" stroke="#d4af37" stroke-width="0.9" stroke-dasharray="3 3"/>
+            <path d="M30 22 L32 27 L37 29 L32 31 L30 36 L28 31 L23 29 L28 27 Z" stroke="#b8923a" stroke-width="1" fill="none"/>
+            <path d="M130 50 L131.5 53.5 L135 55 L131.5 56.5 L130 60 L128.5 56.5 L125 55 L128.5 53.5 Z" stroke="#b8923a" stroke-width="1" fill="none"/>
+            <rect x="60" y="6" width="40" height="70" rx="7" stroke="#4a0e1c" stroke-width="1.6" fill="#ffffff"/>
+            <line x1="74" y1="12" x2="86" y2="12" stroke="#b8923a" stroke-width="1.3" stroke-linecap="round"/>
+            <circle cx="80" cy="69" r="2.2" stroke="#4a0e1c" stroke-width="1.1"/>
+            <path d="M68 28 V23 H73" stroke="#b8923a" stroke-width="1.4" stroke-linecap="round"/>
+            <path d="M92 28 V23 H87" stroke="#b8923a" stroke-width="1.4" stroke-linecap="round"/>
+            <path d="M68 48 V53 H73" stroke="#b8923a" stroke-width="1.4" stroke-linecap="round"/>
+            <path d="M92 48 V53 H87" stroke="#b8923a" stroke-width="1.4" stroke-linecap="round"/>
+            <rect x="72" y="29" width="6" height="6" stroke="#4a0e1c" stroke-width="1.1"/>
+            <rect x="82" y="29" width="6" height="6" stroke="#4a0e1c" stroke-width="1.1"/>
+            <rect x="72" y="39" width="6" height="6" stroke="#4a0e1c" stroke-width="1.1"/>
+            <rect x="83" y="40" width="4" height="4" fill="#b8923a"/>
+            <line x1="65" y1="38" x2="95" y2="38" stroke="#b8923a" stroke-width="1.2" stroke-linecap="round"/>
+          </svg>
+        </div>
+
+        <div class="group" style="gap: 4px;">
+          <div class="qr-box" style="padding: 10px;">
+            <img crossorigin="anonymous" style="width: 176px; height: 176px;" src="https://api.qrserver.com/v1/create-qr-code/?size=700x700&margin=0&color=4a0e1c&bgcolor=ffffff&data=https://nurhayyundahri-code.github.io/kamera-hayyun-lilis/" alt="QR">
+          </div>
+          <div class="scan-text" style="font-size: 11.5px;">ARAHKAN KAMERA HP KE SINI</div>
+        </div>
+
+        <div style="width: 100%; display: flex; align-items: flex-start; justify-content: space-between; gap: 6px; padding: 10px 6px; border-top: 1px solid rgba(184,146,58,0.35); border-bottom: 1px solid rgba(184,146,58,0.35);">
+          <div style="flex: 1; display: flex; flex-direction: column; align-items: center; gap: 5px;">
+            <svg width="36" height="36" viewBox="0 0 36 36" fill="none">
+              <path d="M6 12 V7 H11 M25 7 H30 V12 M30 24 V29 H25 M11 29 H6 V24" stroke="#4a0e1c" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+              <line x1="9" y1="18" x2="27" y2="18" stroke="#b8923a" stroke-width="1.5" stroke-linecap="round"/>
+            </svg>
+            <div style="font-size: 9px; font-weight: 700; color: #4a0e1c; letter-spacing: 0.5px;">1. SCAN QR</div>
+          </div>
+
+          <svg width="14" height="36" viewBox="0 0 14 36" fill="none" style="flex-shrink:0;">
+            <path d="M3 18 H11 M8 14 L11.5 18 L8 22" stroke="#b8923a" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+
+          <div style="flex: 1; display: flex; flex-direction: column; align-items: center; gap: 5px;">
+            <svg width="36" height="36" viewBox="0 0 36 36" fill="none">
+              <rect x="4" y="11" width="28" height="19" rx="4" stroke="#4a0e1c" stroke-width="1.5"/>
+              <path d="M12 11 L14.5 7 H21.5 L24 11" stroke="#4a0e1c" stroke-width="1.5" stroke-linejoin="round"/>
+              <circle cx="18" cy="20.5" r="5.5" stroke="#b8923a" stroke-width="1.5"/>
+              <circle cx="27" cy="15.5" r="1.4" fill="#b8923a"/>
+            </svg>
+            <div style="font-size: 9px; font-weight: 700; color: #4a0e1c; letter-spacing: 0.5px;">2. JEPRET</div>
+          </div>
+
+          <svg width="14" height="36" viewBox="0 0 14 36" fill="none" style="flex-shrink:0;">
+            <path d="M3 18 H11 M8 14 L11.5 18 L8 22" stroke="#b8923a" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+
+          <div style="flex: 1; display: flex; flex-direction: column; align-items: center; gap: 5px;">
+            <svg width="36" height="36" viewBox="0 0 36 36" fill="none">
+              <rect x="5" y="7" width="26" height="22" rx="3" stroke="#4a0e1c" stroke-width="1.5"/>
+              <path d="M18 23.5 C18 23.5 11.5 19.2 11.5 14.8 C11.5 12.6 13.2 11 15.2 11 C16.5 11 17.5 11.7 18 12.6 C18.5 11.7 19.5 11 20.8 11 C22.8 11 24.5 12.6 24.5 14.8 C24.5 19.2 18 23.5 18 23.5 Z" stroke="#b8923a" stroke-width="1.4" stroke-linejoin="round"/>
+            </svg>
+            <div style="font-size: 9px; font-weight: 700; color: #4a0e1c; letter-spacing: 0.5px;">3. TERSIMPAN</div>
+          </div>
+        </div>
+
+        <div class="group" style="gap: 2px;">
+          <div class="names" style="font-size: 31px;">Hayyun &amp; Lilis</div>
+          <div class="meta">27 · 12 · 2026 · Salassae, Bulukumba</div>
+          <div class="deadline">Unggahan ditutup 28 Des 2026 malam</div>
+        </div>
+
+      </div>
+    </div>
+    <button class="btn-outline" onclick="downloadSingle('page4', 'Poster-F4-Monoline-4-Storyboard.pdf')">Unduh Desain 4 (PDF F4)</button>
+  </div>
+
   <script>
     async function capturePage(id) {
       await document.fonts.ready;
@@ -362,19 +445,19 @@
       const btn = document.getElementById("btnAll");
       const status = document.getElementById("statusText");
       btn.disabled = true;
-      status.textContent = "Merender 3 halaman F4...";
+      status.textContent = "Merender 4 halaman F4...";
       try {
         const { jsPDF } = window.jspdf;
         const pdf = new jsPDF({ orientation: "portrait", unit: "mm", format: [215, 330] });
-        const ids = ["page1", "page2", "page3"];
+        const ids = ["page1", "page2", "page3", "page4"];
         for (let i = 0; i < ids.length; i++) {
-          status.textContent = `Menyiapkan halaman ${i + 1} dari 3...`;
+          status.textContent = `Menyiapkan halaman ${i + 1} dari 4...`;
           const imgData = await capturePage(ids[i]);
           if (i > 0) pdf.addPage([215, 330], "portrait");
           pdf.addImage(imgData, "JPEG", 0, 0, 215, 330);
         }
         pdf.save("Koleksi-Poster-QR-F4-Monoline-Hayyun-Lilis.pdf");
-        status.textContent = "Selesai! PDF 3 halaman F4 sudah tersimpan.";
+        status.textContent = "Selesai! PDF 4 halaman F4 sudah tersimpan.";
       } catch (e) {
         status.textContent = "Gagal membuat PDF. Pastikan internet aktif lalu coba lagi.";
       } finally {

@@ -1,0 +1,594 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Koleksi Poster QR F4 (3 Desain) — Hayyun &amp; Lilis</title>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Pinyon+Script&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+  <style>
+    :root {
+      --burgundy-dark: #1d030a;
+      --burgundy: #4a0e1c;
+      --gold: #d4af37;
+      --gold-soft: #f0d78c;
+      --cream: #fdf8f2;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      background: #120206;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 28px;
+      padding: 24px 14px 48px;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      color: var(--cream);
+    }
+
+    .top-bar {
+      width: 100%;
+      max-width: 520px;
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .top-bar h1 {
+      font-family: 'Cinzel', serif;
+      font-size: 18px;
+      color: var(--gold);
+      letter-spacing: 1px;
+    }
+
+    .top-bar p {
+      font-size: 12px;
+      color: rgba(253, 248, 242, 0.78);
+    }
+
+    .btn-gold {
+      width: 100%;
+      padding: 13px 18px;
+      border-radius: 14px;
+      border: none;
+      background: linear-gradient(135deg, var(--gold), #b88e1f);
+      color: #24050c;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 13.5px;
+      font-weight: 700;
+      cursor: pointer;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.45);
+    }
+
+    .btn-gold:disabled { opacity: 0.6; cursor: not-allowed; }
+
+    .btn-outline {
+      width: 100%;
+      padding: 10px 14px;
+      border-radius: 12px;
+      border: 1px solid rgba(212, 175, 55, 0.65);
+      background: rgba(29, 3, 10, 0.65);
+      color: var(--gold-soft);
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    #statusText {
+      font-size: 12px;
+      color: var(--gold-soft);
+      min-height: 16px;
+    }
+
+    .page-block {
+      width: 100%;
+      max-width: 480px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      align-items: center;
+    }
+
+    .page-label {
+      font-size: 11px;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      color: var(--gold-soft);
+    }
+
+    /* Ukuran Proporsi F4 / Folio Portrait (215 x 330 mm) */
+    .f4-page {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 215 / 330;
+      overflow: hidden;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.78);
+    }
+
+    /* =========================================
+       HALAMAN 1: CINEMATIC BURGUNDY & GOLD
+    ========================================= */
+    .p1 {
+      background: var(--burgundy-dark);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      align-items: center;
+      padding: 58px 34px 52px;
+      text-align: center;
+      color: var(--cream);
+    }
+
+    .p1-bg {
+      position: absolute;
+      inset: -24px;
+      background: url('bg-banner-1.jpg') center top / cover no-repeat;
+      filter: blur(7px) brightness(0.40) saturate(0.78) contrast(0.95);
+      transform: scale(1.08);
+      z-index: 0;
+    }
+
+    .p1-overlay {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(180deg, rgba(29,3,10,0.90) 0%, rgba(29,3,10,0.42) 32%, rgba(29,3,10,0.68) 65%, rgba(20,2,7,0.96) 100%);
+      z-index: 1;
+    }
+
+    .p1-frame {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      z-index: 2;
+      pointer-events: none;
+    }
+
+    .p1-content {
+      position: relative;
+      z-index: 3;
+      width: 100%;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    .p1-kicker { font-size: 10px; letter-spacing: 4.5px; text-transform: uppercase; color: var(--gold-soft); margin-bottom: 6px; }
+    .p1-names { font-family: 'Cinzel', serif; font-size: 34px; font-weight: 700; color: var(--gold); letter-spacing: 1.5px; line-height: 1.1; }
+    .p1-names span { font-family: 'Cormorant Garamond', serif; font-style: italic; font-size: 28px; color: var(--gold-soft); margin: 0 4px; }
+    .p1-date { font-size: 11px; letter-spacing: 3px; color: rgba(253,248,242,0.9); margin-top: 8px; }
+    .p1-headline { font-family: 'Cinzel', serif; font-size: 19px; font-weight: 600; color: var(--cream); letter-spacing: 1.2px; margin-bottom: 6px; }
+    .p1-quote { font-family: 'Cormorant Garamond', serif; font-style: italic; font-size: 16px; color: var(--gold-soft); max-width: 300px; line-height: 1.35; }
+    .p1-qr { margin: 18px 0 12px; padding: 13px; background: #fdf8f2; border: 2.5px solid var(--gold); border-radius: 18px; box-shadow: 0 14px 34px rgba(0,0,0,0.6), 0 0 0 5px rgba(212,175,55,0.14); }
+    .p1-qr img { display: block; width: 206px; height: 206px; }
+    .p1-scan { font-family: 'Cinzel', serif; font-size: 15px; font-weight: 700; letter-spacing: 3.5px; color: var(--gold); margin-bottom: 8px; }
+    .p1-steps { font-size: 11.5px; line-height: 1.65; color: rgba(253,248,242,0.9); }
+    .p1-pill { font-size: 10px; color: var(--gold-soft); border: 1px solid rgba(212,175,55,0.5); background: rgba(20,2,7,0.65); padding: 6px 14px; border-radius: 99px; }
+
+    /* =========================================
+       HALAMAN 2: EDITORIAL IVORY (HEMAT TINTA)
+       Dengan Elemen Foto Lengkungan (Arch)
+    ========================================= */
+    .p2 {
+      background: #ffffff;
+      color: var(--burgundy);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      align-items: center;
+      padding: 40px 38px 36px;
+      text-align: center;
+    }
+
+    .p2-border {
+      position: absolute;
+      inset: 16px;
+      border: 1px solid rgba(184, 146, 58, 0.55);
+      pointer-events: none;
+    }
+
+    .p2-arch {
+      width: 205px;
+      height: 235px;
+      border-radius: 120px 120px 10px 10px;
+      overflow: hidden;
+      border: 2px solid #b8923a;
+      padding: 5px;
+      background: #fff;
+      box-shadow: 0 12px 28px rgba(74, 14, 28, 0.12);
+    }
+
+    .p2-arch-img {
+      width: 100%;
+      height: 100%;
+      border-radius: 115px 115px 6px 6px;
+      background: url('bg-ai-3.jpg') center top / cover no-repeat;
+      filter: brightness(0.95) saturate(0.92);
+    }
+
+    .p2-title {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 32px;
+      font-weight: 700;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      color: var(--burgundy);
+      line-height: 1.05;
+    }
+
+    .p2-script {
+      font-family: 'Pinyon Script', cursive;
+      font-size: 36px;
+      color: #b8923a;
+      line-height: 0.9;
+      margin: -2px 0 4px;
+    }
+
+    .p2-sub {
+      font-size: 10.5px;
+      color: #6e2d3b;
+      max-width: 280px;
+      line-height: 1.5;
+    }
+
+    .p2-qr-row {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 18px;
+      margin: 6px 0;
+    }
+
+    .p2-qr-box {
+      padding: 8px;
+      border: 1.5px solid #b8923a;
+      border-radius: 14px;
+      background: #ffffff;
+    }
+
+    .p2-qr-box img { display: block; width: 148px; height: 148px; }
+
+    .p2-qr-side {
+      text-align: left;
+      max-width: 160px;
+    }
+
+    .p2-qr-side h3 {
+      font-family: 'Cinzel', serif;
+      font-size: 13.5px;
+      color: var(--burgundy);
+      letter-spacing: 1px;
+      margin-bottom: 5px;
+    }
+
+    .p2-qr-side p {
+      font-size: 10.5px;
+      line-height: 1.55;
+      color: #6e2d3b;
+    }
+
+    .p2-names {
+      font-family: 'Pinyon Script', cursive;
+      font-size: 34px;
+      color: var(--burgundy);
+      line-height: 1.05;
+    }
+
+    .p2-meta {
+      font-size: 9px;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      color: #b8923a;
+      margin-top: 2px;
+    }
+
+    /* =========================================
+       HALAMAN 3: BOLD SPLIT "SCAN & FOTO!"
+       Kontras Tinggi, Menarik Perhatian dari Jauh
+    ========================================= */
+    .p3 {
+      background: #ffffff;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .p3-top {
+      position: relative;
+      height: 44%;
+      width: 100%;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-end;
+      align-items: center;
+      padding: 28px 28px 34px;
+      text-align: center;
+    }
+
+    .p3-photo {
+      position: absolute;
+      inset: 0;
+      background: url('bg-ai-1.jpg') center top / cover no-repeat;
+      filter: blur(2.5px) brightness(0.62) saturate(0.9);
+      transform: scale(1.04);
+      z-index: 0;
+    }
+
+    .p3-grad {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(180deg, rgba(29,3,10,0.25) 0%, rgba(74,14,28,0.88) 100%);
+      z-index: 1;
+    }
+
+    .p3-top-content {
+      position: relative;
+      z-index: 2;
+      color: var(--cream);
+    }
+
+    .p3-badge {
+      display: inline-block;
+      font-size: 9.5px;
+      font-weight: 700;
+      letter-spacing: 2.8px;
+      text-transform: uppercase;
+      background: var(--gold);
+      color: #24050c;
+      padding: 5px 14px;
+      border-radius: 99px;
+      margin-bottom: 10px;
+    }
+
+    .p3-big {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 40px;
+      font-weight: 800;
+      letter-spacing: -0.5px;
+      line-height: 1;
+      color: #ffffff;
+      text-shadow: 0 4px 16px rgba(0,0,0,0.45);
+    }
+
+    .p3-big span { color: var(--gold-soft); }
+
+    .p3-bottom {
+      flex: 1;
+      background: #ffffff;
+      padding: 24px 32px 28px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: space-between;
+      text-align: center;
+      color: var(--burgundy);
+    }
+
+    .p3-qr-wrap {
+      padding: 12px;
+      border: 3px solid var(--burgundy);
+      border-radius: 20px;
+      background: #ffffff;
+      box-shadow: 0 12px 30px rgba(74, 14, 28, 0.14);
+      margin-top: -46px;
+      position: relative;
+      z-index: 4;
+    }
+
+    .p3-qr-wrap img { display: block; width: 224px; height: 224px; }
+
+    .p3-cta {
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--burgundy);
+      line-height: 1.45;
+      max-width: 310px;
+    }
+
+    .p3-cta span { color: #b8923a; }
+
+    .p3-footer {
+      width: 100%;
+      border-top: 1px solid rgba(74, 14, 28, 0.15);
+      padding-top: 12px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 10px;
+      color: #6e2d3b;
+    }
+
+    .p3-footer strong {
+      font-family: 'Cinzel', serif;
+      font-size: 12px;
+      color: var(--burgundy);
+    }
+
+    @media print {
+      body { background: #fff; padding: 0; gap: 0; }
+      .top-bar, .page-label, .btn-outline { display: none; }
+      .page-block { max-width: none; gap: 0; page-break-after: always; }
+      .f4-page { width: 215mm; height: 330mm; box-shadow: none; }
+      @page { size: 215mm 330mm; margin: 0; }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="top-bar">
+    <h1>Koleksi Poster QR F4 (3 Desain)</h1>
+    <p>Ukuran F4 / Folio Portrait (215 × 330 mm) · Pilih salah satu atau unduh semua sekaligus</p>
+    <button id="btnAll" class="btn-gold" onclick="downloadAllPDF()">Simpan Semua (PDF F4 · 3 Halaman)</button>
+    <div id="statusText"></div>
+  </div>
+
+  <!-- HALAMAN 1 -->
+  <div class="page-block">
+    <div class="page-label">Desain 1 · Cinematic Burgundy &amp; Gold (bg-banner-1)</div>
+    <div id="page1" class="f4-page p1">
+      <div class="p1-bg"></div>
+      <div class="p1-overlay"></div>
+      <svg class="p1-frame" viewBox="0 0 600 920" preserveAspectRatio="none">
+        <defs>
+          <linearGradient id="g1" x1="0%" y1="0%" x2="100%" y2="0%">
+            <stop offset="0%" stop-color="#a88022"/><stop offset="50%" stop-color="#f5df98"/><stop offset="100%" stop-color="#a88022"/>
+          </linearGradient>
+        </defs>
+        <rect x="18" y="18" width="564" height="884" fill="none" stroke="url(#g1)" stroke-width="2.4"/>
+        <rect x="30" y="30" width="540" height="860" fill="none" stroke="#f0d78c" stroke-width="1" stroke-opacity="0.6"/>
+        <path d="M30,72 C52,72 68,56 68,34" fill="none" stroke="#f0d78c" stroke-width="1.6"/>
+        <path d="M570,72 C548,72 532,56 532,34" fill="none" stroke="#f0d78c" stroke-width="1.6"/>
+        <path d="M30,848 C52,848 68,864 68,886" fill="none" stroke="#f0d78c" stroke-width="1.6"/>
+        <path d="M570,848 C548,848 532,864 532,886" fill="none" stroke="#f0d78c" stroke-width="1.6"/>
+      </svg>
+
+      <div class="p1-content">
+        <div class="p1-kicker">The Wedding Of</div>
+        <div class="p1-names">Hayyun<span>&amp;</span>Lilis</div>
+        <div class="p1-date">27 · 12 · 2026 · SALASSAE, BULUKUMBA</div>
+      </div>
+
+      <div class="p1-content">
+        <div class="p1-headline">Abadikan Momen Kami</div>
+        <div class="p1-quote">“Setiap senyum yang kamu tangkap adalah cerita yang kami simpan selamanya.”</div>
+        <div class="p1-qr">
+          <img crossorigin="anonymous" src="https://api.qrserver.com/v1/create-qr-code/?size=700x700&margin=1&color=4a0e1c&bgcolor=fdf8f2&data=https://nurhayyundahri-code.github.io/kamera-hayyun-lilis/" alt="QR">
+        </div>
+        <div class="p1-scan">SCAN DI SINI</div>
+        <div class="p1-steps">1. Arahkan kamera HP ke QR Code<br>2. Pilih <strong>Ikuti Misi</strong> atau <strong>Abadikan Momen</strong><br>3. Foto otomatis masuk ke album bersama</div>
+      </div>
+
+      <div class="p1-content">
+        <div class="p1-pill">Unggahan ditutup 28 Des 2026 malam</div>
+      </div>
+    </div>
+    <button class="btn-outline" onclick="downloadSingle('page1', 'Poster-F4-1-Burgundy-Hayyun-Lilis.pdf')">Unduh Desain 1 (PDF F4)</button>
+  </div>
+
+  <!-- HALAMAN 2 -->
+  <div class="page-block">
+    <div class="page-label">Desain 2 · Editorial Ivory Hemat Tinta (bg-ai-3)</div>
+    <div id="page2" class="f4-page p2">
+      <div class="p2-border"></div>
+
+      <div>
+        <div class="p2-title">Abadikan</div>
+        <div class="p2-script">momen kami</div>
+        <p class="p2-sub">Tangkap senyum, tawa, dan cerita hangat dari sudut pandangmu hari ini</p>
+      </div>
+
+      <div class="p2-arch">
+        <div class="p2-arch-img"></div>
+      </div>
+
+      <div class="p2-qr-row">
+        <div class="p2-qr-box">
+          <img crossorigin="anonymous" src="https://api.qrserver.com/v1/create-qr-code/?size=600x600&margin=0&color=4a0e1c&bgcolor=ffffff&data=https://nurhayyundahri-code.github.io/kamera-hayyun-lilis/" alt="QR">
+        </div>
+        <div class="p2-qr-side">
+          <h3>SCAN DI SINI</h3>
+          <p>Arahkan kamera HP ke QR, lalu pilih <strong>Ikuti Misi</strong> atau <strong>Abadikan Momen</strong>.<br><br>Unggahan ditutup<br><strong>28 Des 2026 malam</strong>.</p>
+        </div>
+      </div>
+
+      <div>
+        <div class="p2-names">Hayyun &amp; Lilis</div>
+        <div class="p2-meta">27 · 12 · 2026 · Salassae, Bulukumba</div>
+      </div>
+    </div>
+    <button class="btn-outline" onclick="downloadSingle('page2', 'Poster-F4-2-Ivory-Hayyun-Lilis.pdf')">Unduh Desain 2 (PDF F4)</button>
+  </div>
+
+  <!-- HALAMAN 3 -->
+  <div class="page-block">
+    <div class="page-label">Desain 3 · Bold Split Eye-Catching (bg-ai-1)</div>
+    <div id="page3" class="f4-page p3">
+      <div class="p3-top">
+        <div class="p3-photo"></div>
+        <div class="p3-grad"></div>
+        <div class="p3-top-content">
+          <div class="p3-badge">Kamera Tamu Digital</div>
+          <div class="p3-big">SCAN &amp; <span>FOTO!</span></div>
+        </div>
+      </div>
+
+      <div class="p3-bottom">
+        <div class="p3-qr-wrap">
+          <img crossorigin="anonymous" src="https://api.qrserver.com/v1/create-qr-code/?size=700x700&margin=1&color=4a0e1c&bgcolor=ffffff&data=https://nurhayyundahri-code.github.io/kamera-hayyun-lilis/" alt="QR">
+        </div>
+
+        <div class="p3-cta">
+          Bantu kami mengabadikan hari spesial ini!<br>
+          <span>Arahkan kamera HP ke QR di atas</span> — langsung tanpa install aplikasi.
+        </div>
+
+        <div class="p3-footer">
+          <div><strong>Hayyun &amp; Lilis</strong><br>27 Desember 2026</div>
+          <div style="text-align:right;">Tutup unggah<br><strong>28 Des 2026 malam</strong></div>
+        </div>
+      </div>
+    </div>
+    <button class="btn-outline" onclick="downloadSingle('page3', 'Poster-F4-3-BoldSplit-Hayyun-Lilis.pdf')">Unduh Desain 3 (PDF F4)</button>
+  </div>
+
+  <script>
+    async function capturePage(id) {
+      await document.fonts.ready;
+      const el = document.getElementById(id);
+      const canvas = await html2canvas(el, {
+        scale: 3,
+        useCORS: true,
+        allowTaint: false,
+        backgroundColor: "#ffffff",
+        logging: false
+      });
+      return canvas.toDataURL("image/jpeg", 0.94);
+    }
+
+    async function downloadSingle(id, filename) {
+      const status = document.getElementById("statusText");
+      status.textContent = "Menyiapkan PDF F4...";
+      try {
+        const imgData = await capturePage(id);
+        const { jsPDF } = window.jspdf;
+        const pdf = new jsPDF({ orientation: "portrait", unit: "mm", format: [215, 330] });
+        pdf.addImage(imgData, "JPEG", 0, 0, 215, 330);
+        pdf.save(filename);
+        status.textContent = "Berhasil! File tersimpan di HP.";
+      } catch (e) {
+        status.textContent = "Gagal membuat PDF. Pastikan internet aktif lalu coba lagi.";
+      }
+    }
+
+    async function downloadAllPDF() {
+      const btn = document.getElementById("btnAll");
+      const status = document.getElementById("statusText");
+      btn.disabled = true;
+      status.textContent = "Merender 3 halaman F4...";
+      try {
+        const { jsPDF } = window.jspdf;
+        const pdf = new jsPDF({ orientation: "portrait", unit: "mm", format: [215, 330] });
+        const ids = ["page1", "page2", "page3"];
+        for (let i = 0; i < ids.length; i++) {
+          status.textContent = `Menyiapkan halaman ${i + 1} dari 3...`;
+          const imgData = await capturePage(ids[i]);
+          if (i > 0) pdf.addPage([215, 330], "portrait");
+          pdf.addImage(imgData, "JPEG", 0, 0, 215, 330);
+        }
+        pdf.save("Koleksi-Poster-QR-F4-Hayyun-Lilis.pdf");
+        status.textContent = "Selesai! PDF 3 halaman F4 sudah tersimpan.";
+      } catch (e) {
+        status.textContent = "Gagal membuat PDF. Pastikan internet aktif lalu coba lagi.";
+      } finally {
+        btn.disabled = false;
+      }
+    }
+  </script>
+</body>
+</html>

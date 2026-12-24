@@ -3,7 +3,713 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Kartu Saku QR Ivory (6 Desain Hero × 3 · F4) — Hayyun &amp; Lilis</title>
+  <title>Kartu Saku QR Ivory (6 Desain Hero × 3 · F4) — Hayyun &amp; Lilis</title><!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Kartu Saku QR Ivory Hemat Tinta (6 Desain Hero × 3 · F4) — Hayyun &amp; Lilis</title>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,400;1,500;1,600&family=Pinyon+Script&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+  <style>
+    :root {
+      --burgundy: #4a0e1c;
+      --burgundy-soft: #6e2d3b;
+      --gold: #b8923a;
+      --gold-light: #d4af37;
+      --ink: #111111;
+      --hairline: rgba(184, 146, 58, 0.52);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      background: #1a060b;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 16px;
+      padding: 18px 12px 36px;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+    }
+
+    .scroll-hint {
+      font-size: 11.5px;
+      color: rgba(240, 215, 140, 0.92);
+      text-align: center;
+      line-height: 1.45;
+    }
+
+    .preview-scroll {
+      width: 100%;
+      overflow-x: auto;
+      display: flex;
+      justify-content: center;
+      padding: 4px 0;
+    }
+
+    /* Lembar F4 / Folio Landscape (330 x 215 mm) -> 6 kolom x 3 baris = 18 kartu */
+    .sheet {
+      width: 1247px;
+      height: 812px;
+      flex-shrink: 0;
+      background: #ffffff;
+      padding: 12px;
+      display: grid;
+      grid-template-columns: repeat(6, 1fr);
+      grid-template-rows: repeat(3, 1fr);
+      gap: 8px;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.75);
+    }
+
+    .cut-slot {
+      border: 0.75pt dashed #b5a489;
+      padding: 4px;
+      display: flex;
+      background: #ffffff;
+    }
+
+    /* Semua kartu 100% latar putih murni tanpa blok tinta solid */
+    .card {
+      position: relative;
+      flex: 1;
+      height: 100%;
+      background: #ffffff;
+      color: var(--burgundy);
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+    }
+
+    .card-svg-frame {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 1;
+    }
+
+    .qr-clean {
+      display: block;
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      background: #ffffff;
+    }
+
+    /* ==========================================================
+       DESAIN 1: BOTANICAL LILY MINIMAL (Hemat Tinta)
+       Grid garis tipis + SVG bunga Lily monoline di header
+    ========================================================== */
+    .d1 {
+      padding: 10px 10px 9px;
+      justify-content: space-between;
+      align-items: center;
+      text-align: center;
+    }
+    .d1-top {
+      width: 100%;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 2px;
+      z-index: 2;
+    }
+    .d1-top .tag {
+      font-size: 6.2px;
+      font-weight: 800;
+      letter-spacing: 1.8px;
+      color: var(--burgundy);
+    }
+    .d1-qr-wrap {
+      width: 128px;
+      height: 128px;
+      padding: 2px;
+      background: #ffffff;
+      z-index: 2;
+    }
+    .d1-bot {
+      width: 100%;
+      border-top: 0.7pt solid var(--hairline);
+      padding-top: 5px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      z-index: 2;
+    }
+    .d1-bot .names {
+      font-family: 'Pinyon Script', cursive;
+      font-size: 20px;
+      line-height: 0.95;
+      color: var(--burgundy);
+    }
+    .d1-bot .date {
+      font-size: 5.8px;
+      font-weight: 600;
+      letter-spacing: 1.5px;
+      color: var(--gold);
+      margin-top: 2px;
+    }
+
+    /* ==========================================================
+       DESAIN 2: VINTAGE CAMERA OUTLINE (Tanpa Blok Solid)
+       Bingkai garis ganda + ikon kamera monoline komunikatif
+    ========================================================== */
+    .d2 {
+      border: 0.9pt solid var(--burgundy);
+      padding: 9px 8px 9px;
+      justify-content: space-between;
+      align-items: center;
+      text-align: center;
+    }
+    .d2-header {
+      width: 100%;
+      border-bottom: 0.9pt dashed var(--gold);
+      padding-bottom: 5px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 5px;
+      z-index: 2;
+    }
+    .d2-header .title {
+      font-family: 'Cinzel', serif;
+      font-size: 7.4px;
+      font-weight: 700;
+      letter-spacing: 1.3px;
+      color: var(--burgundy);
+    }
+    .d2-qr-wrap {
+      width: 128px;
+      height: 128px;
+      padding: 2px;
+      background: #ffffff;
+      z-index: 2;
+    }
+    .d2-bot {
+      width: 100%;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 1px;
+      z-index: 2;
+    }
+    .d2-bot .names {
+      font-family: 'Pinyon Script', cursive;
+      font-size: 19px;
+      line-height: 1;
+      color: var(--burgundy);
+    }
+    .d2-bot .sub {
+      font-size: 5.6px;
+      font-weight: 600;
+      letter-spacing: 1.2px;
+      color: var(--burgundy-soft);
+    }
+
+    /* ==========================================================
+       DESAIN 3: POLAROID + HEART MONOLINE
+       Proporsi bingkai foto Polaroid asli + aksen hati garis tipis
+    ========================================================== */
+    .d3 {
+      border: 0.8pt solid #c8baa4;
+      padding: 8px 8px 11px;
+      justify-content: space-between;
+      align-items: center;
+      text-align: center;
+    }
+    .d3-photo-well {
+      width: 100%;
+      aspect-ratio: 1 / 1;
+      border: 0.9pt solid var(--ink);
+      padding: 5px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: #ffffff;
+      z-index: 2;
+    }
+    .d3-caption {
+      width: 100%;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 2px;
+      padding-top: 4px;
+      z-index: 2;
+    }
+    .d3-cap-row {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+    }
+    .d3-caption .hand {
+      font-family: 'Cormorant Garamond', serif;
+      font-style: italic;
+      font-size: 13px;
+      font-weight: 600;
+      line-height: 1;
+      color: var(--ink);
+    }
+    .d3-caption .meta {
+      font-size: 5.6px;
+      font-weight: 600;
+      letter-spacing: 1.3px;
+      color: var(--gold);
+      text-transform: uppercase;
+    }
+
+    /* ==========================================================
+       DESAIN 4: VERTICAL SPINE + FILM ICON
+       Teks vertikal elegan di kiri + QR terbesar di kanan
+    ========================================================== */
+    .d4 {
+      flex-direction: row;
+      border: 0.9pt solid var(--burgundy);
+      padding: 0;
+    }
+    .d4-spine {
+      width: 28px;
+      height: 100%;
+      background: #ffffff;
+      border-right: 0.9pt dashed var(--gold);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: space-between;
+      padding: 10px 0;
+      z-index: 2;
+    }
+    .d4-spine-text {
+      writing-mode: vertical-rl;
+      transform: rotate(180deg);
+      font-family: 'Cinzel', serif;
+      font-size: 6.8px;
+      font-weight: 700;
+      letter-spacing: 1.4px;
+      color: var(--burgundy);
+      white-space: nowrap;
+    }
+    .d4-main {
+      flex: 1;
+      height: 100%;
+      padding: 10px 8px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: space-between;
+      text-align: center;
+      z-index: 2;
+    }
+    .d4-top-tag {
+      font-size: 5.8px;
+      font-weight: 700;
+      letter-spacing: 1.4px;
+      color: var(--gold);
+      text-transform: uppercase;
+    }
+    .d4-qr-wrap {
+      width: 130px;
+      height: 130px;
+      padding: 2px;
+      background: #ffffff;
+    }
+    .d4-scan-row {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      font-family: 'Cinzel', serif;
+      font-size: 8px;
+      font-weight: 700;
+      letter-spacing: 1.6px;
+      color: var(--ink);
+    }
+
+    /* ==========================================================
+       DESAIN 5: ARCHITECTURAL ARCH + SPARKLE
+       Lengkungan kubah ganda via SVG full-bleed hemat tinta
+    ========================================================== */
+    .d5 {
+      padding: 22px 11px 10px;
+      justify-content: space-between;
+      align-items: center;
+      text-align: center;
+    }
+    .d5-top {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 2px;
+      z-index: 2;
+    }
+    .d5-top .title {
+      font-family: 'Cinzel', serif;
+      font-size: 7.4px;
+      font-weight: 700;
+      letter-spacing: 1.5px;
+      color: var(--burgundy);
+    }
+    .d5-top .sub {
+      font-family: 'Cormorant Garamond', serif;
+      font-style: italic;
+      font-size: 8.2px;
+      color: var(--gold);
+    }
+    .d5-qr-wrap {
+      width: 120px;
+      height: 120px;
+      padding: 2px;
+      background: #ffffff;
+      z-index: 2;
+    }
+    .d5-bot {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 1px;
+      z-index: 2;
+    }
+    .d5-bot .mono {
+      font-family: 'Cinzel', serif;
+      font-size: 10.5px;
+      font-weight: 700;
+      letter-spacing: 2px;
+      color: var(--burgundy);
+    }
+    .d5-bot .date {
+      font-size: 5.6px;
+      letter-spacing: 1.4px;
+      color: var(--burgundy-soft);
+    }
+
+    /* ==========================================================
+       DESAIN 6: PERFORATED TICKET OUTLINE (100% Hemat Tinta)
+       Sudut cekung SVG + alur visual 1-2-3 mini tanpa blok solid
+    ========================================================== */
+    .d6 {
+      padding: 9px 10px 8px;
+      justify-content: space-between;
+      align-items: center;
+      text-align: center;
+    }
+    .d6-top {
+      font-size: 5.8px;
+      font-weight: 700;
+      letter-spacing: 1.6px;
+      color: var(--burgundy);
+      text-transform: uppercase;
+      z-index: 2;
+    }
+    .d6-qr-wrap {
+      width: 122px;
+      height: 122px;
+      padding: 2px;
+      background: #ffffff;
+      z-index: 2;
+    }
+    .d6-bottom-group {
+      width: 100%;
+      z-index: 2;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 4px;
+    }
+    .d6-perf {
+      width: 100%;
+      border-top: 0.8pt dashed var(--gold);
+    }
+    .d6-icons-row {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      font-size: 5.4px;
+      font-weight: 700;
+      letter-spacing: 0.4px;
+      color: var(--burgundy-soft);
+    }
+    .d6-footer .names {
+      font-family: 'Cinzel', serif;
+      font-size: 7.4px;
+      font-weight: 700;
+      letter-spacing: 1.3px;
+      color: var(--burgundy);
+    }
+
+    /* Area tombol simpan PDF */
+    .action-bar {
+      width: 100%;
+      max-width: 440px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      text-align: center;
+    }
+
+    .btn-save-pdf {
+      width: 100%;
+      padding: 14px 18px;
+      border-radius: 16px;
+      border: none;
+      background: linear-gradient(135deg, var(--gold-light), #b88e1f);
+      color: #24050c;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 14px;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.45);
+    }
+
+    .btn-save-pdf:disabled { opacity: 0.6; cursor: not-allowed; }
+    #pdfStatus { font-size: 12px; color: #f0d78c; min-height: 16px; }
+
+    @media print {
+      body { background: #fff; padding: 0; gap: 0; }
+      .scroll-hint, .action-bar { display: none; }
+      .preview-scroll { overflow: visible; padding: 0; }
+      .sheet { width: 330mm; height: 215mm; box-shadow: none; }
+      @page { size: 330mm 215mm; margin: 0; }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="scroll-hint">
+    Geser ke samping · <strong>6 Desain Hero × 3 = 18 Kartu Saku Ivory (100% Hemat Tinta)</strong><br>
+    Tanpa blok warna solid · Ikon SVG monoline komunikatif · QR hitam pekat tajam
+  </div>
+
+  <div class="preview-scroll">
+    <div id="sheetCapture" class="sheet"></div>
+  </div>
+
+  <div class="action-bar">
+    <button id="savePdfBtn" class="btn-save-pdf" onclick="savePocketPDF()">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="18" height="18" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+        <polyline points="7 10 12 15 17 10"></polyline>
+        <line x1="12" y1="15" x2="12" y2="3"></line>
+      </svg>
+      Simpan PDF (F4 Landscape · Hemat Tinta)
+    </button>
+    <div id="pdfStatus"></div>
+  </div>
+
+  <script>
+    const qrUrl = "https://api.qrserver.com/v1/create-qr-code/?size=700x700&margin=2&color=111111&bgcolor=ffffff&data=https://nurhayyundahri-code.github.io/kamera-hayyun-lilis/";
+
+    const designTemplates = [
+      // DESAIN 1: Botanical Lily Minimal (Hemat Tinta)
+      () => `
+        <div class="cut-slot">
+          <div class="card d1">
+            <svg class="card-svg-frame" viewBox="0 0 190 250" preserveAspectRatio="none" fill="none">
+              <line x1="10" y1="10" x2="180" y2="10" stroke="#b8923a" stroke-width="0.6" stroke-opacity="0.55"/>
+              <line x1="10" y1="240" x2="180" y2="240" stroke="#b8923a" stroke-width="0.6" stroke-opacity="0.55"/>
+              <line x1="10" y1="10" x2="10" y2="22" stroke="#4a0e1c" stroke-width="1"/>
+              <line x1="180" y1="10" x2="180" y2="22" stroke="#4a0e1c" stroke-width="1"/>
+              <line x1="10" y1="228" x2="10" y2="240" stroke="#4a0e1c" stroke-width="1"/>
+              <line x1="180" y1="228" x2="180" y2="240" stroke="#4a0e1c" stroke-width="1"/>
+            </svg>
+            <div class="d1-top">
+              <svg width="34" height="18" viewBox="0 0 96 52" fill="none">
+                <path d="M48 46 C48 28,36 16,18 12 C28 24,36 32,48 46 Z" stroke="#b8923a" stroke-width="2.5" stroke-linecap="round"/>
+                <path d="M48 46 C48 28,60 16,78 12 C68 24,60 32,48 46 Z" stroke="#b8923a" stroke-width="2.5" stroke-linecap="round"/>
+                <path d="M48 44 C42 26,44 14,48 6 C52 14,54 26,48 44 Z" stroke="#4a0e1c" stroke-width="2.5" stroke-linecap="round"/>
+              </svg>
+              <span class="tag">SCAN &amp; ABADIKAN</span>
+            </div>
+            <div class="d1-qr-wrap">
+              <img class="qr-clean" crossorigin="anonymous" src="${qrUrl}" alt="QR">
+            </div>
+            <div class="d1-bot">
+              <div class="names">Hayyun &amp; Lilis</div>
+              <div class="date">27 · 12 · 2026</div>
+            </div>
+          </div>
+        </div>
+      `,
+
+      // DESAIN 2: Vintage Camera Outline (Nol Blok Solid)
+      () => `
+        <div class="cut-slot">
+          <div class="card d2">
+            <div class="d2-header">
+              <svg width="16" height="12" viewBox="0 0 88 60" fill="none">
+                <rect x="6" y="16" width="76" height="38" rx="8" stroke="#4a0e1c" stroke-width="5"/>
+                <path d="M28 16 L34 6 H54 L60 16" stroke="#4a0e1c" stroke-width="5"/>
+                <circle cx="44" cy="35" r="12" stroke="#b8923a" stroke-width="5"/>
+              </svg>
+              <div class="title">KAMERA TAMU</div>
+            </div>
+            <div class="d2-qr-wrap">
+              <img class="qr-clean" crossorigin="anonymous" src="${qrUrl}" alt="QR">
+            </div>
+            <div class="d2-bot">
+              <div class="names">Hayyun &amp; Lilis</div>
+              <div class="sub">SCAN · JEPRET · SIMPAN</div>
+            </div>
+          </div>
+        </div>
+      `,
+
+      // DESAIN 3: Polaroid + Heart Monoline
+      () => `
+        <div class="cut-slot">
+          <div class="card d3">
+            <div class="d3-photo-well">
+              <img class="qr-clean" crossorigin="anonymous" src="${qrUrl}" alt="QR">
+            </div>
+            <div class="d3-caption">
+              <div class="d3-cap-row">
+                <svg width="11" height="10" viewBox="0 0 28 24" fill="none">
+                  <path d="M14 21 C14 21 3 14.5 3 7.8 C3 4.8 5.5 2.5 8.5 2.5 C10.6 2.5 12.6 3.7 14 5.4 C15.4 3.7 17.4 2.5 19.5 2.5 C22.5 2.5 25 4.8 25 7.8 C25 14.5 14 21 14 21 Z" stroke="#b8923a" stroke-width="2.4" stroke-linejoin="round"/>
+                </svg>
+                <div class="hand">Hayyun &amp; Lilis</div>
+              </div>
+              <div class="meta">Scan untuk galeri · 27.12.26</div>
+            </div>
+          </div>
+        </div>
+      `,
+
+      // DESAIN 4: Vertical Spine + Viewfinder Icon
+      () => `
+        <div class="cut-slot">
+          <div class="card d4">
+            <div class="d4-spine">
+              <svg width="11" height="11" viewBox="0 0 24 24" fill="none">
+                <circle cx="12" cy="12" r="8" stroke="#b8923a" stroke-width="2"/>
+                <circle cx="12" cy="12" r="2.5" fill="#4a0e1c"/>
+              </svg>
+              <div class="d4-spine-text">HAYYUN &amp; LILIS · 27.12.26</div>
+              <svg width="11" height="11" viewBox="0 0 24 24" fill="none">
+                <path d="M12 3 L14.5 9.5 L21 12 L14.5 14.5 L12 21 L9.5 14.5 L3 12 L9.5 9.5 Z" stroke="#b8923a" stroke-width="1.8"/>
+              </svg>
+            </div>
+            <div class="d4-main">
+              <div class="d4-top-tag">Photo Pass</div>
+              <div class="d4-qr-wrap">
+                <img class="qr-clean" crossorigin="anonymous" src="${qrUrl}" alt="QR">
+              </div>
+              <div class="d4-scan">
+                <svg width="11" height="11" viewBox="0 0 24 24" fill="none">
+                  <path d="M4 9 V4 H9 M15 4 H20 V9 M20 15 V20 H15 M9 20 H4 V15" stroke="#b8923a" stroke-width="2.2" stroke-linecap="round"/>
+                </svg>
+                SCAN
+              </div>
+            </div>
+          </div>
+        </div>
+      `,
+
+      // DESAIN 5: Architectural Arch + Sparkle
+      () => `
+        <div class="cut-slot">
+          <div class="card d5">
+            <svg class="card-svg-frame" viewBox="0 0 190 250" preserveAspectRatio="none" fill="none">
+              <path d="M8,242 V92 C8,40 44,8 95,8 C146,8 182,40 182,92 V242 Z" stroke="#b8923a" stroke-width="1.3"/>
+              <path d="M13,237 V94 C13,46 47,14 95,14 C143,14 177,46 177,94 V237 Z" stroke="#4a0e1c" stroke-width="0.65" stroke-opacity="0.7"/>
+              <path d="M95,4 L97.5,10 L103,12 L97.5,14 L95,20 L92.5,14 L87,12 L92.5,10 Z" fill="#ffffff" stroke="#b8923a" stroke-width="1.1"/>
+            </svg>
+            <div class="d5-top">
+              <div class="title">SCAN &amp; FOTO</div>
+              <div class="sub">Abadikan hari bahagia kami</div>
+            </div>
+            <div class="d5-qr-wrap">
+              <img class="qr-clean" crossorigin="anonymous" src="${qrUrl}" alt="QR">
+            </div>
+            <div class="d5-bot">
+              <div class="mono">H &amp; L</div>
+              <div class="date">27 · 12 · 2026</div>
+            </div>
+          </div>
+        </div>
+      `,
+
+      // DESAIN 6: Perforated Ticket Outline + Ikon 1-2-3 (100% Hemat Tinta)
+      () => `
+        <div class="cut-slot">
+          <div class="card d6">
+            <svg class="card-svg-frame" viewBox="0 0 190 250" preserveAspectRatio="none" fill="none">
+              <path d="M16,4 H174 A12,12 0 0 0 186,16 V234 A12,12 0 0 0 174,246 H16 A12,12 0 0 0 4,234 V16 A12,12 0 0 0 16,4 Z" stroke="#4a0e1c" stroke-width="1.1"/>
+              <path d="M20,9 H170 A10,10 0 0 0 180,19 V231 A10,10 0 0 0 170,241 H20 A10,10 0 0 0 10,231 V19 A10,10 0 0 0 20,9 Z" stroke="#b8923a" stroke-width="0.6" stroke-opacity="0.65"/>
+            </svg>
+            <div class="d6-top">Admit One · Photo Pass</div>
+            <div class="d6-qr-wrap">
+              <img class="qr-clean" crossorigin="anonymous" src="${qrUrl}" alt="QR">
+            </div>
+            <div class="d6-bottom-group">
+              <div class="d6-perf"></div>
+              <div class="d6-icons-row">
+                <span>1. SCAN</span>
+                <span style="color:#b8923a;">→</span>
+                <span>2. FOTO</span>
+                <span style="color:#b8923a;">→</span>
+                <span>3. SIMPAN</span>
+              </div>
+              <div class="d6-footer">
+                <div class="names">HAYYUN &amp; LILIS · 27.12.26</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      `
+    ];
+
+    let gridHTML = "";
+    for (let row = 0; row < 3; row++) {
+      for (let col = 0; col < 6; col++) {
+        gridHTML += designTemplates[col]();
+      }
+    }
+    document.getElementById("sheetCapture").innerHTML = gridHTML;
+
+    async function savePocketPDF() {
+      const btn = document.getElementById("savePdfBtn");
+      const status = document.getElementById("pdfStatus");
+      const el = document.getElementById("sheetCapture");
+
+      btn.disabled = true;
+      status.textContent = "Menyiapkan PDF F4 Landscape (Hemat Tinta)...";
+
+      try {
+        await document.fonts.ready;
+        const canvas = await html2canvas(el, {
+          scale: 3,
+          useCORS: true,
+          allowTaint: false,
+          backgroundColor: "#ffffff",
+          logging: false
+        });
+        const imgData = canvas.toDataURL("image/jpeg", 0.96);
+        const { jsPDF } = window.jspdf;
+        const pdf = new jsPDF({
+          orientation: "landscape",
+          unit: "mm",
+          format: [330, 215]
+        });
+        pdf.addImage(imgData, "JPEG", 0, 0, 330, 215);
+        pdf.save("Kartu-Saku-Ivory-Hemat-Tinta-Hayyun-Lilis-F4.pdf");
+        status.textContent = "Berhasil! PDF F4 Landscape (hemat tinta) sudah tersimpan.";
+      } catch (err) {
+        status.textContent = "Gagal membuat PDF. Pastikan internet aktif lalu coba lagi.";
+      } finally {
+        btn.disabled = false;
+      }
+    }
+  </script>
+</body>
+</html>
+
   <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,400;1,500;1,600&family=Pinyon+Script&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>

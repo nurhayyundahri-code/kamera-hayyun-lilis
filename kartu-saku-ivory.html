@@ -3,17 +3,19 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Kartu Saku QR Ivory (18 Desain Layout Unik · F4) — Hayyun &amp; Lilis</title>
-  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Pinyon+Script&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <title>Kartu Saku QR Ivory (6 Desain Hero × 3 · F4) — Hayyun &amp; Lilis</title>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,400;1,500;1,600&family=Pinyon+Script&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
   <style>
     :root {
       --burgundy: #4a0e1c;
+      --burgundy-dark: #2c0710;
       --burgundy-soft: #6e2d3b;
       --gold: #b8923a;
       --gold-light: #d4af37;
       --ink: #111111;
+      --hairline: rgba(184, 146, 58, 0.48);
     }
 
     * { box-sizing: border-box; margin: 0; padding: 0; }
@@ -31,8 +33,9 @@
 
     .scroll-hint {
       font-size: 11.5px;
-      color: rgba(240, 215, 140, 0.9);
+      color: rgba(240, 215, 140, 0.92);
       text-align: center;
+      line-height: 1.45;
     }
 
     .preview-scroll {
@@ -45,264 +48,417 @@
 
     /* Lembar F4 / Folio Landscape (330 x 215 mm) -> 6 kolom x 3 baris = 18 kartu */
     .sheet {
-      width: 1180px;
-      height: 769px;
+      width: 1247px;
+      height: 812px;
       flex-shrink: 0;
       background: #ffffff;
-      padding: 10px;
+      padding: 12px;
       display: grid;
       grid-template-columns: repeat(6, 1fr);
       grid-template-rows: repeat(3, 1fr);
-      gap: 7px;
-      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.72);
+      gap: 8px;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.75);
     }
 
+    /* Batas gunting presisi */
     .cut-slot {
-      border: 1px dashed #c8b89a;
+      border: 0.75pt dashed #b5a489;
       padding: 4px;
       display: flex;
       background: #ffffff;
     }
 
-    /* Basis kartu bersih */
+    /* Basis kartu seragam */
     .card {
+      position: relative;
       flex: 1;
       height: 100%;
       background: #ffffff;
       color: var(--burgundy);
-      position: relative;
       display: flex;
       flex-direction: column;
-      align-items: center;
-      justify-content: space-between;
-      text-align: center;
-      padding: 8px;
       overflow: hidden;
     }
 
-    /* QR Hitam-Putih Tajam untuk Printer Standar */
-    .qr-img {
-      width: 112px;
-      height: 112px;
+    /* SVG bingkai full-bleed di bawah konten */
+    .card-svg-frame {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 1;
+    }
+
+    /* QR Code hitam pekat di atas putih murni (quiet zone aman) */
+    .qr-clean {
       display: block;
+      width: 100%;
+      height: 100%;
       object-fit: contain;
       background: #ffffff;
     }
-
-    .qr-box {
-      width: 120px;
-      height: 120px;
-      padding: 4px;
-      background: #ffffff;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-    }
-
-    .qr-box img { width: 100%; height: 100%; display: block; object-fit: contain; }
 
     .f-cinzel { font-family: 'Cinzel', serif; }
     .f-script { font-family: 'Pinyon Script', cursive; }
     .f-serif  { font-family: 'Cormorant Garamond', serif; }
 
-    /* ============================================
-       1. ARCH & EDITORIAL (Kartu 1 - 3)
-    ============================================ */
-    .c1 {
-      border: 1.2px solid var(--gold);
-      border-radius: 90px 90px 4px 4px;
-      padding: 18px 8px 8px;
+    /* ==========================================================
+       DESAIN 1: CLEAN EDITORIAL (SWISS MINIMAL)
+       Grid hairline tipis, asimetris presisi, whitespace mewah
+    ========================================================== */
+    .d1 {
+      padding: 11px 11px 10px;
+      justify-content: space-between;
+      align-items: center;
+      text-align: center;
     }
-    .c2 {
-      border: 1px solid rgba(74, 14, 28, 0.35);
-      padding: 8px;
+    .d1-top {
+      width: 100%;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-bottom: 0.8pt solid var(--ink);
+      padding-bottom: 5px;
+      z-index: 2;
     }
-    .c2 .arch-qr {
-      border: 1.3px solid var(--gold);
-      border-radius: 70px 70px 6px 6px;
-      padding: 12px 6px 6px;
+    .d1-top .tag {
+      font-size: 6.5px;
+      font-weight: 800;
+      letter-spacing: 1.6px;
+      color: var(--ink);
+    }
+    .d1-top .num {
+      font-family: 'Cormorant Garamond', serif;
+      font-style: italic;
+      font-size: 8.5px;
+      font-weight: 600;
+      color: var(--gold);
+    }
+    .d1-qr-wrap {
+      width: 132px;
+      height: 132px;
+      padding: 3px;
+      background: #ffffff;
+      z-index: 2;
+    }
+    .d1-bot {
+      width: 100%;
+      border-top: 0.6pt solid var(--hairline);
+      padding-top: 6px;
       display: flex;
       flex-direction: column;
       align-items: center;
+      z-index: 2;
     }
-    .c3 {
-      border-top: 1.5px solid var(--burgundy);
-      border-left: 1.5px solid var(--burgundy);
-      border-right: 1.5px solid var(--burgundy);
-      border-radius: 90px 90px 0 0;
-      padding: 18px 8px 6px;
+    .d1-bot .names {
+      font-family: 'Pinyon Script', cursive;
+      font-size: 21px;
+      line-height: 0.95;
+      color: var(--burgundy);
+    }
+    .d1-bot .date {
+      font-size: 6.2px;
+      font-weight: 600;
+      letter-spacing: 1.8px;
+      color: var(--burgundy-soft);
+      margin-top: 3px;
     }
 
-    /* ============================================
-       2. POLAROID & FILM STRIP (Kartu 4 - 6)
-    ============================================ */
-    .c4 {
-      border: 1px solid #d4c6b0;
-      padding: 8px 8px 16px;
-      justify-content: flex-start;
-      gap: 6px;
-    }
-    .c4 .pol-frame {
-      width: 100%;
-      flex: 1;
-      border: 1px solid #222;
-      display: flex;
+    /* ==========================================================
+       DESAIN 2: BURGUNDY HERITAGE HEADER
+       Blok solid atas burgundy + aksen micro-divider emas
+    ========================================================== */
+    .d2 {
+      border: 0.9pt solid var(--burgundy);
+      justify-content: space-between;
       align-items: center;
-      justify-content: center;
-      padding: 4px;
+      text-align: center;
+      padding: 0 0 10px;
     }
-    .c5 {
-      border-left: 10px dashed #222;
-      border-right: 10px dashed #222;
-      border-top: 1px solid #222;
-      border-bottom: 1px solid #222;
-      padding: 8px 6px;
-    }
-    .c6 {
-      border: none;
-      padding: 10px;
-    }
-    .c6 .vf {
-      position: absolute;
-      width: 16px;
-      height: 16px;
-      border-color: var(--burgundy);
-      border-style: solid;
-      pointer-events: none;
-    }
-    .c6 .tl { top: 4px; left: 4px; border-width: 2px 0 0 2px; }
-    .c6 .tr { top: 4px; right: 4px; border-width: 2px 2px 0 0; }
-    .c6 .bl { bottom: 4px; left: 4px; border-width: 0 0 2px 2px; }
-    .c6 .br { bottom: 4px; right: 4px; border-width: 0 2px 2px 0; }
-
-    /* ============================================
-       3. TICKET & BOARDING PASS (Kartu 7 - 9)
-    ============================================ */
-    .c7 {
-      border: 1.2px solid var(--burgundy);
-      padding: 8px 6px 6px;
-    }
-    .c7 .perf {
+    .d2-header {
       width: 100%;
-      border-top: 1.2px dashed var(--gold);
-      margin: 4px 0;
-      padding-top: 4px;
+      background: var(--burgundy);
+      color: #ffffff;
+      padding: 10px 6px 8px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 2px;
+      border-bottom: 1.8pt solid var(--gold);
+      z-index: 2;
     }
-    .c8 {
-      border: 1.2px solid #111;
-      padding: 0 0 6px;
-    }
-    .c8 .pass-head {
-      width: 100%;
-      background: #111;
-      color: #fff;
-      font-size: 7px;
+    .d2-header .title {
+      font-family: 'Cinzel', serif;
+      font-size: 8.2px;
       font-weight: 700;
       letter-spacing: 1.8px;
-      padding: 5px 4px;
+      color: #fdf8f2;
+    }
+    .d2-header .sub {
+      font-size: 5.8px;
+      letter-spacing: 1.4px;
+      color: #f0d78c;
+    }
+    .d2-qr-wrap {
+      width: 128px;
+      height: 128px;
+      padding: 3px;
+      background: #ffffff;
+      z-index: 2;
+    }
+    .d2-bot {
+      width: 100%;
+      padding: 0 10px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 2px;
+      z-index: 2;
+    }
+    .d2-bot .names {
+      font-family: 'Pinyon Script', cursive;
+      font-size: 20px;
+      line-height: 1;
+      color: var(--burgundy);
+    }
+    .d2-bot .date {
+      font-size: 6px;
+      font-weight: 600;
+      letter-spacing: 1.6px;
+      color: var(--gold);
+    }
+
+    /* ==========================================================
+       DESAIN 3: AUTHENTIC POLAROID CARD
+       Margin samping tipis, margin bawah tebal, inner matte border
+    ========================================================== */
+    .d3 {
+      border: 0.8pt solid #c8baa4;
+      padding: 9px 9px 14px;
+      justify-content: space-between;
+      align-items: center;
       text-align: center;
     }
-    .c9 {
-      flex-direction: row;
-      padding: 6px 6px 6px 4px;
-      border: 1px solid rgba(184, 146, 58, 0.7);
-      gap: 4px;
-    }
-    .c9 .vert-strip {
-      writing-mode: vertical-rl;
-      transform: rotate(180deg);
-      font-family: 'Cinzel', serif;
-      font-size: 9px;
-      font-weight: 700;
-      letter-spacing: 1.5px;
-      color: var(--burgundy);
-      border-left: 1px solid var(--gold);
-      padding-left: 4px;
-      height: 100%;
+    .d3-photo-well {
+      width: 100%;
+      aspect-ratio: 1 / 1;
+      border: 0.9pt solid #222222;
+      padding: 6px;
       display: flex;
       align-items: center;
       justify-content: center;
+      background: #ffffff;
+      box-shadow: inset 0 0 0 2px #f4efe6;
+      z-index: 2;
     }
-
-    /* ============================================
-       4. TYPOGRAPHY-FIRST (Kartu 10 - 12)
-    ============================================ */
-    .c10 { border: 1px solid rgba(184, 146, 58, 0.55); padding: 8px; }
-    .c11 { border: 1px solid rgba(74, 14, 28, 0.28); padding: 6px 8px 8px; }
-    .c12 {
-      border-top: 2.5px solid var(--burgundy);
-      border-bottom: 2.5px solid var(--burgundy);
-      border-left: none;
-      border-right: none;
-      padding: 10px 6px;
-    }
-
-    /* ============================================
-       5. FRAMED BADGE & STAMP (Kartu 13 - 15)
-    ============================================ */
-    .c13 {
-      border: 1.3px solid var(--gold);
-      clip-path: polygon(12px 0, calc(100% - 12px) 0, 100% 12px, 100% calc(100% - 12px), calc(100% - 12px) 100%, 12px 100%, 0 calc(100% - 12px), 0 12px);
-      outline: 1.3px solid var(--gold);
-      padding: 10px 8px;
-      background: #fff;
-    }
-    .c14 {
-      border: none;
-      padding: 10px 8px;
-    }
-    .c14 .orn {
-      position: absolute;
-      inset: 2px;
-      pointer-events: none;
-    }
-    .c15 { border: 1px solid rgba(184, 146, 58, 0.6); padding: 8px; }
-    .pill-label {
-      border: 1px solid var(--burgundy);
-      border-radius: 99px;
-      padding: 3px 10px;
-      font-size: 6.5px;
-      font-weight: 700;
-      letter-spacing: 1px;
-      color: var(--burgundy);
-      white-space: nowrap;
-    }
-
-    /* ============================================
-       6. PLAYFUL & COMMUNICATIVE (Kartu 16 - 18)
-    ============================================ */
-    .c16 { border: 1px dashed rgba(74, 14, 28, 0.4); padding: 8px 4px; }
-    .c16 .arrow-row {
+    .d3-caption {
+      width: 100%;
       display: flex;
+      flex-direction: column;
       align-items: center;
       justify-content: center;
       gap: 2px;
-      width: 100%;
+      padding-top: 6px;
+      z-index: 2;
     }
-    .c17 {
-      border: 1px solid var(--burgundy);
-      padding: 8px 0 0;
+    .d3-caption .hand {
+      font-family: 'Cormorant Garamond', serif;
+      font-style: italic;
+      font-size: 13.5px;
+      font-weight: 600;
+      line-height: 1.05;
+      color: var(--ink);
     }
-    .c17 .foot-bar {
-      width: 100%;
-      background: var(--burgundy);
-      color: #fff;
-      padding: 6px 4px;
-      text-align: center;
-    }
-    .c18 { border: 1px solid #cbbba0; padding: 8px; }
-    .c18 .note-lines {
-      width: 100%;
-      border-top: 1px solid rgba(184, 146, 58, 0.5);
-      border-bottom: 1px solid rgba(184, 146, 58, 0.5);
-      padding: 4px 2px;
-      margin-top: 2px;
+    .d3-caption .meta {
+      font-size: 5.8px;
+      font-weight: 600;
+      letter-spacing: 1.4px;
+      color: var(--burgundy-soft);
+      text-transform: uppercase;
     }
 
-    /* Tombol Save PDF */
+    /* ==========================================================
+       DESAIN 4: VERTICAL SPINE TICKET
+       Teks vertikal elegan di kiri, QR maksimal di kanan
+    ========================================================== */
+    .d4 {
+      flex-direction: row;
+      border: 0.9pt solid var(--burgundy);
+      padding: 0;
+    }
+    .d4-spine {
+      width: 28px;
+      height: 100%;
+      background: #ffffff;
+      border-right: 0.9pt solid var(--gold);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 8px 0;
+      z-index: 2;
+    }
+    .d4-spine-text {
+      writing-mode: vertical-rl;
+      transform: rotate(180deg);
+      font-family: 'Cinzel', serif;
+      font-size: 7.4px;
+      font-weight: 700;
+      letter-spacing: 1.6px;
+      color: var(--burgundy);
+      white-space: nowrap;
+    }
+    .d4-main {
+      flex: 1;
+      height: 100%;
+      padding: 10px 8px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: space-between;
+      text-align: center;
+      z-index: 2;
+    }
+    .d4-top-tag {
+      font-size: 6px;
+      font-weight: 700;
+      letter-spacing: 1.5px;
+      color: var(--gold);
+      text-transform: uppercase;
+    }
+    .d4-qr-wrap {
+      width: 130px;
+      height: 130px;
+      padding: 2px;
+      background: #ffffff;
+    }
+    .d4-scan {
+      font-family: 'Cinzel', serif;
+      font-size: 8.5px;
+      font-weight: 700;
+      letter-spacing: 2px;
+      color: var(--ink);
+    }
+
+    /* ==========================================================
+       DESAIN 5: CLASSIC ARCHITECTURAL ARCH
+       Lengkungan kubah ganda via SVG full-bleed
+    ========================================================== */
+    .d5 {
+      padding: 24px 12px 12px;
+      justify-content: space-between;
+      align-items: center;
+      text-align: center;
+    }
+    .d5-top {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 2px;
+      z-index: 2;
+    }
+    .d5-top .title {
+      font-family: 'Cinzel', serif;
+      font-size: 7.6px;
+      font-weight: 700;
+      letter-spacing: 1.6px;
+      color: var(--burgundy);
+    }
+    .d5-top .sub {
+      font-family: 'Cormorant Garamond', serif;
+      font-style: italic;
+      font-size: 8.5px;
+      color: var(--gold);
+    }
+    .d5-qr-wrap {
+      width: 120px;
+      height: 120px;
+      padding: 3px;
+      background: #ffffff;
+      z-index: 2;
+    }
+    .d5-bot {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 1px;
+      z-index: 2;
+    }
+    .d5-bot .mono {
+      font-family: 'Cinzel', serif;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 2px;
+      color: var(--burgundy);
+    }
+    .d5-bot .date {
+      font-size: 5.8px;
+      letter-spacing: 1.5px;
+      color: var(--burgundy-soft);
+    }
+
+    /* ==========================================================
+       DESAIN 6: PERFORATED EVENT PASS
+       Potongan sudut cekung SVG, garis sobekan, footer burgundy
+    ========================================================== */
+    .d6 {
+      padding: 8px 0 0;
+      justify-content: space-between;
+      align-items: center;
+      text-align: center;
+    }
+    .d6-top {
+      font-size: 6px;
+      font-weight: 700;
+      letter-spacing: 1.8px;
+      color: var(--gold);
+      text-transform: uppercase;
+      z-index: 2;
+      padding: 2px 6px 0;
+    }
+    .d6-qr-wrap {
+      width: 124px;
+      height: 124px;
+      padding: 2px;
+      background: #ffffff;
+      z-index: 2;
+    }
+    .d6-bottom-group {
+      width: 100%;
+      z-index: 2;
+    }
+    .d6-perf {
+      width: 100%;
+      border-top: 0.9pt dashed var(--gold);
+      margin-bottom: 0;
+    }
+    .d6-footer {
+      width: 100%;
+      background: var(--burgundy);
+      color: #ffffff;
+      padding: 8px 6px 9px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 2px;
+    }
+    .d6-footer .names {
+      font-family: 'Cinzel', serif;
+      font-size: 7.8px;
+      font-weight: 700;
+      letter-spacing: 1.4px;
+      color: #fdf8f2;
+    }
+    .d6-footer .date {
+      font-size: 5.8px;
+      letter-spacing: 1.4px;
+      color: #f0d78c;
+    }
+
+    /* Area tombol simpan PDF */
     .action-bar {
       width: 100%;
-      max-width: 420px;
+      max-width: 440px;
       display: flex;
       flex-direction: column;
       gap: 8px;
@@ -341,243 +497,175 @@
 </head>
 <body>
 
-  <div class="scroll-hint">Geser ke samping · 18 Desain Layout Berbeda pada F4 Landscape (330 × 215 mm) · QR Hitam-Putih Tajam</div>
+  <div class="scroll-hint">
+    Geser ke samping untuk melihat <strong>6 Desain Hero × 3 Kartu = 18 Kartu Saku Ivory</strong> pada F4 Landscape (330 × 215 mm)<br>
+    QR hitam pekat (#111111) di atas putih murni · Hemat tinta · Aman untuk printer standar
+  </div>
 
   <div class="preview-scroll">
-    <div id="sheetCapture" class="sheet">
-
-      <!-- 1. CLASSIC ARCH -->
-      <div class="cut-slot">
-        <div class="card c1">
-          <div class="f-cinzel" style="font-size:7px;letter-spacing:1.5px;color:#b8923a;">SCAN QR</div>
-          <div class="qr-box"><img class="qr-img" crossorigin="anonymous" src="https://api.qrserver.com/v1/create-qr-code/?size=600x600&margin=2&color=111111&bgcolor=ffffff&data=https://nurhayyundahri-code.github.io/kamera-hayyun-lilis/" alt="QR"></div>
-          <div>
-            <div class="f-script" style="font-size:18px;line-height:1;">Hayyun &amp; Lilis</div>
-            <div style="font-size:6px;letter-spacing:1.4px;color:#6e2d3b;margin-top:2px;">27 · 12 · 2026</div>
-          </div>
-        </div>
-      </div>
-
-      <!-- 2. SPLIT ARCH -->
-      <div class="cut-slot">
-        <div class="card c2">
-          <div class="f-cinzel" style="font-size:7px;font-weight:700;letter-spacing:1px;">CAPTURE THE LOVE</div>
-          <div class="arch-qr">
-            <img class="qr-img" style="width:104px;height:104px;" crossorigin="anonymous" src="https://api.qrserver.com/v1/create-qr-code/?size=600x600&margin=2&color=111111&bgcolor=ffffff&data=https://nurhayyundahri-code.github.io/kamera-hayyun-lilis/" alt="QR">
-            <div class="f-serif" style="font-style:italic;font-size:8px;color:#6e2d3b;margin-top:2px;">Simpan senyum hari ini</div>
-          </div>
-          <div class="f-cinzel" style="font-size:7px;letter-spacing:1px;color:#b8923a;">H &amp; L · 27.12.26</div>
-        </div>
-      </div>
-
-      <!-- 3. DOUBLE ARCH MINIMAL -->
-      <div class="cut-slot">
-        <div class="card c3">
-          <div class="f-script" style="font-size:17px;color:#b8923a;line-height:1;">our wedding</div>
-          <div class="qr-box"><img class="qr-img" crossorigin="anonymous" src="https://api.qrserver.com/v1/create-qr-code/?size=600x600&margin=2&color=111111&bgcolor=ffffff&data=https://nurhayyundahri-code.github.io/kamera-hayyun-lilis/" alt="QR"></div>
-          <div>
-            <div class="f-cinzel" style="font-size:7.5px;font-weight:700;letter-spacing:1.2px;">HAYYUN &amp; LILIS</div>
-            <div style="font-size:6px;color:#6e2d3b;">Scan untuk galeri bersama</div>
-          </div>
-        </div>
-      </div>
-
-      <!-- 4. POLAROID CLASSIC -->
-      <div class="cut-slot">
-        <div class="card c4">
-          <div class="pol-frame">
-            <img class="qr-img" crossorigin="anonymous" src="https://api.qrserver.com/v1/create-qr-code/?size=600x600&margin=2&color=111111&bgcolor=ffffff&data=https://nurhayyundahri-code.github.io/kamera-hayyun-lilis/" alt="QR">
-          </div>
-          <div>
-            <div class="f-serif" style="font-style:italic;font-size:10px;font-weight:600;color:#222;">Hayyun &amp; Lilis</div>
-            <div style="font-size:6px;letter-spacing:1px;color:#666;">27 Des 2026 · Salassae</div>
-          </div>
-        </div>
-      </div>
-
-      <!-- 5. 35MM FILM STRIP -->
-      <div class="cut-slot">
-        <div class="card c5">
-          <div style="font-size:6px;font-weight:700;letter-spacing:1.5px;color:#111;">35MM · SCAN</div>
-          <div class="qr-box" style="width:108px;height:108px;padding:2px;"><img class="qr-img" crossorigin="anonymous" src="https://api.qrserver.com/v1/create-qr-code/?size=600x600&margin=2&color=111111&bgcolor=ffffff&data=https://nurhayyundahri-code.github.io/kamera-hayyun-lilis/" alt="QR"></div>
-          <div class="f-cinzel" style="font-size:7px;font-weight:700;color:#111;">H &amp; L · 27.12.26</div>
-        </div>
-      </div>
-
-      <!-- 6. CAMERA VIEWFINDER -->
-      <div class="cut-slot">
-        <div class="card c6">
-          <div class="vf tl"></div><div class="vf tr"></div><div class="vf bl"></div><div class="vf br"></div>
-          <div style="font-size:6.5px;font-weight:700;letter-spacing:1.6px;color:#b8923a;">REC ● PHOTO</div>
-          <div class="qr-box"><img class="qr-img" crossorigin="anonymous" src="https://api.qrserver.com/v1/create-qr-code/?size=600x600&margin=2&color=111111&bgcolor=ffffff&data=https://nurhayyundahri-code.github.io/kamera-hayyun-lilis/" alt="QR"></div>
-          <div>
-            <div class="f-cinzel" style="font-size:7.5px;font-weight:700;">SCAN &amp; JEPRET</div>
-            <div class="f-serif" style="font-style:italic;font-size:8px;color:#6e2d3b;">Hayyun &amp; Lilis</div>
-          </div>
-        </div>
-      </div>
-
-      <!-- 7. VINTAGE TICKET -->
-      <div class="cut-slot">
-        <div class="card c7">
-          <div style="font-size:6px;letter-spacing:1.5px;font-weight:700;color:#b8923a;">PHOTO PASS</div>
-          <div class="qr-box" style="width:110px;height:110px;"><img class="qr-img" crossorigin="anonymous" src="https://api.qrserver.com/v1/create-qr-code/?size=600x600&margin=2&color=111111&bgcolor=ffffff&data=https://nurhayyundahri-code.github.io/kamera-hayyun-lilis/" alt="QR"></div>
-          <div class="perf">
-            <div class="f-script" style="font-size:17px;line-height:1;">Hayyun &amp; Lilis</div>
-            <div style="font-size:5.8px;letter-spacing:1px;color:#6e2d3b;">27 · 12 · 2026</div>
-          </div>
-        </div>
-      </div>
-
-      <!-- 8. MINIMALIST PASS -->
-      <div class="cut-slot">
-        <div class="card c8">
-          <div class="pass-head">ADMIT ONE · 27.12.26</div>
-          <div class="qr-box" style="width:116px;height:116px;"><img class="qr-img" crossorigin="anonymous" src="https://api.qrserver.com/v1/create-qr-code/?size=600x600&margin=2&color=111111&bgcolor=ffffff&data=https://nurhayyundahri-code.github.io/kamera-hayyun-lilis/" alt="QR"></div>
-          <div style="padding:0 4px;">
-            <div class="f-cinzel" style="font-size:7px;font-weight:700;color:#111;">SCAN UNTUK FOTO</div>
-            <div style="font-size:6px;color:#6e2d3b;">Hayyun &amp; Lilis</div>
-          </div>
-        </div>
-      </div>
-
-      <!-- 9. VERTICAL SPLIT TICKET -->
-      <div class="cut-slot">
-        <div class="card c9">
-          <div style="flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;">
-            <img class="qr-img" style="width:108px;height:108px;" crossorigin="anonymous" src="https://api.qrserver.com/v1/create-qr-code/?size=600x600&margin=2&color=111111&bgcolor=ffffff&data=https://nurhayyundahri-code.github.io/kamera-hayyun-lilis/" alt="QR">
-            <div style="font-size:6.5px;font-weight:700;letter-spacing:1.2px;color:#111;">SCAN DI SINI</div>
-          </div>
-          <div class="vert-strip">HAYYUN &amp; LILIS</div>
-        </div>
-      </div>
-
-      <!-- 10. BIG INITIAL MONOGRAM -->
-      <div class="cut-slot">
-        <div class="card c10">
-          <div class="f-cinzel" style="font-size:15px;font-weight:700;letter-spacing:2px;color:#4a0e1c;">H | L</div>
-          <div class="qr-box"><img class="qr-img" crossorigin="anonymous" src="https://api.qrserver.com/v1/create-qr-code/?size=600x600&margin=2&color=111111&bgcolor=ffffff&data=https://nurhayyundahri-code.github.io/kamera-hayyun-lilis/" alt="QR"></div>
-          <div style="font-size:6px;letter-spacing:1.5px;color:#b8923a;font-weight:700;">27 · 12 · 2026</div>
-        </div>
-      </div>
-
-      <!-- 11. SCRIPT HEADER -->
-      <div class="cut-slot">
-        <div class="card c11">
-          <div class="f-script" style="font-size:24px;color:#b8923a;line-height:0.9;">scan me</div>
-          <div class="qr-box" style="width:116px;height:116px;"><img class="qr-img" crossorigin="anonymous" src="https://api.qrserver.com/v1/create-qr-code/?size=600x600&margin=2&color=111111&bgcolor=ffffff&data=https://nurhayyundahri-code.github.io/kamera-hayyun-lilis/" alt="QR"></div>
-          <div>
-            <div class="f-cinzel" style="font-size:7.5px;font-weight:700;letter-spacing:1px;">HAYYUN &amp; LILIS</div>
-            <div class="f-serif" style="font-style:italic;font-size:7.5px;color:#6e2d3b;">Kenangan abadi</div>
-          </div>
-        </div>
-      </div>
-
-      <!-- 12. MINIMALIST BLOCK -->
-      <div class="cut-slot">
-        <div class="card c12">
-          <div style="font-size:6.5px;font-weight:700;letter-spacing:1.6px;color:#111;">KAMERA TAMU</div>
-          <div class="qr-box"><img class="qr-img" crossorigin="anonymous" src="https://api.qrserver.com/v1/create-qr-code/?size=600x600&margin=2&color=111111&bgcolor=ffffff&data=https://nurhayyundahri-code.github.io/kamera-hayyun-lilis/" alt="QR"></div>
-          <div>
-            <div class="f-script" style="font-size:17px;line-height:1;">Hayyun &amp; Lilis</div>
-            <div style="font-size:5.8px;letter-spacing:1px;color:#b8923a;">BAGIKAN MOMEN</div>
-          </div>
-        </div>
-      </div>
-
-      <!-- 13. CHAMFERED BADGE / TAG -->
-      <div class="cut-slot">
-        <div class="card c13">
-          <div class="f-serif" style="font-style:italic;font-size:8.5px;color:#b8923a;">Share your joy</div>
-          <div class="qr-box" style="width:110px;height:110px;"><img class="qr-img" crossorigin="anonymous" src="https://api.qrserver.com/v1/create-qr-code/?size=600x600&margin=2&color=111111&bgcolor=ffffff&data=https://nurhayyundahri-code.github.io/kamera-hayyun-lilis/" alt="QR"></div>
-          <div>
-            <div class="f-cinzel" style="font-size:7px;font-weight:700;">SCAN QR</div>
-            <div style="font-size:6px;color:#6e2d3b;">H &amp; L · 27.12.26</div>
-          </div>
-        </div>
-      </div>
-
-      <!-- 14. CORNER FILIGREE -->
-      <div class="cut-slot">
-        <div class="card c14">
-          <svg class="orn" viewBox="0 0 140 200" preserveAspectRatio="none" fill="none">
-            <path d="M4,24 C4,10 10,4 24,4" stroke="#b8923a" stroke-width="1.5"/>
-            <path d="M136,24 C136,10 130,4 116,4" stroke="#b8923a" stroke-width="1.5"/>
-            <path d="M4,176 C4,190 10,196 24,196" stroke="#b8923a" stroke-width="1.5"/>
-            <path d="M136,176 C136,190 130,196 116,196" stroke="#b8923a" stroke-width="1.5"/>
-          </svg>
-          <div class="f-cinzel" style="font-size:6.5px;letter-spacing:1.5px;color:#b8923a;">27 · 12 · 2026</div>
-          <div class="qr-box"><img class="qr-img" crossorigin="anonymous" src="https://api.qrserver.com/v1/create-qr-code/?size=600x600&margin=2&color=111111&bgcolor=ffffff&data=https://nurhayyundahri-code.github.io/kamera-hayyun-lilis/" alt="QR"></div>
-          <div>
-            <div class="f-script" style="font-size:18px;line-height:1;">Hayyun &amp; Lilis</div>
-            <div style="font-size:6px;letter-spacing:1px;color:#4a0e1c;">SCAN DI SINI</div>
-          </div>
-        </div>
-      </div>
-
-      <!-- 15. UNDERLINE PILL -->
-      <div class="cut-slot">
-        <div class="card c15">
-          <div class="f-serif" style="font-size:10px;font-weight:700;letter-spacing:0.8px;">HAYYUN &amp; LILIS</div>
-          <div class="qr-box" style="width:110px;height:110px;"><img class="qr-img" crossorigin="anonymous" src="https://api.qrserver.com/v1/create-qr-code/?size=600x600&margin=2&color=111111&bgcolor=ffffff&data=https://nurhayyundahri-code.github.io/kamera-hayyun-lilis/" alt="QR"></div>
-          <div class="pill-label">SCAN UNTUK FOTO</div>
-        </div>
-      </div>
-
-      <!-- 16. SCAN BRACKET -->
-      <div class="cut-slot">
-        <div class="card c16">
-          <div style="font-size:6.5px;font-weight:700;letter-spacing:1.2px;color:#4a0e1c;">ARAHKAN KAMERA</div>
-          <div class="arrow-row">
-            <span style="font-size:12px;color:#b8923a;font-weight:700;">→</span>
-            <div class="qr-box" style="width:106px;height:106px;padding:2px;"><img class="qr-img" crossorigin="anonymous" src="https://api.qrserver.com/v1/create-qr-code/?size=600x600&margin=2&color=111111&bgcolor=ffffff&data=https://nurhayyundahri-code.github.io/kamera-hayyun-lilis/" alt="QR"></div>
-            <span style="font-size:12px;color:#b8923a;font-weight:700;">←</span>
-          </div>
-          <div class="f-serif" style="font-style:italic;font-size:9px;color:#6e2d3b;">Hayyun &amp; Lilis · 27.12.26</div>
-        </div>
-      </div>
-
-      <!-- 17. FOOTER ACCENT STRIP -->
-      <div class="cut-slot">
-        <div class="card c17">
-          <div style="font-size:6.5px;font-weight:700;letter-spacing:1.4px;color:#b8923a;">SCAN DI SINI</div>
-          <div class="qr-box" style="width:116px;height:116px;"><img class="qr-img" crossorigin="anonymous" src="https://api.qrserver.com/v1/create-qr-code/?size=600x600&margin=2&color=111111&bgcolor=ffffff&data=https://nurhayyundahri-code.github.io/kamera-hayyun-lilis/" alt="QR"></div>
-          <div class="foot-bar">
-            <div class="f-cinzel" style="font-size:7px;font-weight:700;letter-spacing:1px;">HAYYUN &amp; LILIS</div>
-            <div style="font-size:5.5px;letter-spacing:1px;opacity:0.85;">27 · 12 · 2026</div>
-          </div>
-        </div>
-      </div>
-
-      <!-- 18. GUESTBOOK NOTE -->
-      <div class="cut-slot">
-        <div class="card c18">
-          <div class="qr-box" style="width:116px;height:116px;"><img class="qr-img" crossorigin="anonymous" src="https://api.qrserver.com/v1/create-qr-code/?size=600x600&margin=2&color=111111&bgcolor=ffffff&data=https://nurhayyundahri-code.github.io/kamera-hayyun-lilis/" alt="QR"></div>
-          <div class="note-lines">
-            <div class="f-serif" style="font-style:italic;font-size:8.5px;color:#4a0e1c;">Terima kasih sudah hadir</div>
-            <div class="f-cinzel" style="font-size:6.5px;color:#b8923a;letter-spacing:1px;">HAYYUN &amp; LILIS</div>
-          </div>
-        </div>
-      </div>
-
-    </div>
+    <div id="sheetCapture" class="sheet"></div>
   </div>
 
   <div class="action-bar">
     <button id="savePdfBtn" class="btn-save-pdf" onclick="savePocketPDF()">
-      Simpan PDF (F4 Landscape · 18 Desain Unik)
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="18" height="18" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+        <polyline points="7 10 12 15 17 10"></polyline>
+        <line x1="12" y1="15" x2="12" y2="3"></line>
+      </svg>
+      Simpan PDF (F4 Landscape · 6 Desain × 3)
     </button>
     <div id="pdfStatus"></div>
   </div>
 
   <script>
+    const qrUrl = "https://api.qrserver.com/v1/create-qr-code/?size=700x700&margin=2&color=111111&bgcolor=ffffff&data=https://nurhayyundahri-code.github.io/kamera-hayyun-lilis/";
+
+    // Template 6 Desain Hero yang benar-benar berbeda struktur visualnya
+    const designTemplates = [
+      // DESAIN 1: Clean Editorial (Swiss Minimal)
+      () => `
+        <div class="cut-slot">
+          <div class="card d1">
+            <svg class="card-svg-frame" viewBox="0 0 190 250" preserveAspectRatio="none" fill="none">
+              <line x1="10" y1="10" x2="180" y2="10" stroke="#b8923a" stroke-width="0.6" stroke-opacity="0.5"/>
+              <line x1="10" y1="240" x2="180" y2="240" stroke="#b8923a" stroke-width="0.6" stroke-opacity="0.5"/>
+              <line x1="10" y1="10" x2="10" y2="20" stroke="#111111" stroke-width="0.9"/>
+              <line x1="180" y1="10" x2="180" y2="20" stroke="#111111" stroke-width="0.9"/>
+              <line x1="10" y1="230" x2="10" y2="240" stroke="#111111" stroke-width="0.9"/>
+              <line x1="180" y1="230" x2="180" y2="240" stroke="#111111" stroke-width="0.9"/>
+            </svg>
+            <div class="d1-top">
+              <span class="tag">SCAN QR</span>
+              <span class="num">27.12.26</span>
+            </div>
+            <div class="d1-qr-wrap">
+              <img class="qr-clean" crossorigin="anonymous" src="${qrUrl}" alt="QR Hayyun & Lilis">
+            </div>
+            <div class="d1-bot">
+              <div class="names">Hayyun &amp; Lilis</div>
+              <div class="date">KAMERA TAMU DIGITAL</div>
+            </div>
+          </div>
+        </div>
+      `,
+
+      // DESAIN 2: Burgundy Heritage Header
+      () => `
+        <div class="cut-slot">
+          <div class="card d2">
+            <div class="d2-header">
+              <div class="title">KAMERA TAMU</div>
+              <div class="sub">SCAN &amp; ABADIKAN MOMEN</div>
+            </div>
+            <div class="d2-qr-wrap">
+              <img class="qr-clean" crossorigin="anonymous" src="${qrUrl}" alt="QR Hayyun & Lilis">
+            </div>
+            <div class="d2-bot">
+              <div class="names">Hayyun &amp; Lilis</div>
+              <div class="date">27 · 12 · 2026</div>
+            </div>
+          </div>
+        </div>
+      `,
+
+      // DESAIN 3: Authentic Polaroid Card
+      () => `
+        <div class="cut-slot">
+          <div class="card d3">
+            <div class="d3-photo-well">
+              <img class="qr-clean" crossorigin="anonymous" src="${qrUrl}" alt="QR Hayyun & Lilis">
+            </div>
+            <div class="d3-caption">
+              <div class="hand">Hayyun &amp; Lilis</div>
+              <div class="meta">Scan untuk galeri · 27 Des 2026</div>
+            </div>
+          </div>
+        </div>
+      `,
+
+      // DESAIN 4: Vertical Spine Ticket
+      () => `
+        <div class="cut-slot">
+          <div class="card d4">
+            <div class="d4-spine">
+              <div class="d4-spine-text">HAYYUN &amp; LILIS · 27.12.26</div>
+            </div>
+            <div class="d4-main">
+              <div class="d4-top-tag">Photo Pass</div>
+              <div class="d4-qr-wrap">
+                <img class="qr-clean" crossorigin="anonymous" src="${qrUrl}" alt="QR Hayyun & Lilis">
+              </div>
+              <div class="d4-scan">SCAN</div>
+            </div>
+          </div>
+        </div>
+      `,
+
+      // DESAIN 5: Classic Architectural Arch (SVG Full-Bleed)
+      () => `
+        <div class="cut-slot">
+          <div class="card d5">
+            <svg class="card-svg-frame" viewBox="0 0 190 250" preserveAspectRatio="none" fill="none">
+              <path d="M8,242 V92 C8,40 44,8 95,8 C146,8 182,40 182,92 V242 Z" stroke="#b8923a" stroke-width="1.3"/>
+              <path d="M13,237 V94 C13,46 47,14 95,14 C143,14 177,46 177,94 V237 Z" stroke="#4a0e1c" stroke-width="0.65" stroke-opacity="0.7"/>
+              <polygon points="95,10 99,14 95,18 91,14" fill="#b8923a"/>
+            </svg>
+            <div class="d5-top">
+              <div class="title">SCAN &amp; FOTO</div>
+              <div class="sub">Abadikan hari bahagia kami</div>
+            </div>
+            <div class="d5-qr-wrap">
+              <img class="qr-clean" crossorigin="anonymous" src="${qrUrl}" alt="QR Hayyun & Lilis">
+            </div>
+            <div class="d5-bot">
+              <div class="mono">H &amp; L</div>
+              <div class="date">27 · 12 · 2026</div>
+            </div>
+          </div>
+        </div>
+      `,
+
+      // DESAIN 6: Perforated Event Pass (SVG Ticket Notches)
+      () => `
+        <div class="cut-slot">
+          <div class="card d6">
+            <svg class="card-svg-frame" viewBox="0 0 190 250" preserveAspectRatio="none" fill="none">
+              <path d="M16,4 H174 A12,12 0 0 0 186,16 V234 A12,12 0 0 0 174,246 H16 A12,12 0 0 0 4,234 V16 A12,12 0 0 0 16,4 Z" stroke="#4a0e1c" stroke-width="1.1"/>
+              <path d="M19,8 H171 A11,11 0 0 0 182,19 V186 H8 V19 A11,11 0 0 0 19,8 Z" stroke="#b8923a" stroke-width="0.6" stroke-opacity="0.65"/>
+            </svg>
+            <div class="d6-top">Admit One · Photo Pass</div>
+            <div class="d6-qr-wrap">
+              <img class="qr-clean" crossorigin="anonymous" src="${qrUrl}" alt="QR Hayyun & Lilis">
+            </div>
+            <div class="d6-bottom-group">
+              <div class="d6-perf"></div>
+              <div class="d6-footer">
+                <div class="names">HAYYUN &amp; LILIS</div>
+                <div class="date">27.12.26 · SALASSAE</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      `
+    ];
+
+    // Susun 3 baris x 6 kolom: tiap baris menampilkan ke-6 desain hero secara berurutan
+    let gridHTML = "";
+    for (let row = 0; row < 3; row++) {
+      for (let col = 0; col < 6; col++) {
+        gridHTML += designTemplates[col]();
+      }
+    }
+    document.getElementById("sheetCapture").innerHTML = gridHTML;
+
     async function savePocketPDF() {
       const btn = document.getElementById("savePdfBtn");
       const status = document.getElementById("pdfStatus");
       const el = document.getElementById("sheetCapture");
 
       btn.disabled = true;
-      status.textContent = "Menyiapkan PDF F4 Landscape (18 desain unik)...";
+      status.textContent = "Menyiapkan PDF F4 Landscape (300 DPI)...";
 
       try {
         await document.fonts.ready;
@@ -596,8 +684,8 @@
           format: [330, 215]
         });
         pdf.addImage(imgData, "JPEG", 0, 0, 330, 215);
-        pdf.save("Kartu-Saku-Ivory-18-Layout-Unik-Hayyun-Lilis-F4.pdf");
-        status.textContent = "Berhasil! PDF F4 Landscape (18 desain unik) sudah tersimpan di HP.";
+        pdf.save("Kartu-Saku-Ivory-6-Hero-Designs-Hayyun-Lilis-F4.pdf");
+        status.textContent = "Berhasil! PDF F4 Landscape (6 desain × 3 kartu) sudah tersimpan.";
       } catch (err) {
         status.textContent = "Gagal membuat PDF. Pastikan internet aktif lalu coba lagi.";
       } finally {

@@ -157,15 +157,28 @@
     .photo-item { position: relative; break-inside: avoid; margin-bottom: 10px; border-radius: 12px; overflow: hidden; border: 1px solid rgba(212, 175, 55, 0.14); background: rgba(16, 2, 6, 0.45); box-shadow: 0 4px 14px rgba(0, 0, 0, 0.32); cursor: pointer; display: block; }
     @media (min-width: 640px), (orientation: landscape) { .photo-item { margin-bottom: 14px; } }
     .photo-item img { width: 100%; height: auto; display: block; }
+    /* Foto biasa: rapi kotak 1:1 */
     .photo-item.is-regular img { aspect-ratio: 1 / 1; object-fit: cover; }
+    /* Misi (Polaroid): lebar 1 kolom, tinggi ikut rasio asli */
     .photo-item.is-mission img { height: auto; object-fit: contain; }
-    .photo-item.is-photobox img { height: auto; max-height: 440px; object-fit: contain; background: #140207; }
-    .pb-tag { position: absolute; top: 8px; left: 8px; padding: 3px 8px; border-radius: 99px; background: rgba(20, 2, 7, 0.65); backdrop-filter: blur(6px); border: 1px solid rgba(255, 255, 255, 0.18); color: #f0d78c; font-size: 9.5px; font-weight: 600; letter-spacing: 0.6px; text-transform: uppercase; pointer-events: none; z-index: 2; }
+    /* Photobox Strip: pendek (3:4), fit lebar & nempel bawah, gradasi fade out di atas */
+    .photo-item.is-photobox { aspect-ratio: 3 / 4; background: #140207; }
+    .photo-item.is-photobox img { width: 100%; height: 100%; object-fit: cover; object-position: bottom center; }
+    .photo-item.is-photobox::before {
+      content: "";
+      position: absolute;
+      top: 0; left: 0; right: 0;
+      height: 36%;
+      background: linear-gradient(180deg, rgba(20, 2, 7, 0.92) 0%, rgba(20, 2, 7, 0.45) 55%, rgba(20, 2, 7, 0) 100%);
+      pointer-events: none;
+      z-index: 1;
+    }
+    .pb-tag { position: absolute; top: 8px; left: 8px; padding: 3px 8px; border-radius: 99px; background: rgba(20, 2, 7, 0.72); backdrop-filter: blur(6px); border: 1px solid rgba(255, 255, 255, 0.22); color: #f0d78c; font-size: 9.5px; font-weight: 600; letter-spacing: 0.6px; text-transform: uppercase; pointer-events: none; z-index: 2; }
     .dl-btn { position: absolute; bottom: 8px; right: 8px; background: rgba(20, 2, 7, 0.62); color: #f8f4ec; border: 1px solid rgba(255, 255, 255, 0.16); border-radius: 99px; width: 30px; height: 30px; display: flex; align-items: center; justify-content: center; text-decoration: none; z-index: 2; backdrop-filter: blur(6px); }
 
     @keyframes shimmer { 0% { background-position: -200% 0; } 100% { background-position: 200% 0; } }
     .skeleton { height: 170px; border-radius: 12px; margin-bottom: 10px; break-inside: avoid; background: linear-gradient(90deg, rgba(64,14,28,0.5) 25%, rgba(110,28,50,0.65) 50%, rgba(64,14,28,0.5) 75%); background-size: 200% 100%; animation: shimmer 1.4s infinite linear; border: 1px solid rgba(212,175,55,0.14); }
-    .skeleton.tall { height: 260px; }
+    .skeleton.tall { height: 240px; }
     .empty-msg { column-span: all; text-align: center; font-size: 13px; color: rgba(253, 248, 242, 0.68); padding: 28px 0; }
     .drive-link { display: block; text-align: center; margin-top: 22px; font-size: 12px; color: var(--gold-soft); text-decoration: underline; }
 

@@ -1,0 +1,317 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Kartu Saku QR Ivory (18-in-1 F4) — Hayyun &amp; Lilis</title>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&family=Cormorant+Garamond:ital,wght@0,600;1,500;1,600&family=Pinyon+Script&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+  <style>
+    :root {
+      --burgundy: #4a0e1c;
+      --burgundy-soft: #6e2d3b;
+      --gold: #b8923a;
+      --gold-light: #d4af37;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      background: #1a060b;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 16px;
+      padding: 18px 12px 36px;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+    }
+
+    .scroll-hint {
+      font-size: 11.5px;
+      color: rgba(240, 215, 140, 0.88);
+      text-align: center;
+    }
+
+    .preview-scroll {
+      width: 100%;
+      overflow-x: auto;
+      display: flex;
+      justify-content: center;
+      padding: 4px 0;
+    }
+
+    /* Lembar F4 / Folio Landscape (330 x 215 mm) -> 6 kolom x 3 baris = 18 kartu potret */
+    .sheet {
+      width: 1180px;
+      height: 769px;
+      flex-shrink: 0;
+      background: #ffffff;
+      padding: 12px;
+      display: grid;
+      grid-template-columns: repeat(6, 1fr);
+      grid-template-rows: repeat(3, 1fr);
+      gap: 8px;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.72);
+    }
+
+    /* Batas gunting tipis */
+    .cut-slot {
+      border: 1px dashed #c8b89a;
+      padding: 4px;
+      display: flex;
+      background: #ffffff;
+    }
+
+    /* Bingkai dalam elegan — murni flex, anti-timpa, latar putih hemat tinta */
+    .pocket-card {
+      flex: 1;
+      height: 100%;
+      border: 1px solid rgba(184, 146, 58, 0.55);
+      background: #ffffff;
+      padding: 8px 8px 8px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: space-between;
+      text-align: center;
+      color: var(--burgundy);
+      gap: 4px;
+    }
+
+    /* QR Code dimaksimalkan, kontras hitam-putih agar terbaca di printer standar */
+    .qr-group {
+      width: 100%;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 3px;
+    }
+
+    .qr-box {
+      width: 100%;
+      max-width: 138px;
+      aspect-ratio: 1 / 1;
+      background: #ffffff;
+      border: 1.4px solid #111111;
+      border-radius: 6px;
+      padding: 3px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .qr-box img {
+      width: 100%;
+      height: 100%;
+      display: block;
+      object-fit: contain;
+    }
+
+    .scan-label {
+      font-family: 'Cinzel', serif;
+      font-size: 7.5px;
+      font-weight: 700;
+      letter-spacing: 1.4px;
+      color: #111111;
+      white-space: nowrap;
+    }
+
+    /* Info bawah ringkas & rapi */
+    .bottom-info {
+      width: 100%;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 2px;
+      border-top: 0.7px solid rgba(184, 146, 58, 0.45);
+      padding-top: 4px;
+    }
+
+    .names-row {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 4px;
+    }
+
+    .names {
+      font-family: 'Pinyon Script', cursive;
+      font-size: 16.5px;
+      color: var(--burgundy);
+      line-height: 1;
+      white-space: nowrap;
+    }
+
+    .meta {
+      font-size: 5.8px;
+      letter-spacing: 1.2px;
+      text-transform: uppercase;
+      color: var(--gold);
+      white-space: nowrap;
+    }
+
+    .poetic {
+      font-family: 'Cormorant Garamond', serif;
+      font-style: italic;
+      font-size: 7.4px;
+      line-height: 1.2;
+      color: var(--burgundy-soft);
+      white-space: nowrap;
+    }
+
+    /* Tombol Save PDF */
+    .action-bar {
+      width: 100%;
+      max-width: 420px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      text-align: center;
+    }
+
+    .btn-save-pdf {
+      width: 100%;
+      padding: 14px 18px;
+      border-radius: 16px;
+      border: none;
+      background: linear-gradient(135deg, var(--gold-light), #b88e1f);
+      color: #24050c;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 14px;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.45);
+    }
+
+    .btn-save-pdf:disabled { opacity: 0.6; cursor: not-allowed; }
+    #pdfStatus { font-size: 12px; color: #f0d78c; min-height: 16px; }
+
+    @media print {
+      body { background: #fff; padding: 0; gap: 0; }
+      .scroll-hint, .action-bar { display: none; }
+      .preview-scroll { overflow: visible; padding: 0; }
+      .sheet { width: 330mm; height: 215mm; box-shadow: none; }
+      @page { size: 330mm 215mm; margin: 0; }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="scroll-hint">Geser ke samping · 18 Kartu Saku Ivory (3 Variasi Desain · QR Hitam-Putih Tajam untuk Printer Standar)</div>
+
+  <div class="preview-scroll">
+    <div id="sheetCapture" class="sheet"></div>
+  </div>
+
+  <div class="action-bar">
+    <button id="savePdfBtn" class="btn-save-pdf" onclick="savePocketPDF()">
+      Simpan PDF (F4 Landscape · 18 Kartu Ivory)
+    </button>
+    <div id="pdfStatus"></div>
+  </div>
+
+  <script>
+    const qrUrl = "https://api.qrserver.com/v1/create-qr-code/?size=600x600&margin=2&color=111111&bgcolor=ffffff&data=https://nurhayyundahri-code.github.io/kamera-hayyun-lilis/";
+
+    const variants = [
+      // Variasi 1: Botanical Lily
+      {
+        icon: `<svg width="24" height="14" viewBox="0 0 96 52" fill="none">
+          <path d="M48 46 C48 28, 36 16, 18 12 C28 24, 36 32, 48 46 Z" stroke="#b8923a" stroke-width="2.5" stroke-linecap="round"/>
+          <path d="M48 46 C48 28, 60 16, 78 12 C68 24, 60 32, 48 46 Z" stroke="#b8923a" stroke-width="2.5" stroke-linecap="round"/>
+          <path d="M48 44 C42 26, 44 14, 48 6 C52 14, 54 26, 48 44 Z" stroke="#4a0e1c" stroke-width="2.5" stroke-linecap="round"/>
+        </svg>`,
+        scan: "SCAN DI SINI",
+        quote: "Simpan senyum hari ini"
+      },
+      // Variasi 2: Vintage Camera
+      {
+        icon: `<svg width="20" height="14" viewBox="0 0 88 60" fill="none">
+          <rect x="6" y="16" width="76" height="38" rx="8" stroke="#4a0e1c" stroke-width="3"/>
+          <path d="M28 16 L34 6 H54 L60 16" stroke="#4a0e1c" stroke-width="3" stroke-linejoin="round"/>
+          <circle cx="44" cy="35" r="12" stroke="#b8923a" stroke-width="3"/>
+        </svg>`,
+        scan: "SCAN & FOTO",
+        quote: "Abadikan momen hangat"
+      },
+      // Variasi 3: Polaroid / Heart Frame
+      {
+        icon: `<svg width="16" height="14" viewBox="0 0 36 32" fill="none">
+          <rect x="3" y="3" width="30" height="26" rx="4" stroke="#4a0e1c" stroke-width="2.2"/>
+          <path d="M18 22 C18 22 10 17 10 12 C10 9.6 11.9 8 14 8 C15.4 8 16.8 8.7 18 10 C19.2 8.7 20.6 8 22 8 C24.1 8 26 9.6 26 12 C26 17 18 22 18 22 Z" stroke="#b8923a" stroke-width="2" stroke-linejoin="round"/>
+        </svg>`,
+        scan: "SCAN & SIMPAN",
+        quote: "Kenangan untuk selamanya"
+      }
+    ];
+
+    let html = "";
+    for (let i = 0; i < 18; i++) {
+      const v = variants[i % variants.length];
+      html += `
+        <div class="cut-slot">
+          <div class="pocket-card">
+            <div class="qr-group">
+              <div class="qr-box">
+                <img crossorigin="anonymous" src="${qrUrl}" alt="QR Hayyun & Lilis">
+              </div>
+              <div class="scan-label">${v.scan}</div>
+            </div>
+
+            <div class="bottom-info">
+              <div class="names-row">
+                ${v.icon}
+                <div class="names">Hayyun &amp; Lilis</div>
+              </div>
+              <div class="meta">27 · 12 · 2026</div>
+              <div class="poetic">“${v.quote}”</div>
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    document.getElementById("sheetCapture").innerHTML = html;
+
+    async function savePocketPDF() {
+      const btn = document.getElementById("savePdfBtn");
+      const status = document.getElementById("pdfStatus");
+      const el = document.getElementById("sheetCapture");
+
+      btn.disabled = true;
+      status.textContent = "Menyiapkan PDF F4 Landscape (18 kartu ivory)...";
+
+      try {
+        await document.fonts.ready;
+        const canvas = await html2canvas(el, {
+          scale: 3,
+          useCORS: true,
+          allowTaint: false,
+          backgroundColor: "#ffffff",
+          logging: false
+        });
+        const imgData = canvas.toDataURL("image/jpeg", 0.96);
+        const { jsPDF } = window.jspdf;
+        const pdf = new jsPDF({
+          orientation: "landscape",
+          unit: "mm",
+          format: [330, 215]
+        });
+        pdf.addImage(imgData, "JPEG", 0, 0, 330, 215);
+        pdf.save("Kartu-Saku-Ivory-18in1-Hayyun-Lilis-F4.pdf");
+        status.textContent = "Berhasil! PDF F4 Landscape (18 kartu) sudah tersimpan di HP.";
+      } catch (err) {
+        status.textContent = "Gagal membuat PDF. Pastikan internet aktif lalu coba lagi.";
+      } finally {
+        btn.disabled = false;
+      }
+    }
+  </script>
+</body>
+</html>

@@ -202,22 +202,21 @@
       .cam-bottom.studio-controls .shutter-row { margin-top: auto; padding-top: 16px; }
     }
 
-    /* Tray Thumbnail Melayang (Floating) di Bawah Area Kamera */
+    /* Tray Thumbnail Melayang Tanpa Background (Opacity 50%) */
     #studioThumbTray {
       display: none;
       position: absolute;
-      bottom: 12px;
-      left: 12px;
-      right: 12px;
+      bottom: 14px;
+      left: 14px;
+      right: 14px;
       z-index: 15;
       gap: 8px;
       overflow-x: auto;
-      padding: 6px 8px;
-      border-radius: 14px;
-      background: rgba(16, 2, 6, 0.58);
-      border: 1px solid rgba(212, 175, 55, 0.32);
-      backdrop-filter: blur(8px);
+      padding: 2px 0;
+      background: transparent;
+      border: none;
       scrollbar-width: none;
+      pointer-events: none;
     }
     #studioThumbTray::-webkit-scrollbar { display: none; }
     .st-thumb {
@@ -226,20 +225,23 @@
       height: 60px;
       border-radius: 8px;
       overflow: hidden;
-      border: 2px solid rgba(255,255,255,0.35);
+      border: 1.5px solid rgba(255,255,255,0.45);
       background: #111;
+      opacity: 0.5;
       cursor: grab;
-      transition: transform 0.15s ease, border-color 0.15s ease;
+      pointer-events: auto;
+      transition: opacity 0.18s ease, transform 0.15s ease, border-color 0.15s ease;
     }
-    .st-thumb.active {
+    .st-thumb:hover, .st-thumb.active {
+      opacity: 1;
       border-color: var(--gold);
-      box-shadow: 0 0 0 2px rgba(212,175,55,0.4);
+      box-shadow: 0 0 0 2px rgba(212,175,55,0.45);
       transform: scale(1.06);
     }
     .st-thumb img { width: 100%; height: 100%; object-fit: cover; display: block; pointer-events: none; }
     .st-thumb-del {
       position: absolute; top: 2px; right: 2px; width: 16px; height: 16px; border-radius: 50%;
-      background: rgba(24,4,10,0.92); border: 1px solid rgba(212,175,55,0.7); color: #fff;
+      background: rgba(24,4,10,0.9); border: 1px solid rgba(212,175,55,0.75); color: #fff;
       font-size: 10px; line-height: 1; display: flex; align-items: center; justify-content: center; cursor: pointer;
     }
     #backToLiveBtn {
@@ -673,7 +675,7 @@
         <div class="shutter-row">
           <div></div>
           <button id="camShutterBtn" class="shutter-btn" onclick="handleStudioShutter()"></button>
-          <button id="camDoneBtn" class="done-btn" onclick="requestCloseCurrentView()" disabled>Selesai</button>
+          <button id="camDoneBtn" class="done-btn" onclick="handleStudioDone()" disabled>Selesai</button>
         </div>
       </div>
     </div>
@@ -1095,7 +1097,7 @@
       }
     }
 
-    /* ======= TRAY THUMBNAIL MELAYANG & DRAG-AND-DROP STUDIO KAMERA ======= */
+    /* ======= TRAY THUMBNAIL MELAYANG TANPA BACKGROUND (OPACITY 50%) ======= */
     function clearStudioPreview() {
       studioSelectedThumbIdx = -1;
       studioSelectedImg = null;
@@ -1158,9 +1160,12 @@
         if (isNaN(idx) || idx < 0 || idx >= photoQueue.length) return;
         if (camMode !== "single") {
           const img = await loadImage(photoQueue[idx].raw);
-          liveShotImgs[activeSlotIdx] = img;
+          const slot = Math.min(activeSlotIdx, getStudioTargetCount() - 1);
+          liveShotImgs[slot] = img;
+          pbShots[slot] = photoQueue[idx].raw;
           const targetCount = getStudioTargetCount();
-          if (activeSlotIdx < targetCount - 1) activeSlotIdx++;
+          activeSlotIdx = Math.min(pbShots.length, targetCount - 1);
+          updateCamCounter();
         } else {
           await selectStudioThumb(idx);
         }
@@ -1168,7 +1173,7 @@
       });
     })();
 
-    /* ======= STUDIO KAMERA LIVE PREVIEW ======= */
+    /* ======= STUDIO KAMERA LIVE PREVIEW (KUALITAS MAKSIMAL) ======= */
     function getStudioTargetCount() { return (camMode === "strip4" || camMode === "grid2x2") ? 4 : (camMode === "single" ? 1 : 3); }
     function updatePreviewShellAspect() {
       const sh = document.getElementById("previewShell");
@@ -1182,7 +1187,7 @@
         if (!currentStream) return;
         const previewSources = (camMode === "single" && studioSelectedImg) ? [studioSelectedImg] : liveShotImgs;
         renderUnifiedCanvas(canvas, camMode, camFrameKey, camFilterKey, previewSources, {
-          scale: 0.85, liveVideo: video, activeSlotIdx: activeSlotIdx, mirrorLive: facingMode === "user"
+          scale: 1, liveVideo: video, activeSlotIdx: activeSlotIdx, mirrorLive: facingMode === "user"
         });
         liveRafId = requestAnimationFrame(loop);
       };
@@ -1193,7 +1198,7 @@
     async function openCamera() {
       if (isMemoryMode) return;
       unlockAudio();
-      activeSlotIdx = 0; liveShotImgs = []; clearStudioPreview();
+      activeSlotIdx = 0; liveShotImgs = []; pbShots = []; clearStudioPreview();
       document.getElementById("cameraModal").style.display = "flex";
       updateCamCounter(); updatePreviewShellAspect(); renderStudioThumbs();
       pushView("camera");
@@ -1202,7 +1207,11 @@
     async function startStream() {
       stopCameraStream();
       try {
-        currentStream = await navigator.mediaDevices.getUserMedia({ video: { facingMode, width: { ideal: 3840 }, height: { ideal: 2160 } }, audio: false });
+        try {
+          currentStream = await navigator.mediaDevices.getUserMedia({ video: { facingMode, width: { ideal: 4096 }, height: { ideal: 2160 } }, audio: false });
+        } catch (e) {
+          currentStream = await navigator.mediaDevices.getUserMedia({ video: { facingMode, width: { ideal: 1920 }, height: { ideal: 1080 } }, audio: false });
+        }
         const t = currentStream.getVideoTracks()[0];
         if ("ImageCapture" in window && t) try { imageCapture = new ImageCapture(t); } catch (e) {}
         const v = document.getElementById("camVideo"); v.srcObject = currentStream;
@@ -1223,12 +1232,34 @@
       document.getElementById("filterRow").style.display = tab === "filter" ? "flex" : "none";
       document.getElementById("frameRow").style.display = tab === "frame" ? "flex" : "none";
     }
-    function setCamMode(mode, el) {
+    async function setCamMode(mode, el) {
       if (camRunning) return;
-      camMode = mode; activeSlotIdx = 0; liveShotImgs = []; clearStudioPreview();
+      camMode = mode;
+      clearStudioPreview();
       document.querySelectorAll("#modeRow .chip").forEach(c => c.classList.remove("active"));
       el.classList.add("active");
-      updateCamCounter(); updatePreviewShellAspect(); renderStudioThumbs();
+      updatePreviewShellAspect();
+
+      if (mode === "single") {
+        activeSlotIdx = 0; liveShotImgs = []; pbShots = [];
+      } else {
+        // Otomatis isi slot dari hasil foto sebelumnya di mode 1 Foto
+        const targetCount = getStudioTargetCount();
+        const takeCount = Math.min(photoQueue.length, targetCount);
+        const selected = photoQueue.slice(0, takeCount);
+        pbShots = selected.map(item => item.raw);
+        liveShotImgs = await Promise.all(pbShots.map(src => loadImage(src)));
+        activeSlotIdx = takeCount < targetCount ? takeCount : -1;
+        if (takeCount > 0) {
+          showToast(
+            takeCount >= targetCount
+              ? `${takeCount} foto langsung mengisi frame! Tekan Selesai untuk simpan.`
+              : `${takeCount} foto otomatis terisi! Sisa ${targetCount - takeCount} slot.`,
+            "success"
+          );
+        }
+      }
+      updateCamCounter(); renderStudioThumbs();
     }
     function setCamFilter(key, el) {
       if (camRunning) return;
@@ -1245,10 +1276,27 @@
     }
     function updateCamCounter() {
       const badge = document.getElementById("camCounter"), done = document.getElementById("camDoneBtn");
-      if (camMode === "single") { badge.textContent = `${photoQueue.length} / ${MAX_PHOTOS} Foto`; done.style.visibility = "visible"; done.disabled = photoQueue.length === 0; }
-      else {
+      if (camMode === "single") {
+        badge.textContent = `${photoQueue.length} / ${MAX_PHOTOS} Foto`;
+        done.style.visibility = "visible";
+        done.disabled = photoQueue.length === 0;
+      } else {
+        const targetCount = getStudioTargetCount();
+        const filled = pbShots.length;
         const lbl = { strip3: "3 Susun", strip4: "4 Susun", grid2x2: "4 Kotak", editorial: "3 Kolase" }[camMode] || "Kolase";
-        badge.textContent = `${lbl} · Siap Jepret`; done.style.visibility = "hidden";
+        badge.textContent = `${lbl} · ${filled}/${targetCount}`;
+        done.style.visibility = filled >= targetCount ? "visible" : "hidden";
+        done.disabled = filled < targetCount;
+      }
+    }
+    function handleStudioDone() {
+      if (camRunning) return;
+      if (camMode !== "single" && pbShots.length >= getStudioTargetCount()) {
+        stopCameraStream();
+        document.getElementById("cameraModal").style.display = "none";
+        openStripResultModal();
+      } else {
+        requestCloseCurrentView();
       }
     }
     async function grabHighResShot() {
@@ -1264,15 +1312,16 @@
       }
       if (!raw && v.videoWidth) {
         const c = document.createElement("canvas"); c.width = v.videoWidth; c.height = v.videoHeight;
-        const ctx = c.getContext("2d"); if (facingMode === "user") { ctx.translate(c.width, 0); ctx.scale(-1, 1); }
-        ctx.drawImage(v, 0, 0); raw = c.toDataURL("image/jpeg", 0.95);
+        const ctx = c.getContext("2d");
+        ctx.imageSmoothingEnabled = true; ctx.imageSmoothingQuality = "high";
+        if (facingMode === "user") { ctx.translate(c.width, 0); ctx.scale(-1, 1); }
+        ctx.drawImage(v, 0, 0); raw = c.toDataURL("image/jpeg", 0.98);
       }
       return raw;
     }
     async function handleStudioShutter() {
       if (camRunning) return;
       if (camMode === "single") {
-        // Opsi A: Jika sedang pratinjau thumbnail, tekan Shutter langsung kembali ke Live Camera
         if (studioSelectedImg) {
           clearStudioPreview();
           return;
@@ -1282,15 +1331,23 @@
         const img = await loadImage(raw);
         const out = document.createElement("canvas");
         renderUnifiedCanvas(out, "single", camFrameKey, camFilterKey, [img], { scale: 1 });
-        photoQueue.push({ raw, preview: out.toDataURL("image/jpeg", 0.95), filter: camFilterKey, frame: camFrameKey });
+        photoQueue.push({ raw, preview: out.toDataURL("image/jpeg", 0.98), filter: camFilterKey, frame: camFrameKey });
         updateCamCounter(); renderStudioThumbs();
         showToast(`Foto #${photoQueue.length} tersimpan!`, "success");
       } else {
         const count = getStudioTargetCount();
-        pbShots = []; liveShotImgs = []; activeSlotIdx = 0; camRunning = true;
+        // Jika semua slot sudah terisi otomatis, tekan Shutter langsung membuka hasil kolase
+        if (pbShots.length >= count) {
+          stopCameraStream();
+          document.getElementById("cameraModal").style.display = "none";
+          openStripResultModal();
+          return;
+        }
+        const startIdx = pbShots.length;
+        camRunning = true;
         document.getElementById("camShutterBtn").disabled = true;
         const cd = document.getElementById("camCountdown");
-        for (let i = 0; i < count; i++) {
+        for (let i = startIdx; i < count; i++) {
           activeSlotIdx = i;
           document.getElementById("camCounter").textContent = `Foto ${i + 1} / ${count}`;
           cd.style.display = "flex";
@@ -1353,8 +1410,8 @@
     async function renderPbComposite() {
       const loadedImgs = await Promise.all(pbShots.map(s => loadImage(s)));
       renderUnifiedCanvas(pbCanvas, camMode, camFrameKey, camFilterKey, loadedImgs, { scale: 1 });
-      pbFinalDataUrl = pbCanvas.toDataURL("image/jpeg", 0.95);
-      pbCanvas.toBlob((blob) => { if (blob) pbFinalFile = new File([blob], `Kolase-Hayyun-Lilis_${camMode}_${camFrameKey}.jpg`, { type: "image/jpeg" }); }, "image/jpeg", 0.95);
+      pbFinalDataUrl = pbCanvas.toDataURL("image/jpeg", 0.98);
+      pbCanvas.toBlob((blob) => { if (blob) pbFinalFile = new File([blob], `Kolase-Hayyun-Lilis_${camMode}_${camFrameKey}.jpg`, { type: "image/jpeg" }); }, "image/jpeg", 0.98);
     }
     async function uploadPbIfNeeded() {
       const statusEl = document.getElementById("pbStatus"), progWrap = document.getElementById("pbProgressWrap"), progBar = document.getElementById("pbProgressBar");
@@ -1484,8 +1541,8 @@
       if (senderNote) { ctx.fillStyle = cfg.sub; ctx.font = '500 22px "Plus Jakarta Sans", sans-serif'; ctx.fillText(senderNote, W / 2, H - 202); }
       ctx.fillStyle = cfg.accent; ctx.font = `600 21px ${cfg.headFont}`; ctx.fillText("Hayyun & Lilis  ·  27 · 12 · 2026", W / 2, H - 122);
 
-      wishFinalDataUrl = canvas.toDataURL("image/jpeg", 0.95);
-      canvas.toBlob(blob => { if (blob) wishFinalFile = new File([blob], `Ucapan-Hayyun-Lilis_${senderName.replace(/[^a-zA-Z0-9]/g, "-")}.jpg`, { type: "image/jpeg" }); }, "image/jpeg", 0.95);
+      wishFinalDataUrl = canvas.toDataURL("image/jpeg", 0.98);
+      canvas.toBlob(blob => { if (blob) wishFinalFile = new File([blob], `Ucapan-Hayyun-Lilis_${senderName.replace(/[^a-zA-Z0-9]/g, "-")}.jpg`, { type: "image/jpeg" }); }, "image/jpeg", 0.98);
     }
 
     function setWishBusy(busy) { wishBusy = busy; ["wishBackBtn", "wishSaveBtn", "wishDownloadBtn", "wishToGalleryBtn", "wishName", "wishNote", "wishText", "wishRemovePhotoBtn"].forEach(id => { const el = document.getElementById(id); if (el) el.disabled = busy; }); document.querySelectorAll("#wishThemeRow .chip").forEach(c => c.disabled = busy); }
@@ -1516,11 +1573,11 @@
     function loadImage(src) { return new Promise(res => { const img = new Image(); img.onload = () => res(img); img.src = src; }); }
     async function prepareMissionOutput() {
       if (!missionBaseImg) return;
-      renderUnifiedCanvas(document.getElementById("missionCanvas"), "single", "polaroid", missionFilterKey, [missionBaseImg], { scale: 0.55, missionText: currentMission });
+      renderUnifiedCanvas(document.getElementById("missionCanvas"), "single", "polaroid", missionFilterKey, [missionBaseImg], { scale: 0.7, missionText: currentMission });
       const fullCanvas = document.createElement("canvas");
       renderUnifiedCanvas(fullCanvas, "single", "polaroid", missionFilterKey, [missionBaseImg], { scale: 1, missionText: currentMission });
-      missionPreparedDataUrl = fullCanvas.toDataURL("image/jpeg", 0.95);
-      fullCanvas.toBlob(blob => { if (blob) missionPreparedFile = new File([blob], getMissionFilename(), { type: "image/jpeg" }); }, "image/jpeg", 0.95);
+      missionPreparedDataUrl = fullCanvas.toDataURL("image/jpeg", 0.98);
+      fullCanvas.toBlob(blob => { if (blob) missionPreparedFile = new File([blob], getMissionFilename(), { type: "image/jpeg" }); }, "image/jpeg", 0.98);
     }
     document.getElementById("missionCameraInput").addEventListener("change", async function(e) {
       const file = e.target.files[0]; if (!file) return;
@@ -1599,10 +1656,10 @@
 
     document.getElementById("galleryInput").addEventListener("change", async function(e) {
       if (isMemoryMode) return; const files = Array.from(e.target.files); if (!files.length) return; document.getElementById("statusText").textContent = "Menyiapkan foto...";
-      for (const file of files) { if (photoQueue.length >= MAX_PHOTOS) break; const raw = await readAndCapGalleryFile(file), out = document.createElement("canvas"); renderUnifiedCanvas(out, "single", "none", "none", [await loadImage(raw)], { scale: 1 }); photoQueue.push({ raw, preview: out.toDataURL("image/jpeg", 0.95), filter: "none", frame: "none" }); }
+      for (const file of files) { if (photoQueue.length >= MAX_PHOTOS) break; const raw = await readAndCapGalleryFile(file), out = document.createElement("canvas"); renderUnifiedCanvas(out, "single", "none", "none", [await loadImage(raw)], { scale: 1 }); photoQueue.push({ raw, preview: out.toDataURL("image/jpeg", 0.98), filter: "none", frame: "none" }); }
       e.target.value = ""; document.getElementById("statusText").textContent = ""; renderQueue(); renderStudioThumbs();
     });
-    function readAndCapGalleryFile(file) { return new Promise(res => { const r = new FileReader(); r.onload = ev => { const img = new Image(); img.onload = () => { const MAX = 2200; let w = img.width, h = img.height; if (Math.max(w, h) > MAX) { if (w >= h) { h = Math.round(h * (MAX / w)); w = MAX; } else { w = Math.round(w * (MAX / h)); h = MAX; } } const c = document.createElement("canvas"); c.width = w; c.height = h; c.getContext("2d").drawImage(img, 0, 0, w, h); res(c.toDataURL("image/jpeg", 0.95)); }; img.src = ev.target.result; }; r.readAsDataURL(file); }); }
+    function readAndCapGalleryFile(file) { return new Promise(res => { const r = new FileReader(); r.onload = ev => { const img = new Image(); img.onload = () => { const MAX = 2400; let w = img.width, h = img.height; if (Math.max(w, h) > MAX) { if (w >= h) { h = Math.round(h * (MAX / w)); w = MAX; } else { w = Math.round(w * (MAX / h)); h = MAX; } } const c = document.createElement("canvas"); c.width = w; c.height = h; const ctx = c.getContext("2d"); ctx.imageSmoothingEnabled = true; ctx.imageSmoothingQuality = "high"; ctx.drawImage(img, 0, 0, w, h); res(c.toDataURL("image/jpeg", 0.98)); }; img.src = ev.target.result; }; r.readAsDataURL(file); }); }
     function renderQueue() {
       const s = document.getElementById("queueSection"), g = document.getElementById("queueGrid");
       if (!photoQueue.length) { s.style.display = "none"; return; } s.style.display = "block";
@@ -1616,7 +1673,7 @@
     function clearQueue() { photoQueue = []; renderQueue(); renderStudioThumbs(); document.getElementById("statusText").textContent = ""; }
     async function openEditor(idx) { editingIndex = idx; const item = photoQueue[idx]; edFilterKey = item.filter; edFrameKey = item.frame; edDirty = false; document.getElementById("editorModal").style.display = "flex"; updateEditorNavUI(); syncEditorChips(); pushView("editor"); edBaseImg = await loadImage(item.raw); await renderEditorPreview(); }
     function updateEditorNavUI() { document.getElementById("edCounter").textContent = `Foto ${editingIndex + 1} / ${photoQueue.length}`; document.getElementById("edPrevBtn").style.display = editingIndex > 0 ? "flex" : "none"; document.getElementById("edNextBtn").style.display = (editingIndex < photoQueue.length - 1 || photoQueue.length < MAX_PHOTOS) ? "flex" : "none"; }
-    async function persistCurrentEdit() { if (!edDirty || editingIndex < 0 || !edBaseImg) return; const c = document.createElement("canvas"); renderUnifiedCanvas(c, "single", edFrameKey, edFilterKey, [edBaseImg], { scale: 1 }); photoQueue[editingIndex] = { ...photoQueue[editingIndex], filter: edFilterKey, frame: edFrameKey, preview: c.toDataURL("image/jpeg", 0.95) }; edDirty = false; }
+    async function persistCurrentEdit() { if (!edDirty || editingIndex < 0 || !edBaseImg) return; const c = document.createElement("canvas"); renderUnifiedCanvas(c, "single", edFrameKey, edFilterKey, [edBaseImg], { scale: 1 }); photoQueue[editingIndex] = { ...photoQueue[editingIndex], filter: edFilterKey, frame: edFrameKey, preview: c.toDataURL("image/jpeg", 0.98) }; edDirty = false; }
     async function navigateEditor(delta) { const t = editingIndex + delta; if (t < 0 || t >= photoQueue.length) return; await persistCurrentEdit(); editingIndex = t; const item = photoQueue[t]; edFilterKey = item.filter; edFrameKey = item.frame; edDirty = false; updateEditorNavUI(); syncEditorChips(); edBaseImg = await loadImage(item.raw); await renderEditorPreview(); }
     async function handleRightNav() { if (editingIndex < photoQueue.length - 1) await navigateEditor(1); else if (photoQueue.length < MAX_PHOTOS) { await persistCurrentEdit(); requestCloseCurrentView(); setTimeout(() => document.getElementById("galleryInput").click(), 120); } }
     async function saveAndCloseEditor() { await persistCurrentEdit(); requestCloseCurrentView(); }
@@ -1624,7 +1681,7 @@
     function syncEditorChips() { document.querySelectorAll("#edFilterRow .chip").forEach(c => c.classList.toggle("active", c.dataset.efilter === edFilterKey)); document.querySelectorAll("#edFrameRow .chip").forEach(c => c.classList.toggle("active", c.dataset.eframe === edFrameKey)); }
     async function setEdFilter(key) { edFilterKey = key; edDirty = true; syncEditorChips(); await renderEditorPreview(); }
     async function setEdFrame(key) { edFrameKey = key; edDirty = true; syncEditorChips(); await renderEditorPreview(); }
-    async function renderEditorPreview() { if (!edBaseImg || editingIndex < 0) return; renderUnifiedCanvas(document.getElementById("editorCanvas"), "single", edFrameKey, edFilterKey, [edBaseImg], { scale: 0.75 }); }
+    async function renderEditorPreview() { if (!edBaseImg || editingIndex < 0) return; renderUnifiedCanvas(document.getElementById("editorCanvas"), "single", edFrameKey, edFilterKey, [edBaseImg], { scale: 1 }); }
 
     async function uploadAllPhotos() {
       if (!photoQueue.length) return;

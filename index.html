@@ -18,7 +18,6 @@
     #toastContainer.show { opacity: 1; transform: translateX(-50%) translateY(0); }
     #toastContainer.error { border-color: #ff6b81; background: rgba(66, 10, 22, 0.96); color: #ffe3e8; }
     #toastContainer.success { border-color: var(--gold); color: var(--gold-soft); }
-    #pbDragGhost { position: fixed; width: 76px; height: 96px; border-radius: 10px; object-fit: cover; border: 2px solid var(--gold); box-shadow: 0 16px 36px rgba(0,0,0,0.75); pointer-events: none; z-index: 2500; display: none; transform: translate(-50%, -50%) scale(1.06); opacity: 0.92; }
 
     #coverScreen, #memoryCoverScreen { position: fixed; inset: 0; height: 100dvh; z-index: 2000; display: flex; flex-direction: column; justify-content: space-between; align-items: center; padding: 40px 22px 24px; overflow: hidden; background: var(--burgundy-dark); }
     #memoryCoverScreen { display: none; z-index: 2100; justify-content: center; padding: 36px 24px; transition: opacity 0.6s ease, transform 0.6s ease; }
@@ -79,37 +78,15 @@
     #wishProgressWrap { display: none; width: 100%; height: 5px; border-radius: 99px; background: rgba(255, 255, 255, 0.14); overflow: hidden; position: relative; }
     #wishStatus { text-align: center; font-size: 12px; color: var(--gold-soft); min-height: 15px; }
 
-    #photoboxScreen { display: none; position: fixed; inset: 0; height: 100dvh; z-index: 1550; background: #140207; flex-direction: column; justify-content: space-between; overflow: hidden; }
+    /* Hasil Kolase / Strip Preview Modal */
+    #stripResultModal { display: none; position: fixed; inset: 0; height: 100dvh; z-index: 1580; background: #140207; flex-direction: column; justify-content: space-between; overflow: hidden; }
     .pb-top { display: flex; justify-content: space-between; align-items: center; padding: 14px 16px 8px; z-index: 10; flex-shrink: 0; }
     .pb-stage { flex: 1; position: relative; display: flex; align-items: center; justify-content: center; overflow: hidden; padding: 8px 18px; min-height: 0; background: radial-gradient(circle at center, #2d0711 0%, #140207 75%); }
-    #pbPreviewCanvas { max-width: 100%; max-height: 100%; border-radius: 6px; box-shadow: 0 18px 46px rgba(0,0,0,0.75); object-fit: contain; display: block; cursor: pointer; user-select: none; -webkit-user-select: none; touch-action: none; }
+    #pbPreviewCanvas { max-width: 100%; max-height: 100%; border-radius: 6px; box-shadow: 0 18px 46px rgba(0,0,0,0.75); object-fit: contain; display: block; }
     .pb-bottom { background: linear-gradient(to top, rgba(16,2,6,1) 80%, rgba(16,2,6,0.88) 100%); padding: 12px 14px 20px; border-top: 1px solid rgba(212,175,55,0.2); z-index: 10; flex-shrink: 0; }
     .chip-swatch { display: inline-block; width: 12px; height: 12px; border-radius: 3px; margin-right: 6px; vertical-align: middle; border: 1px solid rgba(255,255,255,0.5); }
 
-    #pbSlotModal { display: none; position: fixed; inset: 0; z-index: 1650; background: rgba(12, 2, 5, 0.88); backdrop-filter: blur(8px); align-items: center; justify-content: center; padding: 20px; }
-    .pb-slot-card { width: 100%; max-width: 340px; background: #260710; border: 1px solid rgba(212, 175, 55, 0.55); border-radius: 20px; padding: 16px; display: flex; flex-direction: column; gap: 12px; box-shadow: 0 18px 48px rgba(0,0,0,0.8); }
-    .pb-slot-head { display: flex; justify-content: space-between; align-items: center; }
-    .pb-slot-title { font-family: 'Cinzel', serif; font-size: 16px; color: var(--gold); }
-    #pbSlotPreviewImg { width: 100%; max-height: 52dvh; object-fit: contain; border-radius: 12px; background: #140207; border: 1px solid rgba(212,175,55,0.28); }
-
-    #pbCamModal { display: none; position: fixed; inset: 0; z-index: 1700; background: #000; flex-direction: column; }
-    .pb-cam-top { position: absolute; top: 0; left: 0; right: 0; display: flex; justify-content: space-between; align-items: center; padding: 16px; background: linear-gradient(to bottom, rgba(0,0,0,0.68), transparent); z-index: 10; }
-    .pb-cam-viewport { position: relative; flex: 1; width: 100%; overflow: hidden; display: flex; align-items: center; justify-content: center; background: #000; }
-    #pbVideo { width: 100%; height: 100%; object-fit: cover; }
-    #pbCountdown { position: absolute; inset: 0; display: none; align-items: center; justify-content: center; font-family: 'Cinzel', serif; font-size: 108px; font-weight: 700; color: var(--gold-soft); text-shadow: 0 4px 36px rgba(0,0,0,0.85); background: rgba(0,0,0,0.22); z-index: 12; pointer-events: none; }
-    #pbFlash { position: absolute; inset: 0; background: #fff; opacity: 0; pointer-events: none; z-index: 14; transition: opacity 0.12s ease-out; }
-    .pb-cam-controls { position: absolute; bottom: 0; left: 0; right: 0; padding: 16px 20px 28px; background: linear-gradient(to top, rgba(0,0,0,0.78) 0%, rgba(0,0,0,0.38) 65%, transparent 100%); display: flex; flex-direction: column; align-items: center; gap: 14px; z-index: 10; }
-    .pb-slot-thumbs { display: flex; flex-direction: row; gap: 8px; justify-content: center; align-items: center; }
-    .pb-thumb { width: 42px; height: 54px; border-radius: 7px; border: 1.5px solid var(--gold); object-fit: cover; background: rgba(0,0,0,0.6); display: block; }
-    .pb-thumb-empty { width: 42px; height: 54px; border-radius: 7px; border: 1.5px dashed rgba(240,215,140,0.6); background: rgba(0,0,0,0.45); display: flex; align-items: center; justify-content: center; font-size: 12px; font-weight: 700; color: rgba(240,215,140,0.8); }
-    .pb-thumb-active { border: 2px solid #fff; box-shadow: 0 0 10px var(--gold); color: #fff; }
-    @media (orientation: landscape) {
-      .pb-cam-top { right: 104px; }
-      .pb-cam-controls { top: 0; bottom: 0; left: auto; right: 0; width: 104px; padding: 18px 14px; background: linear-gradient(to left, rgba(0,0,0,0.82) 0%, rgba(0,0,0,0.42) 70%, transparent 100%); flex-direction: column; justify-content: center; align-items: center; gap: 16px; }
-      .pb-slot-thumbs { flex-direction: column; gap: 6px; }
-      .pb-thumb, .pb-thumb-empty { width: 36px; height: 46px; }
-    }
-
+    /* Mission Screen */
     #missionScreen { display: none; position: fixed; inset: 0; height: 100dvh; z-index: 1500; flex-direction: column; overflow: hidden; padding: 16px 20px 20px; }
     .mission-bg { position: fixed; inset: -16px; background: url('bg-ai-3.jpg') center/cover no-repeat; filter: blur(2.5px) brightness(0.62); transform: scale(1.04); z-index: 0; }
     .mission-vignette { position: fixed; inset: 0; background: linear-gradient(180deg, rgba(29,3,10,0.72) 0%, rgba(29,3,10,0.34) 45%, rgba(29,3,10,0.92) 100%); z-index: 1; }
@@ -136,7 +113,7 @@
     .mission-link-btn:disabled { opacity: 0.45; cursor: not-allowed; }
     #missionToGalleryBtn, #pbToGalleryBtn, #wishToGalleryBtn { display: none; color: var(--gold-soft); font-weight: 600; }
 
-    /* Container & Galeri Responsif Portrait / Landscape */
+    /* Container & Galeri Responsif */
     .container { position: relative; z-index: 1; max-width: 680px; margin: 0 auto; padding: 20px 16px 78px; transition: max-width 0.25s ease; }
     @media (min-width: 640px), (orientation: landscape) {
       .container { max-width: 1120px; padding: 20px 24px 78px; }
@@ -192,6 +169,7 @@
     .empty-msg { column-span: all; text-align: center; font-size: 13px; color: rgba(253, 248, 242, 0.68); padding: 28px 0; }
     .drive-link { display: block; text-align: center; margin-top: 22px; font-size: 12px; color: var(--gold-soft); text-decoration: underline; }
 
+    /* STUDIO KAMERA TERPADU */
     #cameraModal, #editorModal, #lightboxModal { display: none; position: fixed; inset: 0; z-index: 999; background: #0d0205; flex-direction: column; justify-content: space-between; }
     #editorModal { z-index: 1001; }
     #lightboxModal { z-index: 1600; }
@@ -206,7 +184,8 @@
     .live-polaroid-text .lp-sub { font-size: 9px; letter-spacing: 3px; color: #9a7624; font-weight: 600; }
     .live-polaroid-text .lp-name { font-family: 'Cinzel', serif; font-size: 20px; font-weight: 700; color: #4a0e1c; }
     .live-polaroid-text .lp-date { font-size: 10px; letter-spacing: 2px; color: #8b6b21; }
-    #flashEffect { position: absolute; inset: 0; background: #fff; opacity: 0; pointer-events: none; z-index: 8; transition: opacity 0.12s ease-out; }
+    #camCountdown { position: absolute; inset: 0; display: none; align-items: center; justify-content: center; font-family: 'Cinzel', serif; font-size: 108px; font-weight: 700; color: var(--gold-soft); text-shadow: 0 4px 36px rgba(0,0,0,0.85); background: rgba(0,0,0,0.22); z-index: 12; pointer-events: none; }
+    #flashEffect { position: absolute; inset: 0; background: #fff; opacity: 0; pointer-events: none; z-index: 14; transition: opacity 0.12s ease-out; }
     .cam-bottom { background: linear-gradient(to top, rgba(20, 3, 8, 0.98) 70%, rgba(20, 3, 8, 0.78) 100%); padding: 12px 16px 22px; z-index: 10; }
     .lb-sender { text-align: center; font-size: 12px; color: rgba(240, 215, 140, 0.9); margin-bottom: 10px; letter-spacing: 0.3px; }
     .mode-tabs { display: flex; justify-content: center; gap: 18px; margin-bottom: 10px; }
@@ -235,7 +214,6 @@
   <div class="page-bg"></div>
   <div class="page-vignette"></div>
   <div id="toastContainer"></div>
-  <img id="pbDragGhost" src="" alt="">
   <audio id="bgMusic" src="musik.mp3" loop preload="auto"></audio>
 
   <div id="coverScreen">
@@ -247,11 +225,11 @@
       <div class="cover-date">27 · 12 · 2026</div>
     </div>
     <div class="cover-bottom">
-      <p class="cover-greeting">Abadikan hari bahagia kami lewat <strong>Photobox</strong>, <strong>Misi Rahasia</strong>, atau kirim <strong>Kartu Ucapan &amp; Doa</strong> dari jauh.</p>
+      <p class="cover-greeting">Abadikan hari bahagia kami lewat <strong>Studio Kamera</strong> (foto satuan, strip &amp; kolase), ikuti <strong>Misi Rahasia</strong>, atau kirim <strong>Kartu Ucapan &amp; Doa</strong>.</p>
       <input type="text" id="coverGuestName" placeholder="Tulis namamu di sini...">
-      <button class="btn btn-gold btn-full" style="margin-bottom:9px;" onclick="enterPhotoboxMode()">
-        <svg class="ico-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="3"/><line x1="3" y1="9" x2="21" y2="9"/><line x1="3" y1="15" x2="21" y2="15"/></svg>
-        Photobox (Multi-Foto &amp; Frame)
+      <button class="btn btn-gold btn-full" style="margin-bottom:9px;" onclick="enterStudioCamera()">
+        <svg class="ico-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/><circle cx="12" cy="13" r="4"/></svg>
+        Studio Kamera (Foto &amp; Strip)
       </button>
       <div class="btn-group" style="margin-bottom:9px;">
         <button class="btn btn-outline" onclick="enterMissionMode()">
@@ -341,21 +319,19 @@
     </div>
   </div>
 
-  <div id="photoboxScreen">
+  <!-- HASIL STRIP / KOLASE MODAL -->
+  <div id="stripResultModal">
     <div class="pb-top">
       <button id="pbBackBtn" class="icon-circle-btn" onclick="requestCloseCurrentView()" aria-label="Kembali">
         <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"/></svg>
       </button>
-      <div id="pbBadge" class="cam-badge">0 / 3 Foto</div>
-      <button id="pbGalleryBtn" class="chip" onclick="document.getElementById('pbGalleryInput').click()">Pilih dari HP</button>
+      <div id="pbBadge" class="cam-badge">Hasil Kolase</div>
+      <div style="width:38px;"></div>
     </div>
-    <input type="file" id="pbGalleryInput" accept="image/*" multiple>
-    <input type="file" id="pbSingleGalleryInput" accept="image/*">
     <div class="pb-stage"><canvas id="pbPreviewCanvas"></canvas></div>
     <div class="pb-bottom">
       <div class="mode-tabs">
         <button id="pbTabTheme" class="mode-tab active" onclick="switchPbTab('theme')">Frame</button>
-        <button id="pbTabLayout" class="mode-tab" onclick="switchPbTab('layout')">Layout</button>
         <button id="pbTabFilter" class="mode-tab" onclick="switchPbTab('filter')">Filter</button>
       </div>
       <div id="pbThemeRow" class="chip-scroll">
@@ -364,12 +340,6 @@
         <button class="chip" data-pbtheme="retro" onclick="setPbTheme('retro')"><span class="chip-swatch" style="background:#141414;border-color:#f4b942;"></span>Retro Film</button>
         <button class="chip" data-pbtheme="newspaper" onclick="setPbTheme('newspaper')"><span class="chip-swatch" style="background:#f1ede4;border-color:#1a1a1a;"></span>Wedding Times</button>
         <button class="chip" data-pbtheme="receipt" onclick="setPbTheme('receipt')"><span class="chip-swatch" style="background:#fafafa;border-color:#333;"></span>Struk Estetik</button>
-      </div>
-      <div id="pbLayoutRow" class="chip-scroll" style="display:none;">
-        <button class="chip active" data-pblayout="strip3" onclick="setPbLayout('strip3')">Strip 3</button>
-        <button class="chip" data-pblayout="strip4" onclick="setPbLayout('strip4')">Strip 4</button>
-        <button class="chip" data-pblayout="grid2x2" onclick="setPbLayout('grid2x2')">Grid 2×2</button>
-        <button class="chip" data-pblayout="editorial" onclick="setPbLayout('editorial')">Editorial (1+2)</button>
       </div>
       <div id="pbFilterRow" class="chip-scroll" style="display:none;">
         <button class="chip active" data-pbfilter="none" onclick="setPbFilter('none')">Normal</button>
@@ -381,62 +351,20 @@
       </div>
       <div id="pbProgressWrap"><div id="pbProgressBar" class="mission-progress-bar"></div></div>
       <div id="pbStatus"></div>
-      <div id="pbPreviewControls" class="shutter-row">
-        <div></div>
-        <button id="pbOpenCamBtn" class="shutter-btn" onclick="openPbFullscreenCamera()" aria-label="Ambil Foto Kosong"></button>
-        <div></div>
-      </div>
-      <div id="pbResultControls" style="display:none; margin-top:10px;">
+      <div style="margin-top:10px;">
         <div class="btn-group">
           <button id="pbSaveUploadBtn" class="btn btn-gold" onclick="handlePbPrimaryAction()">Simpan ke Album</button>
-          <button id="pbRetakeAllBtn" class="btn btn-outline" onclick="pbRetake()">Ulangi</button>
+          <button id="pbRetakeAllBtn" class="btn btn-outline" onclick="retakeStrip()">Ambil Ulang</button>
         </div>
         <div class="mission-bottom-links" style="margin-top:8px;">
           <button id="pbDownloadOnlyBtn" class="mission-link-btn" onclick="pbDownloadOnly()">Simpan ke HP</button>
-          <button id="pbToGalleryBtn" class="mission-link-btn" onclick="goToGalleryFromPhotobox()">Lihat Galeri Bersama</button>
+          <button id="pbToGalleryBtn" class="mission-link-btn" onclick="goToGalleryFromStrip()">Lihat Galeri Bersama</button>
         </div>
       </div>
     </div>
   </div>
 
-  <div id="pbSlotModal" onclick="if(event.target===this) closePbSlotModal()">
-    <div class="pb-slot-card">
-      <div class="pb-slot-head">
-        <div id="pbSlotTitle" class="pb-slot-title">Foto 1</div>
-        <button class="icon-ghost-btn" onclick="closePbSlotModal()" aria-label="Tutup">
-          <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
-        </button>
-      </div>
-      <img id="pbSlotPreviewImg" src="" alt="Pratinjau Slot">
-      <div class="btn-group">
-        <button class="btn btn-gold" onclick="pbRetakeSelectedSlot()">Ambil Ulang</button>
-        <button class="btn btn-outline" onclick="document.getElementById('pbSingleGalleryInput').click()">Pilih dari HP</button>
-      </div>
-      <button class="btn btn-danger btn-full" onclick="pbDeleteSelectedSlot()">Hapus Foto Ini</button>
-    </div>
-  </div>
-
-  <div id="pbCamModal">
-    <div class="pb-cam-top">
-      <button class="icon-circle-btn" onclick="closePbFullscreenCamera()" aria-label="Tutup">
-        <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
-      </button>
-      <div id="pbCamBadge" class="cam-badge">0 / 3 Foto</div>
-      <button class="icon-circle-btn" onclick="pbSwitchCamera()" aria-label="Balik Kamera">
-        <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 0 0-9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/><path d="M3 12a9 9 0 0 0 9 9 9.75 9.75 0 0 0 6.74-2.74L21 16"/><path d="M16 16h5v5"/></svg>
-      </button>
-    </div>
-    <div class="pb-cam-viewport">
-      <video id="pbVideo" autoplay playsinline muted></video>
-      <div id="pbCountdown">3</div>
-      <div id="pbFlash"></div>
-    </div>
-    <div class="pb-cam-controls">
-      <div id="pbSlotThumbs" class="pb-slot-thumbs"></div>
-      <button id="pbBurstTriggerBtn" class="shutter-btn" onclick="startPbAutoBurst()" aria-label="Jepret Otomatis"></button>
-    </div>
-  </div>
-
+  <!-- MISI SCREEN -->
   <div id="missionScreen">
     <div class="mission-bg"></div>
     <div class="mission-vignette"></div>
@@ -501,7 +429,7 @@
       <div class="btn-group">
         <button class="btn btn-gold" onclick="openCamera()">
           <svg class="ico-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/><circle cx="12" cy="13" r="4"/></svg>
-          Buka Kamera
+          Studio Kamera
         </button>
         <button class="btn btn-outline" onclick="document.getElementById('galleryInput').click()">
           <svg class="ico-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
@@ -534,7 +462,7 @@
       <div class="gallery-filter-row" id="galleryFilterRow">
         <button class="chip active" data-gcat="all" onclick="setGalleryFilter('all')">Semua</button>
         <button class="chip" data-gcat="ucapan" onclick="setGalleryFilter('ucapan')">Kartu Ucapan</button>
-        <button class="chip" data-gcat="photobox" onclick="setGalleryFilter('photobox')">Photobox</button>
+        <button class="chip" data-gcat="photobox" onclick="setGalleryFilter('photobox')">Strip / Kolase</button>
         <button class="chip" data-gcat="misi" onclick="setGalleryFilter('misi')">Misi</button>
         <button class="chip" data-gcat="foto" onclick="setGalleryFilter('foto')">Foto</button>
       </div>
@@ -578,6 +506,7 @@
     </div>
   </div>
 
+  <!-- STUDIO KAMERA TERPADU (Foto Satuan + Strip / Kolase di 1 Layar) -->
   <div id="cameraModal">
     <div class="cam-top">
       <button class="icon-circle-btn" onclick="requestCloseCurrentView()" aria-label="Tutup">
@@ -591,14 +520,23 @@
     <div class="cam-viewport">
       <video id="camVideo" autoplay playsinline muted></video>
       <div id="frameOverlay"></div>
+      <div id="camCountdown">3</div>
       <div id="flashEffect"></div>
     </div>
     <div class="cam-bottom">
       <div class="mode-tabs">
-        <button id="tabFilter" class="mode-tab active" onclick="switchCamTab('filter')">Filter</button>
+        <button id="tabMode" class="mode-tab active" onclick="switchCamTab('mode')">Mode</button>
+        <button id="tabFilter" class="mode-tab" onclick="switchCamTab('filter')">Filter</button>
         <button id="tabFrame" class="mode-tab" onclick="switchCamTab('frame')">Frame</button>
       </div>
-      <div id="filterRow" class="chip-scroll">
+      <div id="modeRow" class="chip-scroll">
+        <button class="chip active" data-cmode="single" onclick="setCamMode('single', this)">Foto Satuan</button>
+        <button class="chip" data-cmode="strip3" onclick="setCamMode('strip3', this)">Strip 3</button>
+        <button class="chip" data-cmode="strip4" onclick="setCamMode('strip4', this)">Strip 4</button>
+        <button class="chip" data-cmode="grid2x2" onclick="setCamMode('grid2x2', this)">Grid 2×2</button>
+        <button class="chip" data-cmode="editorial" onclick="setCamMode('editorial', this)">Editorial (1+2)</button>
+      </div>
+      <div id="filterRow" class="chip-scroll" style="display:none;">
         <button class="chip active" onclick="setCamFilter('none', this)">Normal</button>
         <button class="chip" onclick="setCamFilter('digicam', this)">Digicam Y2K</button>
         <button class="chip" onclick="setCamFilter('pop100', this)">POP ISO 100</button>
@@ -606,20 +544,28 @@
         <button class="chip" onclick="setCamFilter('mono400', this)">Mono ISO 400</button>
         <button class="chip" onclick="setCamFilter('moody', this)">Moody Burgundy</button>
       </div>
-      <div id="frameRow" class="chip-scroll" style="display:none;">
+      <div id="frameRowSingle" class="chip-scroll" style="display:none;">
         <button class="chip active" onclick="setCamFrame('none', this)">Polos</button>
         <button class="chip" onclick="setCamFrame('minimal', this)">Minimalis</button>
         <button class="chip" onclick="setCamFrame('polaroid', this)">Polaroid</button>
         <button class="chip" onclick="setCamFrame('royal', this)">Royal Gold</button>
       </div>
+      <div id="frameRowStrip" class="chip-scroll" style="display:none;">
+        <button class="chip active" data-stheme="burgundy" onclick="setStripFrame('burgundy', this)"><span class="chip-swatch" style="background:#3a0a16;border-color:#d4af37;"></span>Burgundy Royal</button>
+        <button class="chip" data-stheme="kawaii" onclick="setStripFrame('kawaii', this)"><span class="chip-swatch" style="background:#fff0f5;border-color:#f48fb1;"></span>Kawaii Doodle</button>
+        <button class="chip" data-stheme="retro" onclick="setStripFrame('retro', this)"><span class="chip-swatch" style="background:#141414;border-color:#f4b942;"></span>Retro Film</button>
+        <button class="chip" data-stheme="newspaper" onclick="setStripFrame('newspaper', this)"><span class="chip-swatch" style="background:#f1ede4;border-color:#1a1a1a;"></span>Wedding Times</button>
+        <button class="chip" data-stheme="receipt" onclick="setStripFrame('receipt', this)"><span class="chip-swatch" style="background:#fafafa;border-color:#333;"></span>Struk Estetik</button>
+      </div>
       <div class="shutter-row">
         <div></div>
-        <button class="shutter-btn" onclick="captureShot()"></button>
+        <button id="camShutterBtn" class="shutter-btn" onclick="handleStudioShutter()"></button>
         <button id="camDoneBtn" class="done-btn" onclick="requestCloseCurrentView()" disabled>Selesai</button>
       </div>
     </div>
   </div>
 
+  <!-- EDITOR FOTO SATUAN -->
   <div id="editorModal">
     <div class="cam-top">
       <button class="icon-circle-btn" onclick="requestCloseCurrentView()" aria-label="Tutup">
@@ -702,7 +648,7 @@
     function getRealNow() { return Date.now() + serverTimeOffset; }
     function activateMemoryMode() {
       isMemoryMode = true;
-      ["coverScreen", "missionScreen", "photoboxScreen", "wishScreen", "pbCamModal", "uploadCard", "mainBackBtn"].forEach(id => { const el = document.getElementById(id); if (el) el.style.display = "none"; });
+      ["coverScreen", "missionScreen", "stripResultModal", "wishScreen", "cameraModal", "uploadCard", "mainBackBtn"].forEach(id => { const el = document.getElementById(id); if (el) el.style.display = "none"; });
       document.getElementById("activeGuestLabel").textContent = "Album Kenangan · Terima Kasih Telah Hadir";
       document.getElementById("memoryCoverScreen").style.display = "flex";
     }
@@ -735,36 +681,21 @@
 
     let guestName = "Tamu", currentMission = "", missionBaseImg = null, missionFilterKey = "none", missionPreparedDataUrl = "", missionPreparedFile = null, missionUploaded = false, missionBusy = false;
     let galleryPhotos = [], filteredPhotos = [], galleryFilterKey = "all", lightboxIdx = -1, lbTouchStartX = 0, lbTouchStartY = 0, edTouchStartX = 0;
-    let photoQueue = [], currentStream = null, imageCapture = null, facingMode = "environment", camFilterKey = "none", camFrameKey = "none", editingIndex = -1, edFilterKey = "none", edFrameKey = "none", edBaseImg = null, edDirty = false;
-    let pbStream = null, pbImageCapture = null, pbFacing = "user", pbLayout = "strip3", pbTheme = "burgundy", pbFilter = "none", pbShots = [null, null, null, null], pbCurrentSlots = [], pbTargetQueue = [], pbActiveSlot = -1, pbRunning = false, pbBusy = false, pbUploaded = false, pbFinalDataUrl = "", pbFinalFile = null;
-    let dragState = { active: false, fromIdx: -1, dropTarget: null, timer: null, startX: 0, startY: 0, moved: false };
-    const pbCanvas = document.getElementById("pbPreviewCanvas"), dragGhost = document.getElementById("pbDragGhost");
-
-    /* State Kartu Ucapan & Doa */
+    let photoQueue = [], currentStream = null, imageCapture = null, facingMode = "environment", camMode = "single", camFilterKey = "none", camFrameKey = "none", camRunning = false;
+    let editingIndex = -1, edFilterKey = "none", edFrameKey = "none", edBaseImg = null, edDirty = false;
+    let pbTheme = "burgundy", pbFilter = "none", pbShots = [], pbBusy = false, pbUploaded = false, pbFinalDataUrl = "", pbFinalFile = null;
+    const pbCanvas = document.getElementById("pbPreviewCanvas");
     let wishTheme = "velvet", wishSelfieImg = null, wishFinalDataUrl = "", wishFinalFile = null, wishUploaded = false, wishBusy = false;
-
-    function getPbTargetCount() { return (pbLayout === "strip4" || pbLayout === "grid2x2") ? 4 : 3; }
-    function getPbFilledCount() { const need = getPbTargetCount(); let c = 0; for (let i = 0; i < need; i++) if (pbShots[i]) c++; return c; }
-    function setPbBusy(busy) {
-      pbBusy = busy;
-      ["pbBackBtn", "pbGalleryBtn", "pbOpenCamBtn", "pbSaveUploadBtn", "pbRetakeAllBtn", "pbDownloadOnlyBtn", "pbToGalleryBtn", "pbTabTheme", "pbTabLayout", "pbTabFilter"].forEach(id => { const el = document.getElementById(id); if (el) el.disabled = busy; });
-      document.querySelectorAll("#pbThemeRow .chip, #pbLayoutRow .chip, #pbFilterRow .chip").forEach(c => c.disabled = busy);
-    }
-    function resetPbUploadState() {
-      pbUploaded = false; const btn = document.getElementById("pbSaveUploadBtn"); if (btn) btn.textContent = "Simpan ke Album";
-      document.getElementById("pbStatus").textContent = ""; document.getElementById("pbProgressWrap").style.display = "none"; document.getElementById("pbToGalleryBtn").style.display = "none";
-    }
 
     let currentView = "cover";
     history.replaceState({ view: "cover" }, "");
     function pushView(view) { if (currentView !== view) { currentView = view; history.pushState({ view }, ""); } }
-    function requestCloseCurrentView() { if (missionBusy || pbRunning || pbBusy || wishBusy) return; if (currentView !== "cover") history.back(); }
+    function requestCloseCurrentView() { if (missionBusy || camRunning || pbBusy || wishBusy) return; if (currentView !== "cover") history.back(); }
 
     window.addEventListener("popstate", (e) => {
       const target = (e.state && e.state.view) ? e.state.view : "cover";
-      if (missionBusy || pbRunning || pbBusy || wishBusy) { history.pushState({ view: currentView }, ""); return; }
-      if (currentView === "pbCam") { stopPbCamera(); document.getElementById("pbCamModal").style.display = "none"; }
-      else if (currentView === "photobox") { stopPbCamera(); closePbSlotModal(); document.getElementById("photoboxScreen").style.display = "none"; }
+      if (missionBusy || camRunning || pbBusy || wishBusy) { history.pushState({ view: currentView }, ""); return; }
+      if (currentView === "stripResult") { document.getElementById("stripResultModal").style.display = "none"; }
       else if (currentView === "wish") { document.getElementById("wishScreen").style.display = "none"; }
       else if (currentView === "lightbox") { document.getElementById("lightboxModal").style.display = "none"; lightboxIdx = -1; }
       else if (currentView === "editor") { document.getElementById("editorModal").style.display = "none"; editingIndex = -1; edBaseImg = null; renderQueue(); }
@@ -784,9 +715,10 @@
       document.getElementById("activeGuestLabel").textContent = `Hai, ${guestName}!`;
       document.getElementById("missionGreeting").textContent = `Hai, ${guestName}!`;
     }
-    function enterFreeMode() { getGuestNameFromCover(); document.getElementById("coverScreen").style.display = "none"; document.getElementById("missionScreen").style.display = "none"; document.getElementById("photoboxScreen").style.display = "none"; document.getElementById("wishScreen").style.display = "none"; setGalleryFilter('all'); pushView("free"); }
+    function enterFreeMode() { getGuestNameFromCover(); document.getElementById("coverScreen").style.display = "none"; document.getElementById("missionScreen").style.display = "none"; document.getElementById("stripResultModal").style.display = "none"; document.getElementById("wishScreen").style.display = "none"; setGalleryFilter('all'); pushView("free"); }
+    function enterStudioCamera() { getGuestNameFromCover(); document.getElementById("coverScreen").style.display = "none"; document.getElementById("missionScreen").style.display = "none"; document.getElementById("wishScreen").style.display = "none"; pushView("free"); openCamera(); }
     function enterMissionMode() {
-      getGuestNameFromCover(); document.getElementById("coverScreen").style.display = "none"; document.getElementById("photoboxScreen").style.display = "none"; document.getElementById("wishScreen").style.display = "none";
+      getGuestNameFromCover(); document.getElementById("coverScreen").style.display = "none"; document.getElementById("stripResultModal").style.display = "none"; document.getElementById("wishScreen").style.display = "none";
       document.getElementById("missionScreen").style.display = "flex"; document.getElementById("missionPromptBox").style.display = "flex";
       document.getElementById("missionPreviewBox").style.display = "none"; document.getElementById("missionStatus").textContent = "";
       document.getElementById("missionProgressWrap").style.display = "none"; document.getElementById("missionToGalleryBtn").style.display = "none";
@@ -794,12 +726,291 @@
       missionBaseImg = null; missionFilterKey = "none"; missionPreparedDataUrl = ""; missionPreparedFile = null; missionUploaded = false; randomizeMission(); pushView("mission");
     }
 
-    /* ======= LOGIC KARTU UCAPAN & DOA (7 TEMA KREATIF) ======= */
+    /* ======= STUDIO KAMERA TERPADU ======= */
+    function getStudioTargetCount() { return (camMode === "strip4" || camMode === "grid2x2") ? 4 : (camMode === "single" ? 1 : 3); }
+    async function openCamera() {
+      if (isMemoryMode) return;
+      unlockAudio();
+      document.getElementById("cameraModal").style.display = "flex";
+      updateCamCounter();
+      updateCamFrameOverlay();
+      pushView("camera");
+      await startStream();
+    }
+    async function startStream() {
+      if (currentStream) currentStream.getTracks().forEach(t => t.stop()); imageCapture = null;
+      try {
+        currentStream = await navigator.mediaDevices.getUserMedia({ video: { facingMode, width: { ideal: 3840 }, height: { ideal: 2160 } }, audio: false });
+        const t = currentStream.getVideoTracks()[0];
+        if ("ImageCapture" in window && t) try { imageCapture = new ImageCapture(t); } catch (e) {}
+        const v = document.getElementById("camVideo");
+        v.srcObject = currentStream;
+        v.style.filter = FILTERS[camFilterKey] || "none";
+        v.style.transform = facingMode === "user" ? "scaleX(-1)" : "none";
+      } catch (err) {
+        showToast("Izinkan akses kamera di browser ya", "error");
+        requestCloseCurrentView();
+      }
+    }
+    async function switchCamera() { if (camRunning) return; facingMode = facingMode === "environment" ? "user" : "environment"; await startStream(); }
+    function switchCamTab(tab) {
+      if (camRunning) return;
+      document.getElementById("tabMode").classList.toggle("active", tab === "mode");
+      document.getElementById("tabFilter").classList.toggle("active", tab === "filter");
+      document.getElementById("tabFrame").classList.toggle("active", tab === "frame");
+      document.getElementById("modeRow").style.display = tab === "mode" ? "flex" : "none";
+      document.getElementById("filterRow").style.display = tab === "filter" ? "flex" : "none";
+      document.getElementById("frameRowSingle").style.display = (tab === "frame" && camMode === "single") ? "flex" : "none";
+      document.getElementById("frameRowStrip").style.display = (tab === "frame" && camMode !== "single") ? "flex" : "none";
+    }
+    function setCamMode(mode, el) {
+      if (camRunning) return;
+      camMode = mode;
+      document.querySelectorAll("#modeRow .chip").forEach(c => c.classList.remove("active"));
+      el.classList.add("active");
+      updateCamCounter();
+      updateCamFrameOverlay();
+    }
+    function setCamFilter(key, el) {
+      if (camRunning) return;
+      camFilterKey = key; pbFilter = key;
+      document.getElementById("camVideo").style.filter = FILTERS[key] || "none";
+      document.querySelectorAll("#filterRow .chip").forEach(c => c.classList.remove("active"));
+      el.classList.add("active");
+    }
+    function setCamFrame(key, el) {
+      if (camRunning) return;
+      camFrameKey = key;
+      updateCamFrameOverlay();
+      document.querySelectorAll("#frameRowSingle .chip").forEach(c => c.classList.remove("active"));
+      el.classList.add("active");
+    }
+    function setStripFrame(key, el) {
+      if (camRunning) return;
+      pbTheme = key;
+      document.querySelectorAll("#frameRowStrip .chip").forEach(c => c.classList.remove("active"));
+      el.classList.add("active");
+    }
+    function updateCamFrameOverlay() {
+      const ov = document.getElementById("frameOverlay");
+      if (camMode !== "single") { ov.innerHTML = ""; return; }
+      if (camFrameKey === "polaroid") ov.innerHTML = `<div class="live-polaroid"><div class="live-polaroid-text"><div class="lp-sub">THE WEDDING OF</div><div class="lp-name">Hayyun &amp; Lilis</div><div class="lp-date">27 · 12 · 2026</div></div></div>`;
+      else ov.innerHTML = getOverlaySVG(camFrameKey, 900, 1200);
+    }
+    function updateCamCounter() {
+      const badge = document.getElementById("camCounter");
+      const done = document.getElementById("camDoneBtn");
+      if (camMode === "single") {
+        badge.textContent = `${photoQueue.length} / ${MAX_PHOTOS} Foto`;
+        done.style.visibility = "visible";
+        done.disabled = photoQueue.length === 0;
+      } else {
+        const lbl = { strip3: "Strip 3", strip4: "Strip 4", grid2x2: "Grid 2×2", editorial: "Editorial 1+2" }[camMode] || "Kolase";
+        badge.textContent = `${lbl} · Siap Jepret`;
+        done.style.visibility = "hidden";
+      }
+    }
+    async function grabHighResShot() {
+      const v = document.getElementById("camVideo");
+      playShutterSound();
+      const f = document.getElementById("flashEffect");
+      f.style.opacity = "0.85"; setTimeout(() => { f.style.opacity = "0"; }, 110);
+      let raw = "";
+      if (imageCapture) {
+        try {
+          const b = await imageCapture.takePhoto();
+          raw = await new Promise(res => { const r = new FileReader(); r.onload = () => res(r.result); r.readAsDataURL(b); });
+        } catch (e) { raw = ""; }
+      }
+      if (!raw && v.videoWidth) {
+        const c = document.createElement("canvas");
+        c.width = v.videoWidth; c.height = v.videoHeight;
+        const ctx = c.getContext("2d");
+        if (facingMode === "user") { ctx.translate(c.width, 0); ctx.scale(-1, 1); }
+        ctx.drawImage(v, 0, 0);
+        raw = c.toDataURL("image/jpeg", 0.94);
+      }
+      return raw;
+    }
+    async function handleStudioShutter() {
+      if (camRunning) return;
+      if (camMode === "single") {
+        if (photoQueue.length >= MAX_PHOTOS) { showToast(`Maksimal ${MAX_PHOTOS} foto per unggahan`, "error"); return; }
+        const raw = await grabHighResShot();
+        if (!raw) return;
+        const out = document.createElement("canvas");
+        await renderComposite(await loadImage(raw), camFilterKey, camFrameKey, out, 1, "");
+        photoQueue.push({ raw, preview: out.toDataURL("image/jpeg", 0.90), filter: camFilterKey, frame: camFrameKey });
+        updateCamCounter();
+      } else {
+        const count = getStudioTargetCount();
+        pbShots = [];
+        camRunning = true;
+        document.getElementById("camShutterBtn").disabled = true;
+        const cd = document.getElementById("camCountdown");
+        for (let i = 0; i < count; i++) {
+          document.getElementById("camCounter").textContent = `Foto ${i + 1} / ${count}`;
+          cd.style.display = "flex";
+          for (let t = 3; t >= 1; t--) { cd.textContent = t; playBeep(t === 1); await new Promise(r => setTimeout(r, 780)); }
+          cd.style.display = "none";
+          const shot = await grabHighResShot();
+          if (shot) pbShots.push(shot);
+          if (i < count - 1) await new Promise(r => setTimeout(r, 420));
+        }
+        camRunning = false;
+        document.getElementById("camShutterBtn").disabled = false;
+        if (currentStream) { currentStream.getTracks().forEach(t => t.stop()); currentStream = null; }
+        document.getElementById("cameraModal").style.display = "none";
+        openStripResultModal();
+      }
+    }
+
+    /* ======= HASIL STRIP / KOLASE ======= */
+    function openStripResultModal() {
+      pbFilter = camFilterKey;
+      document.querySelectorAll("#pbThemeRow .chip").forEach(c => c.classList.toggle("active", c.dataset.pbtheme === pbTheme));
+      document.querySelectorAll("#pbFilterRow .chip").forEach(c => c.classList.toggle("active", c.dataset.pbfilter === pbFilter));
+      resetPbUploadState();
+      document.getElementById("stripResultModal").style.display = "flex";
+      pushView("stripResult");
+      renderPbComposite();
+    }
+    function retakeStrip() {
+      if (pbBusy) return;
+      document.getElementById("stripResultModal").style.display = "none";
+      if (currentView === "stripResult") history.back();
+      openCamera();
+    }
+    function setPbBusy(busy) {
+      pbBusy = busy;
+      ["pbBackBtn", "pbSaveUploadBtn", "pbRetakeAllBtn", "pbDownloadOnlyBtn", "pbToGalleryBtn", "pbTabTheme", "pbTabFilter"].forEach(id => { const el = document.getElementById(id); if (el) el.disabled = busy; });
+      document.querySelectorAll("#pbThemeRow .chip, #pbFilterRow .chip").forEach(c => c.disabled = busy);
+    }
+    function resetPbUploadState() {
+      pbUploaded = false; const btn = document.getElementById("pbSaveUploadBtn"); if (btn) btn.textContent = "Simpan ke Album";
+      document.getElementById("pbStatus").textContent = ""; document.getElementById("pbProgressWrap").style.display = "none"; document.getElementById("pbToGalleryBtn").style.display = "none";
+    }
+    function switchPbTab(tab) {
+      if (pbBusy) return;
+      document.getElementById("pbTabTheme").classList.toggle("active", tab === "theme");
+      document.getElementById("pbTabFilter").classList.toggle("active", tab === "filter");
+      document.getElementById("pbThemeRow").style.display = tab === "theme" ? "flex" : "none";
+      document.getElementById("pbFilterRow").style.display = tab === "filter" ? "flex" : "none";
+    }
+    async function setPbTheme(theme) {
+      if (pbBusy) return; pbTheme = theme;
+      if (theme === "newspaper") { pbFilter = "mono400"; document.querySelectorAll("#pbFilterRow .chip").forEach(c => c.classList.toggle("active", c.dataset.pbfilter === "mono400")); }
+      resetPbUploadState(); document.querySelectorAll("#pbThemeRow .chip").forEach(c => c.classList.toggle("active", c.dataset.pbtheme === theme)); await renderPbComposite();
+    }
+    async function setPbFilter(filter) { if (pbBusy) return; pbFilter = filter; resetPbUploadState(); document.querySelectorAll("#pbFilterRow .chip").forEach(c => c.classList.toggle("active", c.dataset.pbfilter === filter)); await renderPbComposite(); }
+    function goToGalleryFromStrip() {
+      if (pbBusy) return; document.getElementById("stripResultModal").style.display = "none"; document.getElementById("coverScreen").style.display = "none";
+      setGalleryFilter('photobox'); currentView = "free"; history.replaceState({ view: "free" }, ""); loadGallery(true);
+      setTimeout(() => document.getElementById("gallerySection").scrollIntoView({ behavior: "smooth", block: "start" }), 100);
+    }
+
+    function drawCoverImage(ctx, img, dx, dy, dw, dh, filterKey) {
+      const iw = img.naturalWidth || img.width, ih = img.naturalHeight || img.height, tr = dw / dh, ir = iw / ih; let sx = 0, sy = 0, sw = iw, sh = ih;
+      if (ir > tr) { sw = ih * tr; sx = (iw - sw) / 2; } else { sh = iw / tr; sy = (ih - sh) / 2; }
+      ctx.save(); ctx.filter = FILTERS[filterKey] || "none"; ctx.drawImage(img, sx, sy, sw, sh, dx, dy, dw, dh); ctx.restore();
+    }
+    function roundRectPath(ctx, x, y, w, h, r) {
+      ctx.beginPath(); ctx.moveTo(x + r, y); ctx.lineTo(x + w - r, y); ctx.quadraticCurveTo(x + w, y, x + w, y + r);
+      ctx.lineTo(x + w, y + h - r); ctx.quadraticCurveTo(x + w, y + h, x + w - r, y + h); ctx.lineTo(x + r, y + h);
+      ctx.quadraticCurveTo(x, y + h, x, y + h - r); ctx.lineTo(x, y + r); ctx.quadraticCurveTo(x, y, x + r, y); ctx.closePath();
+    }
+
+    async function renderPbComposite() {
+      const loadedImgs = await Promise.all(pbShots.map(s => loadImage(s)));
+      const SLOT_W = 900, SLOT_H = 1200, GAP = 40, PAD_X = pbTheme === "retro" ? 116 : 72;
+      const PAD_TOP = pbTheme === "newspaper" ? 235 : (pbTheme === "receipt" ? 200 : (pbTheme === "kawaii" ? 145 : 150));
+      const PAD_BOT = pbTheme === "receipt" ? 370 : (pbTheme === "burgundy" ? 250 : 220);
+      let cw = 0, ch = 0, slots = [];
+      if (camMode === "strip3") { cw = SLOT_W + PAD_X * 2; ch = PAD_TOP + SLOT_H * 3 + GAP * 2 + PAD_BOT; for (let i = 0; i < 3; i++) slots.push({ x: PAD_X, y: PAD_TOP + i * (SLOT_H + GAP), w: SLOT_W, h: SLOT_H }); }
+      else if (camMode === "strip4") { cw = SLOT_W + PAD_X * 2; ch = PAD_TOP + SLOT_H * 4 + GAP * 3 + PAD_BOT; for (let i = 0; i < 4; i++) slots.push({ x: PAD_X, y: PAD_TOP + i * (SLOT_H + GAP), w: SLOT_W, h: SLOT_H }); }
+      else if (camMode === "grid2x2") { const gw = 900, gh = 900; cw = gw * 2 + GAP + PAD_X * 2; ch = PAD_TOP + gh * 2 + GAP + PAD_BOT; slots = [{ x: PAD_X, y: PAD_TOP, w: gw, h: gh }, { x: PAD_X + gw + GAP, y: PAD_TOP, w: gw, h: gh }, { x: PAD_X, y: PAD_TOP + gh + GAP, w: gw, h: gh }, { x: PAD_X + gw + GAP, y: PAD_TOP + gh + GAP, w: gw, h: gh }]; }
+      else { const topW = 1320, topH = 920, botW = (topW - GAP) / 2, botH = 820; cw = topW + PAD_X * 2; ch = PAD_TOP + topH + GAP + botH + PAD_BOT; slots = [{ x: PAD_X, y: PAD_TOP, w: topW, h: topH }, { x: PAD_X, y: PAD_TOP + topH + GAP, w: botW, h: botH }, { x: PAD_X + botW + GAP, y: PAD_TOP + topH + GAP, w: botW, h: botH }]; }
+
+      pbCanvas.width = cw; pbCanvas.height = ch; const ctx = pbCanvas.getContext("2d");
+      if (pbTheme === "burgundy") {
+        const g = ctx.createLinearGradient(0, 0, cw, ch); g.addColorStop(0, "#4e0f1f"); g.addColorStop(0.5, "#2b0610"); g.addColorStop(1, "#3f0c19"); ctx.fillStyle = g; ctx.fillRect(0, 0, cw, ch);
+        ctx.strokeStyle = "#d4af37"; ctx.lineWidth = 6; ctx.strokeRect(24, 24, cw - 48, ch - 48); ctx.strokeStyle = "rgba(240,215,140,0.55)"; ctx.lineWidth = 2; ctx.strokeRect(38, 38, cw - 76, ch - 76);
+        ctx.fillStyle = "#f0d78c"; ctx.textAlign = "center"; ctx.font = '600 22px "Plus Jakarta Sans", sans-serif'; ctx.fillText("✦   T H E   W E D D I N G   O F   ✦", cw / 2, 92);
+      } else if (pbTheme === "kawaii") {
+        const g = ctx.createLinearGradient(0, 0, 0, ch); g.addColorStop(0, "#fff0f5"); g.addColorStop(0.5, "#fff8fa"); g.addColorStop(1, "#ffe4ec"); ctx.fillStyle = g; ctx.fillRect(0, 0, cw, ch);
+        ctx.strokeStyle = "#f48fb1"; ctx.lineWidth = 8; ctx.setLineDash([20, 14]); roundRectPath(ctx, 22, 22, cw - 44, ch - 44, 34); ctx.stroke(); ctx.setLineDash([]);
+        ctx.fillStyle = "#ec407a"; ctx.textAlign = "center"; ctx.font = '700 32px "Plus Jakarta Sans", sans-serif'; ctx.fillText("♡  ★  ✿  SWEET MEMORIES  ✿  ★  ♡", cw / 2, 92);
+      } else if (pbTheme === "retro") {
+        ctx.fillStyle = "#121212"; ctx.fillRect(0, 0, cw, ch); ctx.fillStyle = "#ececec";
+        for (let y = 60; y < ch - 60; y += 112) { roundRectPath(ctx, 28, y, 48, 64, 8); ctx.fill(); roundRectPath(ctx, cw - 76, y, 48, 64, 8); ctx.fill(); }
+        ctx.fillStyle = "#f4b942"; ctx.textAlign = "center"; ctx.font = '700 26px "Courier Prime", monospace'; ctx.fillText("KODAK GOLD 400  •  WEDDING FILM", cw / 2, 82);
+      } else if (pbTheme === "newspaper") {
+        ctx.fillStyle = "#f2ede2"; ctx.fillRect(0, 0, cw, ch); ctx.strokeStyle = "#1f1d1a"; ctx.lineWidth = 6; ctx.strokeRect(24, 24, cw - 48, ch - 48); ctx.lineWidth = 2; ctx.strokeRect(36, 36, cw - 72, ch - 72);
+        ctx.fillStyle = "#1a1815"; ctx.textAlign = "center"; ctx.font = '700 66px "Playfair Display", serif'; ctx.fillText("The Wedding Times", cw / 2, 118);
+        ctx.fillRect(PAD_X, 144, cw - PAD_X * 2, 4); ctx.font = '700 22px "Plus Jakarta Sans", sans-serif'; ctx.fillText("EDISI SPESIAL  ·  27 DESEMBER 2026  ·  SALASSAE, BULUKUMBA", cw / 2, 182); ctx.fillRect(PAD_X, 200, cw - PAD_X * 2, 2);
+      } else if (pbTheme === "receipt") {
+        ctx.fillStyle = "#1c1c1c"; ctx.fillRect(0, 0, cw, ch); ctx.fillStyle = "#fafafa"; ctx.beginPath(); ctx.moveTo(0, 28);
+        for (let x = 0; x <= cw; x += 36) ctx.lineTo(x + 18, x % 72 === 0 ? 0 : 28); ctx.lineTo(cw, ch - 28);
+        for (let x = cw; x >= 0; x -= 36) ctx.lineTo(x - 18, x % 72 === 0 ? ch : ch - 28); ctx.closePath(); ctx.fill();
+        ctx.fillStyle = "#111"; ctx.textAlign = "center"; ctx.font = '700 44px "Courier Prime", monospace'; ctx.fillText("★ STRUK KENANGAN ★", cw / 2, 98);
+        ctx.font = '400 24px "Courier Prime", monospace'; ctx.fillText("27/12/2026  •  BULUKUMBA, ID", cw / 2, 138); ctx.fillText("================================", cw / 2, 172);
+      }
+
+      slots.forEach((s, idx) => {
+        ctx.save(); if (pbTheme === "kawaii") { roundRectPath(ctx, s.x, s.y, s.w, s.h, 30); ctx.clip(); }
+        if (loadedImgs[idx]) drawCoverImage(ctx, loadedImgs[idx], s.x, s.y, s.w, s.h, pbFilter);
+        ctx.restore();
+        if (pbTheme === "burgundy") { ctx.strokeStyle = "#d4af37"; ctx.lineWidth = 4; ctx.strokeRect(s.x, s.y, s.w, s.h); }
+        else if (pbTheme === "kawaii") { ctx.strokeStyle = "#fff"; ctx.lineWidth = 10; roundRectPath(ctx, s.x, s.y, s.w, s.h, 30); ctx.stroke(); }
+        else if (pbTheme === "retro") { ctx.fillStyle = "#f4b942"; ctx.font = '700 28px "Courier Prime", monospace'; ctx.textAlign = "left"; ctx.fillText(`0${idx + 1}A`, s.x + 22, s.y + 46); }
+        else if (pbTheme === "newspaper") { ctx.strokeStyle = "#1a1815"; ctx.lineWidth = 3; ctx.strokeRect(s.x, s.y, s.w, s.h); }
+      });
+
+      ctx.textAlign = "center";
+      if (pbTheme === "burgundy") { ctx.fillStyle = "#fdf8f2"; ctx.font = '700 68px Cinzel, serif'; ctx.fillText("Hayyun & Lilis", cw / 2, ch - 118); ctx.fillStyle = "#d4af37"; ctx.font = '600 24px "Plus Jakarta Sans", sans-serif'; ctx.fillText(`27 · 12 · 2026   •   Oleh: ${guestName}`, cw / 2, ch - 68); }
+      else if (pbTheme === "kawaii") { ctx.fillStyle = "#c2185b"; ctx.font = '700 58px Cinzel, serif'; ctx.fillText("Hayyun & Lilis ♡", cw / 2, ch - 112); ctx.fillStyle = "#ad1457"; ctx.font = '600 26px "Plus Jakarta Sans", sans-serif'; ctx.fillText(`Forever & Always  ·  27.12.2026`, cw / 2, ch - 60); }
+      else if (pbTheme === "retro") { ctx.fillStyle = "#f4b942"; ctx.font = '700 42px "Courier Prime", monospace'; ctx.fillText("HAYYUN & LILIS  '26", cw / 2, ch - 108); ctx.font = '400 24px "Courier Prime", monospace'; ctx.fillText(`27 DEC 2026  •  CAPTURED BY ${guestName.toUpperCase()}`, cw / 2, ch - 58); }
+      else if (pbTheme === "newspaper") { ctx.fillStyle = "#1a1815"; ctx.font = 'italic 700 46px "Playfair Display", serif'; ctx.fillText("“Resmi Menikah & Bahagia Selamanya”", cw / 2, ch - 112); ctx.font = '600 24px "Plus Jakarta Sans", sans-serif'; ctx.fillText(`Dokumentasi oleh: ${guestName}  |  Hayyun & Lilis`, cw / 2, ch - 60); }
+      else if (pbTheme === "receipt") {
+        ctx.fillStyle = "#111"; ctx.font = '400 26px "Courier Prime", monospace';
+        ctx.fillText("--------------------------------", cw / 2, ch - 295); ctx.fillText("1x Kebahagiaan           GRATIS", cw / 2, ch - 252); ctx.fillText("1x Doa & Restu           GRATIS", cw / 2, ch - 212); ctx.fillText("--------------------------------", cw / 2, ch - 172);
+        ctx.font = '700 32px "Courier Prime", monospace'; ctx.fillText("TOTAL : SELAMANYA", cw / 2, ch - 126);
+        for (let i = 0; i < 42; i++) { const bw = (i % 3 === 0) ? 8 : ((i % 2 === 0) ? 4 : 6); ctx.fillRect(cw / 2 - 210 + i * 10, ch - 96, bw, 42); }
+        ctx.font = '400 20px "Courier Prime", monospace'; ctx.fillText(`HAYYUN & LILIS · ${guestName.toUpperCase()}`, cw / 2, ch - 34);
+      }
+
+      pbFinalDataUrl = pbCanvas.toDataURL("image/jpeg", 0.92);
+      pbCanvas.toBlob((blob) => { if (blob) pbFinalFile = new File([blob], `Kolase-Hayyun-Lilis_${camMode}_${pbTheme}.jpg`, { type: "image/jpeg" }); }, "image/jpeg", 0.92);
+    }
+
+    async function uploadPbIfNeeded() {
+      const statusEl = document.getElementById("pbStatus"), progWrap = document.getElementById("pbProgressWrap"), progBar = document.getElementById("pbProgressBar");
+      if (pbUploaded) return true; setPbBusy(true);
+      if (!(await verifyBeforeUpload())) { setPbBusy(false); return false; }
+      progWrap.style.display = "block"; progBar.classList.remove("done"); statusEl.textContent = "Menyimpan kolase ke album bersama...";
+      try {
+        const r = await fetch(SCRIPT_URL, { method: "POST", body: JSON.stringify({ name: `${guestName} (Photobox)`, mimeType: "image/jpeg", image: pbFinalDataUrl }) });
+        await r.json(); pbUploaded = true; progBar.classList.add("done"); statusEl.textContent = "Tersimpan di album Hayyun & Lilis!";
+        document.getElementById("pbSaveUploadBtn").textContent = "Bagikan ke Sosmed ↗";
+        document.getElementById("pbToGalleryBtn").style.display = "inline-block";
+        showToast("Tersimpan di Galeri Bersama!", "success"); loadGallery(false); return true;
+      } catch (e) { pbUploaded = false; progWrap.style.display = "none"; statusEl.textContent = "Gagal unggah ke server, coba tekan lagi."; showToast("Gagal mengunggah, coba lagi", "error"); return false; }
+      finally { setPbBusy(false); }
+    }
+    function handlePbPrimaryAction() {
+      if (!pbFinalDataUrl || pbBusy) return;
+      if (!pbUploaded) uploadPbIfNeeded();
+      else if (pbFinalFile && navigator.canShare && navigator.canShare({ files: [pbFinalFile] })) navigator.share({ files: [pbFinalFile], title: "Kolase Hayyun & Lilis" }).catch(() => {});
+      else { triggerDownload(pbFinalDataUrl, `Kolase-Hayyun-Lilis_${camMode}_${pbTheme}.jpg`); showToast("Foto berhasil disimpan ke HP!", "success"); }
+    }
+    async function pbDownloadOnly() { if (!pbFinalDataUrl || pbBusy) return; await uploadPbIfNeeded(); triggerDownload(pbFinalDataUrl, `Kolase-Hayyun-Lilis_${camMode}_${pbTheme}.jpg`); showToast("Foto berhasil diunduh ke HP!", "success"); }
+
+    /* ======= KARTU UCAPAN & DOA (7 TEMA KREATIF) ======= */
     function enterWishMode() {
       getGuestNameFromCover();
       document.getElementById("coverScreen").style.display = "none";
       document.getElementById("missionScreen").style.display = "none";
-      document.getElementById("photoboxScreen").style.display = "none";
+      document.getElementById("stripResultModal").style.display = "none";
       document.getElementById("wishScreen").style.display = "flex";
       const wn = document.getElementById("wishName");
       if (!wn.value.trim() && guestName !== "Tamu") wn.value = guestName;
@@ -877,7 +1088,6 @@
         ctx.fillStyle = color; ctx.beginPath(); ctx.arc(12, 12, 4, 0, Math.PI * 2); ctx.fill();
         ctx.restore();
       };
-
       const drawLeaf = (x, y, rot, scale, color) => {
         ctx.save(); ctx.translate(x, y); ctx.rotate(rot); ctx.scale(scale, scale);
         ctx.fillStyle = color; ctx.strokeStyle = color; ctx.lineWidth = 2;
@@ -886,642 +1096,139 @@
         ctx.restore();
       };
 
-      // ---- 1. ROYAL VELVET ----
       if (wishTheme === "velvet") {
-        const g = ctx.createRadialGradient(W/2, H*0.42, 80, W/2, H/2, 820);
-        g.addColorStop(0, "#5c1224"); g.addColorStop(1, "#1e030a");
+        const g = ctx.createRadialGradient(W/2, H*0.42, 80, W/2, H/2, 820); g.addColorStop(0, "#5c1224"); g.addColorStop(1, "#1e030a");
         ctx.fillStyle = g; ctx.fillRect(0, 0, W, H);
         ctx.strokeStyle = "#d4af37"; ctx.lineWidth = 4; ctx.strokeRect(42, 42, W - 84, H - 84);
         ctx.strokeStyle = "rgba(240,215,140,0.4)"; ctx.lineWidth = 1.5; ctx.strokeRect(58, 58, W - 116, H - 116);
-        drawCornerOrnament(62, 62, 1, 1, "#d4af37");
-        drawCornerOrnament(W - 62, 62, -1, 1, "#d4af37");
-        drawCornerOrnament(62, H - 62, 1, -1, "#d4af37");
-        drawCornerOrnament(W - 62, H - 62, -1, -1, "#d4af37");
-
-        ctx.textAlign = "center";
-        ctx.fillStyle = "#d4af37"; ctx.font = '600 21px "Plus Jakarta Sans", sans-serif';
-        ctx.fillText("✦   D O A   &   U C A P A N   ✦", W / 2, 134);
-
+        drawCornerOrnament(62, 62, 1, 1, "#d4af37"); drawCornerOrnament(W - 62, 62, -1, 1, "#d4af37");
+        drawCornerOrnament(62, H - 62, 1, -1, "#d4af37"); drawCornerOrnament(W - 62, H - 62, -1, -1, "#d4af37");
+        ctx.textAlign = "center"; ctx.fillStyle = "#d4af37"; ctx.font = '600 21px "Plus Jakarta Sans", sans-serif'; ctx.fillText("✦   D O A   &   U C A P A N   ✦", W / 2, 134);
         let yCursor = 185;
-        if (wishSelfieImg) {
-          const sz = 270, cx = W / 2, cy = yCursor + sz / 2;
-          ctx.save(); ctx.beginPath(); ctx.arc(cx, cy, sz/2, 0, Math.PI*2); ctx.clip();
-          drawCoverImage(ctx, wishSelfieImg, cx - sz/2, cy - sz/2, sz, sz, "none"); ctx.restore();
-          ctx.strokeStyle = "#d4af37"; ctx.lineWidth = 5; ctx.beginPath(); ctx.arc(cx, cy, sz/2 + 8, 0, Math.PI*2); ctx.stroke();
-          yCursor += sz + 88;
-        } else {
-          ctx.fillStyle = "rgba(212,175,55,0.28)"; ctx.font = 'italic 700 175px "Playfair Display", serif';
-          ctx.fillText("“", W / 2, 355); yCursor = 405;
-        }
-        ctx.fillStyle = "#fdf8f2";
-        const fs = wishSelfieImg ? 43 : (displayMsg.length > 140 ? 45 : 53);
-        ctx.font = `italic 500 ${fs}px "Cormorant Garamond", serif`;
-        const lines = wrapTextMulti(ctx, displayMsg, W - 210, 7), lh = fs * 1.38;
-        const startY = wishSelfieImg ? yCursor + 12 : Math.max(yCursor, H/2 - (lines.length * lh)/2 + 15);
+        if (wishSelfieImg) { const sz = 270, cx = W / 2, cy = yCursor + sz / 2; ctx.save(); ctx.beginPath(); ctx.arc(cx, cy, sz/2, 0, Math.PI*2); ctx.clip(); drawCoverImage(ctx, wishSelfieImg, cx - sz/2, cy - sz/2, sz, sz, "none"); ctx.restore(); ctx.strokeStyle = "#d4af37"; ctx.lineWidth = 5; ctx.beginPath(); ctx.arc(cx, cy, sz/2 + 8, 0, Math.PI*2); ctx.stroke(); yCursor += sz + 88; }
+        else { ctx.fillStyle = "rgba(212,175,55,0.28)"; ctx.font = 'italic 700 175px "Playfair Display", serif'; ctx.fillText("“", W / 2, 355); yCursor = 405; }
+        ctx.fillStyle = "#fdf8f2"; const fs = wishSelfieImg ? 43 : (displayMsg.length > 140 ? 45 : 53); ctx.font = `italic 500 ${fs}px "Cormorant Garamond", serif`;
+        const lines = wrapTextMulti(ctx, displayMsg, W - 210, 7), lh = fs * 1.38; const startY = wishSelfieImg ? yCursor + 12 : Math.max(yCursor, H/2 - (lines.length * lh)/2 + 15);
         lines.forEach((ln, i) => ctx.fillText(ln, W/2, startY + i * lh));
-
-        ctx.strokeStyle = "rgba(240,215,140,0.45)"; ctx.lineWidth = 2;
-        ctx.beginPath(); ctx.moveTo(W/2 - 90, H - 320); ctx.lineTo(W/2 + 90, H - 320); ctx.stroke();
+        ctx.strokeStyle = "rgba(240,215,140,0.45)"; ctx.lineWidth = 2; ctx.beginPath(); ctx.moveTo(W/2 - 90, H - 320); ctx.lineTo(W/2 + 90, H - 320); ctx.stroke();
         ctx.fillStyle = "#f0d78c"; ctx.font = '700 38px Cinzel, serif'; ctx.fillText(senderName, W/2, H - 255);
         if (senderNote) { ctx.fillStyle = "rgba(253,248,242,0.72)"; ctx.font = '500 24px "Plus Jakarta Sans", sans-serif'; ctx.fillText(senderNote, W/2, H - 212); }
         ctx.fillStyle = "#d4af37"; ctx.font = '600 22px Cinzel, serif'; ctx.fillText("Hayyun & Lilis  ·  27 · 12 · 2026", W/2, H - 108);
-      }
-
-      // ---- 2. ALABASTER ARCH ----
-      else if (wishTheme === "alabaster") {
-        ctx.fillStyle = "#f6f0e4"; ctx.fillRect(0, 0, W, H);
-        ctx.fillStyle = "#fffcf6";
-        ctx.beginPath();
-        ctx.arc(W/2, 420, 410, Math.PI, 0, false);
-        ctx.lineTo(W/2 + 410, H - 90);
-        ctx.lineTo(W/2 - 410, H - 90);
-        ctx.closePath();
-        ctx.fill();
+      } else if (wishTheme === "alabaster") {
+        ctx.fillStyle = "#f6f0e4"; ctx.fillRect(0, 0, W, H); ctx.fillStyle = "#fffcf6";
+        ctx.beginPath(); ctx.arc(W/2, 420, 410, Math.PI, 0, false); ctx.lineTo(W/2 + 410, H - 90); ctx.lineTo(W/2 - 410, H - 90); ctx.closePath(); ctx.fill();
         ctx.strokeStyle = "#b8933c"; ctx.lineWidth = 3; ctx.stroke();
-
-        ctx.textAlign = "center";
-        ctx.fillStyle = "#9a7624"; ctx.font = '600 20px "Plus Jakarta Sans", sans-serif';
-        ctx.fillText("WITH LOVE & PRAYERS", W/2, 168);
-
+        ctx.textAlign = "center"; ctx.fillStyle = "#9a7624"; ctx.font = '600 20px "Plus Jakarta Sans", sans-serif'; ctx.fillText("WITH LOVE & PRAYERS", W/2, 168);
         let yCursor = 215;
-        if (wishSelfieImg) {
-          const aw = 250, ah = 300, ax = (W - aw)/2, ay = yCursor;
-          ctx.save(); ctx.beginPath();
-          ctx.arc(W/2, ay + aw/2, aw/2, Math.PI, 0, false);
-          ctx.lineTo(ax + aw, ay + ah); ctx.lineTo(ax, ay + ah); ctx.closePath(); ctx.clip();
-          drawCoverImage(ctx, wishSelfieImg, ax, ay, aw, ah, "none"); ctx.restore();
-          ctx.strokeStyle = "#b8933c"; ctx.lineWidth = 3; ctx.stroke();
-          yCursor += ah + 70;
-        } else {
-          ctx.fillStyle = "rgba(184,147,60,0.28)"; ctx.font = 'italic 700 140px "Playfair Display", serif';
-          ctx.fillText("“", W/2, 340); yCursor = 390;
-        }
-        ctx.fillStyle = "#361219";
-        const fs = wishSelfieImg ? 40 : (displayMsg.length > 140 ? 44 : 52);
-        ctx.font = `italic 500 ${fs}px "Cormorant Garamond", serif`;
-        const lines = wrapTextMulti(ctx, displayMsg, 690, 7), lh = fs * 1.38;
-        const startY = wishSelfieImg ? yCursor + 10 : Math.max(yCursor, H/2 - (lines.length * lh)/2 + 30);
+        if (wishSelfieImg) { const aw = 250, ah = 300, ax = (W - aw)/2, ay = yCursor; ctx.save(); ctx.beginPath(); ctx.arc(W/2, ay + aw/2, aw/2, Math.PI, 0, false); ctx.lineTo(ax + aw, ay + ah); ctx.lineTo(ax, ay + ah); ctx.closePath(); ctx.clip(); drawCoverImage(ctx, wishSelfieImg, ax, ay, aw, ah, "none"); ctx.restore(); ctx.strokeStyle = "#b8933c"; ctx.lineWidth = 3; ctx.stroke(); yCursor += ah + 70; }
+        else { ctx.fillStyle = "rgba(184,147,60,0.28)"; ctx.font = 'italic 700 140px "Playfair Display", serif'; ctx.fillText("“", W/2, 340); yCursor = 390; }
+        ctx.fillStyle = "#361219"; const fs = wishSelfieImg ? 40 : (displayMsg.length > 140 ? 44 : 52); ctx.font = `italic 500 ${fs}px "Cormorant Garamond", serif`;
+        const lines = wrapTextMulti(ctx, displayMsg, 690, 7), lh = fs * 1.38; const startY = wishSelfieImg ? yCursor + 10 : Math.max(yCursor, H/2 - (lines.length * lh)/2 + 30);
         lines.forEach((ln, i) => ctx.fillText(ln, W/2, startY + i * lh));
-
         ctx.fillStyle = "#4a0e1c"; ctx.font = '700 36px Cinzel, serif'; ctx.fillText(senderName, W/2, H - 275);
         if (senderNote) { ctx.fillStyle = "rgba(74,14,28,0.68)"; ctx.font = '500 22px "Plus Jakarta Sans", sans-serif'; ctx.fillText(senderNote, W/2, H - 235); }
         ctx.fillStyle = "#9a7624"; ctx.font = '600 20px Cinzel, serif'; ctx.fillText("HAYYUN & LILIS · 27.12.2026", W/2, H - 140);
-      }
-
-      // ---- 3. OBSIDIAN GOLD (Black + Gold + Blue Glow) ----
-      else if (wishTheme === "obsidian") {
+      } else if (wishTheme === "obsidian") {
         ctx.fillStyle = "#08080a"; ctx.fillRect(0, 0, W, H);
-        const glow = ctx.createRadialGradient(W*0.8, H*0.18, 20, W*0.8, H*0.18, 560);
-        glow.addColorStop(0, "rgba(56, 189, 248, 0.20)"); glow.addColorStop(1, "rgba(0,0,0,0)");
-        ctx.fillStyle = glow; ctx.fillRect(0, 0, W, H);
-        const glow2 = ctx.createRadialGradient(W*0.2, H*0.82, 20, W*0.2, H*0.82, 520);
-        glow2.addColorStop(0, "rgba(212, 175, 55, 0.16)"); glow2.addColorStop(1, "rgba(0,0,0,0)");
-        ctx.fillStyle = glow2; ctx.fillRect(0, 0, W, H);
-
+        const glow = ctx.createRadialGradient(W*0.8, H*0.18, 20, W*0.8, H*0.18, 560); glow.addColorStop(0, "rgba(56, 189, 248, 0.20)"); glow.addColorStop(1, "rgba(0,0,0,0)"); ctx.fillStyle = glow; ctx.fillRect(0, 0, W, H);
+        const glow2 = ctx.createRadialGradient(W*0.2, H*0.82, 20, W*0.2, H*0.82, 520); glow2.addColorStop(0, "rgba(212, 175, 55, 0.16)"); glow2.addColorStop(1, "rgba(0,0,0,0)"); ctx.fillStyle = glow2; ctx.fillRect(0, 0, W, H);
         ctx.strokeStyle = "#d4af37"; ctx.lineWidth = 3; ctx.strokeRect(48, 48, W - 96, H - 96);
         ctx.strokeStyle = "rgba(125,211,252,0.5)"; ctx.lineWidth = 1.5; ctx.strokeRect(64, 64, W - 128, H - 128);
-
-        ctx.textAlign = "center";
-        ctx.fillStyle = "#7dd3fc"; ctx.font = '600 20px "Plus Jakarta Sans", sans-serif';
-        ctx.fillText("◆   B L E S S I N G S   ◆", W/2, 134);
-
+        ctx.textAlign = "center"; ctx.fillStyle = "#7dd3fc"; ctx.font = '600 20px "Plus Jakarta Sans", sans-serif'; ctx.fillText("◆   B L E S S I N G S   ◆", W/2, 134);
         let yCursor = 185;
-        if (wishSelfieImg) {
-          const sz = 264, cx = W/2, cy = yCursor + sz/2;
-          ctx.save(); ctx.beginPath(); ctx.arc(cx, cy, sz/2, 0, Math.PI*2); ctx.clip();
-          drawCoverImage(ctx, wishSelfieImg, cx - sz/2, cy - sz/2, sz, sz, "none"); ctx.restore();
-          ctx.strokeStyle = "#7dd3fc"; ctx.lineWidth = 3; ctx.beginPath(); ctx.arc(cx, cy, sz/2 + 8, 0, Math.PI*2); ctx.stroke();
-          ctx.strokeStyle = "#d4af37"; ctx.lineWidth = 2; ctx.beginPath(); ctx.arc(cx, cy, sz/2 + 16, 0, Math.PI*2); ctx.stroke();
-          yCursor += sz + 88;
-        } else {
-          ctx.fillStyle = "rgba(125,211,252,0.28)"; ctx.font = 'italic 700 175px "Playfair Display", serif';
-          ctx.fillText("“", W/2, 355); yCursor = 405;
-        }
-        ctx.fillStyle = "#f4f4f5";
-        const fs = wishSelfieImg ? 42 : (displayMsg.length > 140 ? 45 : 53);
-        ctx.font = `italic 500 ${fs}px "Cormorant Garamond", serif`;
-        const lines = wrapTextMulti(ctx, displayMsg, W - 210, 7), lh = fs * 1.38;
-        const startY = wishSelfieImg ? yCursor + 10 : Math.max(yCursor, H/2 - (lines.length * lh)/2 + 15);
+        if (wishSelfieImg) { const sz = 264, cx = W/2, cy = yCursor + sz/2; ctx.save(); ctx.beginPath(); ctx.arc(cx, cy, sz/2, 0, Math.PI*2); ctx.clip(); drawCoverImage(ctx, wishSelfieImg, cx - sz/2, cy - sz/2, sz, sz, "none"); ctx.restore(); ctx.strokeStyle = "#7dd3fc"; ctx.lineWidth = 3; ctx.beginPath(); ctx.arc(cx, cy, sz/2 + 8, 0, Math.PI*2); ctx.stroke(); ctx.strokeStyle = "#d4af37"; ctx.lineWidth = 2; ctx.beginPath(); ctx.arc(cx, cy, sz/2 + 16, 0, Math.PI*2); ctx.stroke(); yCursor += sz + 88; }
+        else { ctx.fillStyle = "rgba(125,211,252,0.28)"; ctx.font = 'italic 700 175px "Playfair Display", serif'; ctx.fillText("“", W/2, 355); yCursor = 405; }
+        ctx.fillStyle = "#f4f4f5"; const fs = wishSelfieImg ? 42 : (displayMsg.length > 140 ? 45 : 53); ctx.font = `italic 500 ${fs}px "Cormorant Garamond", serif`;
+        const lines = wrapTextMulti(ctx, displayMsg, W - 210, 7), lh = fs * 1.38; const startY = wishSelfieImg ? yCursor + 10 : Math.max(yCursor, H/2 - (lines.length * lh)/2 + 15);
         lines.forEach((ln, i) => ctx.fillText(ln, W/2, startY + i * lh));
-
         ctx.fillStyle = "#f0d78c"; ctx.font = '700 38px Cinzel, serif'; ctx.fillText(senderName, W/2, H - 255);
         if (senderNote) { ctx.fillStyle = "#7dd3fc"; ctx.font = '500 23px "Plus Jakarta Sans", sans-serif'; ctx.fillText(senderNote, W/2, H - 212); }
         ctx.fillStyle = "#d4af37"; ctx.font = '600 22px Cinzel, serif'; ctx.fillText("Hayyun & Lilis  ·  27 · 12 · 2026", W/2, H - 108);
-      }
-
-      // ---- 4. TELEGRAM POS (Vintage Air Mail) ----
-      else if (wishTheme === "telegram") {
+      } else if (wishTheme === "telegram") {
         ctx.fillStyle = "#f3e8d2"; ctx.fillRect(0, 0, W, H);
-        for (let i = -H; i < W + H; i += 64) {
-          ctx.save(); ctx.beginPath(); ctx.rect(0, 0, W, 28); ctx.rect(0, H - 28, W, 28);
-          ctx.rect(0, 0, 28, H); ctx.rect(W - 28, 0, 28, H); ctx.clip();
-          ctx.fillStyle = (Math.floor(i / 64) % 2 === 0) ? "#9e2a2b" : "#1d3557";
-          ctx.beginPath(); ctx.moveTo(i, 0); ctx.lineTo(i + 32, 0); ctx.lineTo(i + 32 - 36, H); ctx.lineTo(i - 36, H); ctx.closePath(); ctx.fill();
-          ctx.restore();
-        }
+        for (let i = -H; i < W + H; i += 64) { ctx.save(); ctx.beginPath(); ctx.rect(0, 0, W, 28); ctx.rect(0, H - 28, W, 28); ctx.rect(0, 0, 28, H); ctx.rect(W - 28, 0, 28, H); ctx.clip(); ctx.fillStyle = (Math.floor(i / 64) % 2 === 0) ? "#9e2a2b" : "#1d3557"; ctx.beginPath(); ctx.moveTo(i, 0); ctx.lineTo(i + 32, 0); ctx.lineTo(i + 32 - 36, H); ctx.lineTo(i - 36, H); ctx.closePath(); ctx.fill(); ctx.restore(); }
         ctx.strokeStyle = "#8a6d3b"; ctx.lineWidth = 2; ctx.strokeRect(56, 56, W - 112, H - 112);
-
-        ctx.save(); ctx.translate(W - 185, 190); ctx.rotate(-0.18);
-        ctx.strokeStyle = "rgba(158,42,43,0.68)"; ctx.lineWidth = 4;
-        ctx.beginPath(); ctx.arc(0, 0, 74, 0, Math.PI*2); ctx.stroke();
-        ctx.lineWidth = 2; ctx.beginPath(); ctx.arc(0, 0, 62, 0, Math.PI*2); ctx.stroke();
-        ctx.fillStyle = "rgba(158,42,43,0.78)"; ctx.textAlign = "center";
-        ctx.font = '700 18px "Courier Prime", monospace'; ctx.fillText("SALASSAE", 0, -14);
-        ctx.font = '700 22px "Courier Prime", monospace'; ctx.fillText("27.12.26", 0, 12);
-        ctx.font = '700 14px "Courier Prime", monospace'; ctx.fillText("AIR MAIL", 0, 34);
-        ctx.restore();
-
-        ctx.textAlign = "left";
-        ctx.fillStyle = "#1d3557"; ctx.font = '700 32px "Courier Prime", monospace';
-        ctx.fillText("KARTU POS DOA", 92, 134);
-        ctx.fillStyle = "#7a5c32"; ctx.font = '400 21px "Courier Prime", monospace';
-        ctx.fillText("KEPADA: HAYYUN & LILIS", 92, 172);
-        ctx.strokeStyle = "rgba(122,92,50,0.4)"; ctx.beginPath(); ctx.moveTo(92, 200); ctx.lineTo(W - 310, 200); ctx.stroke();
-
-        if (wishSelfieImg) {
-          const pw = 230, ph = 280, px = W - 92 - pw, py = 300;
-          ctx.save(); ctx.translate(px + pw/2, py + ph/2); ctx.rotate(0.05);
-          ctx.fillStyle = "#fff"; ctx.fillRect(-pw/2 - 12, -ph/2 - 12, pw + 24, ph + 24);
-          ctx.strokeStyle = "rgba(0,0,0,0.2)"; ctx.lineWidth = 2; ctx.strokeRect(-pw/2 - 12, -ph/2 - 12, pw + 24, ph + 24);
-          drawCoverImage(ctx, wishSelfieImg, -pw/2, -ph/2, pw, ph, "night800");
-          ctx.restore();
-        }
-
-        ctx.strokeStyle = "rgba(122,92,50,0.22)"; ctx.lineWidth = 2;
-        for (let ly = 360; ly <= 960; ly += 66) {
-          ctx.beginPath(); ctx.moveTo(92, ly); ctx.lineTo(W - 92, ly); ctx.stroke();
-        }
-        ctx.fillStyle = "#2b1d0e"; ctx.textAlign = "left";
-        const fs = 36; ctx.font = `400 ${fs}px "Courier Prime", monospace`;
-        const maxW = wishSelfieImg ? 560 : W - 200;
-        wrapTextMulti(ctx, displayMsg, maxW, 8).forEach((ln, i) => ctx.fillText(ln, 98, 350 + i * 66));
-
-        ctx.fillStyle = "#9e2a2b"; ctx.font = '700 32px "Courier Prime", monospace';
-        ctx.fillText(`— ${senderName}`, 98, H - 200);
+        ctx.save(); ctx.translate(W - 185, 190); ctx.rotate(-0.18); ctx.strokeStyle = "rgba(158,42,43,0.68)"; ctx.lineWidth = 4; ctx.beginPath(); ctx.arc(0, 0, 74, 0, Math.PI*2); ctx.stroke(); ctx.lineWidth = 2; ctx.beginPath(); ctx.arc(0, 0, 62, 0, Math.PI*2); ctx.stroke(); ctx.fillStyle = "rgba(158,42,43,0.78)"; ctx.textAlign = "center"; ctx.font = '700 18px "Courier Prime", monospace'; ctx.fillText("SALASSAE", 0, -14); ctx.font = '700 22px "Courier Prime", monospace'; ctx.fillText("27.12.26", 0, 12); ctx.font = '700 14px "Courier Prime", monospace'; ctx.fillText("AIR MAIL", 0, 34); ctx.restore();
+        ctx.textAlign = "left"; ctx.fillStyle = "#1d3557"; ctx.font = '700 32px "Courier Prime", monospace'; ctx.fillText("KARTU POS DOA", 92, 134); ctx.fillStyle = "#7a5c32"; ctx.font = '400 21px "Courier Prime", monospace'; ctx.fillText("KEPADA: HAYYUN & LILIS", 92, 172); ctx.strokeStyle = "rgba(122,92,50,0.4)"; ctx.beginPath(); ctx.moveTo(92, 200); ctx.lineTo(W - 310, 200); ctx.stroke();
+        if (wishSelfieImg) { const pw = 230, ph = 280, px = W - 92 - pw, py = 300; ctx.save(); ctx.translate(px + pw/2, py + ph/2); ctx.rotate(0.05); ctx.fillStyle = "#fff"; ctx.fillRect(-pw/2 - 12, -ph/2 - 12, pw + 24, ph + 24); ctx.strokeStyle = "rgba(0,0,0,0.2)"; ctx.lineWidth = 2; ctx.strokeRect(-pw/2 - 12, -ph/2 - 12, pw + 24, ph + 24); drawCoverImage(ctx, wishSelfieImg, -pw/2, -ph/2, pw, ph, "night800"); ctx.restore(); }
+        ctx.strokeStyle = "rgba(122,92,50,0.22)"; ctx.lineWidth = 2; for (let ly = 360; ly <= 960; ly += 66) { ctx.beginPath(); ctx.moveTo(92, ly); ctx.lineTo(W - 92, ly); ctx.stroke(); }
+        ctx.fillStyle = "#2b1d0e"; ctx.textAlign = "left"; ctx.font = '400 36px "Courier Prime", monospace';
+        wrapTextMulti(ctx, displayMsg, wishSelfieImg ? 560 : W - 200, 8).forEach((ln, i) => ctx.fillText(ln, 98, 350 + i * 66));
+        ctx.fillStyle = "#9e2a2b"; ctx.font = '700 32px "Courier Prime", monospace'; ctx.fillText(`— ${senderName}`, 98, H - 200);
         if (senderNote) { ctx.fillStyle = "#5c4326"; ctx.font = '400 22px "Courier Prime", monospace'; ctx.fillText(senderNote, 98, H - 158); }
-      }
-
-      // ---- 5. THE LOVE TIMES (Editorial Koran) ----
-      else if (wishTheme === "newspaper") {
-        ctx.fillStyle = "#efeae0"; ctx.fillRect(0, 0, W, H);
-        ctx.strokeStyle = "#1c1917"; ctx.lineWidth = 6; ctx.strokeRect(36, 36, W - 72, H - 72);
-        ctx.lineWidth = 2; ctx.strokeRect(48, 48, W - 96, H - 96);
-
-        ctx.textAlign = "center"; ctx.fillStyle = "#1c1917";
-        ctx.font = '700 84px "Playfair Display", serif';
-        ctx.fillText("The Love Times", W/2, 152);
-        ctx.fillRect(72, 178, W - 144, 4);
-        ctx.font = '700 21px "Plus Jakarta Sans", sans-serif';
-        ctx.fillText("EDISI SPESIAL DOA & UCAPAN   ·   VOL. 01   ·   27 DESEMBER 2026", W/2, 214);
-        ctx.fillRect(72, 232, W - 144, 2);
-
+      } else if (wishTheme === "newspaper") {
+        ctx.fillStyle = "#efeae0"; ctx.fillRect(0, 0, W, H); ctx.strokeStyle = "#1c1917"; ctx.lineWidth = 6; ctx.strokeRect(36, 36, W - 72, H - 72); ctx.lineWidth = 2; ctx.strokeRect(48, 48, W - 96, H - 96);
+        ctx.textAlign = "center"; ctx.fillStyle = "#1c1917"; ctx.font = '700 84px "Playfair Display", serif'; ctx.fillText("The Love Times", W/2, 152); ctx.fillRect(72, 178, W - 144, 4); ctx.font = '700 21px "Plus Jakarta Sans", sans-serif'; ctx.fillText("EDISI SPESIAL DOA & UCAPAN   ·   VOL. 01   ·   27 DESEMBER 2026", W/2, 214); ctx.fillRect(72, 232, W - 144, 2);
         let yCursor = 280;
-        if (wishSelfieImg) {
-          const fw = W - 180, fh = 390, fx = 90, fy = yCursor;
-          ctx.fillStyle = "#d6d1c7"; ctx.fillRect(fx, fy, fw, fh);
-          drawCoverImage(ctx, wishSelfieImg, fx, fy, fw, fh, "mono400");
-          ctx.strokeStyle = "#1c1917"; ctx.lineWidth = 3; ctx.strokeRect(fx, fy, fw, fh);
-          yCursor += fh + 66;
-        } else {
-          ctx.font = '700 54px "Playfair Display", serif';
-          ctx.fillText("“Doa Terbaik Untuk Pengantin”", W/2, 360);
-          ctx.fillRect(W/2 - 120, 396, 240, 2);
-          yCursor = 468;
-        }
-
-        ctx.fillStyle = "#1c1917";
-        const fs = wishSelfieImg ? 42 : 48;
-        ctx.font = `italic 500 ${fs}px "Cormorant Garamond", serif`;
-        const lines = wrapTextMulti(ctx, displayMsg, W - 180, 7), lh = fs * 1.36;
-        lines.forEach((ln, i) => ctx.fillText(ln, W/2, yCursor + i * lh));
-
-        ctx.fillRect(72, H - 235, W - 144, 2);
-        ctx.font = '700 32px "Playfair Display", serif'; ctx.fillText(`Koresponden: ${senderName}`, W/2, H - 170);
+        if (wishSelfieImg) { const fw = W - 180, fh = 390, fx = 90, fy = yCursor; ctx.fillStyle = "#d6d1c7"; ctx.fillRect(fx, fy, fw, fh); drawCoverImage(ctx, wishSelfieImg, fx, fy, fw, fh, "mono400"); ctx.strokeStyle = "#1c1917"; ctx.lineWidth = 3; ctx.strokeRect(fx, fy, fw, fh); yCursor += fh + 66; }
+        else { ctx.font = '700 54px "Playfair Display", serif'; ctx.fillText("“Doa Terbaik Untuk Pengantin”", W/2, 360); ctx.fillRect(W/2 - 120, 396, 240, 2); yCursor = 468; }
+        ctx.fillStyle = "#1c1917"; const fs = wishSelfieImg ? 42 : 48; ctx.font = `italic 500 ${fs}px "Cormorant Garamond", serif`;
+        wrapTextMulti(ctx, displayMsg, W - 180, 7).forEach((ln, i) => ctx.fillText(ln, W/2, yCursor + i * (fs * 1.36)));
+        ctx.fillRect(72, H - 235, W - 144, 2); ctx.font = '700 32px "Playfair Display", serif'; ctx.fillText(`Koresponden: ${senderName}`, W/2, H - 170);
         if (senderNote) { ctx.fillStyle = "#44403c"; ctx.font = '600 22px "Plus Jakarta Sans", sans-serif'; ctx.fillText(senderNote.toUpperCase(), W/2, H - 128); }
         ctx.fillStyle = "#1c1917"; ctx.font = '600 18px "Plus Jakarta Sans", sans-serif'; ctx.fillText("HAYYUN & LILIS · SALASSAE, BULUKUMBA", W/2, H - 82);
-      }
-
-      // ---- 6. POLAROID WHISPER ----
-      else if (wishTheme === "polaroid") {
-        const bg = ctx.createLinearGradient(0, 0, W, H);
-        bg.addColorStop(0, "#d7ccc0"); bg.addColorStop(1, "#b8a99a");
-        ctx.fillStyle = bg; ctx.fillRect(0, 0, W, H);
-
-        ctx.save(); ctx.translate(W/2, H/2); ctx.rotate(-0.025);
-        ctx.shadowColor = "rgba(0,0,0,0.28)"; ctx.shadowBlur = 42; ctx.shadowOffsetY = 20;
-        ctx.fillStyle = "#fffdf9";
-        const pw = 860, ph = 1120;
-        ctx.fillRect(-pw/2, -ph/2, pw, ph);
-        ctx.shadowColor = "transparent";
-
-        ctx.save(); ctx.translate(0, -ph/2); ctx.rotate(0.06);
-        ctx.fillStyle = "rgba(212, 175, 55, 0.45)";
-        ctx.fillRect(-110, -28, 220, 56);
-        ctx.restore();
-
-        if (wishSelfieImg) {
-          drawCoverImage(ctx, wishSelfieImg, -pw/2 + 48, -ph/2 + 48, pw - 96, 560, "digicam");
-          ctx.textAlign = "center"; ctx.fillStyle = "#2b1d17";
-          const fs = 38; ctx.font = `italic 500 ${fs}px "Cormorant Garamond", serif`;
-          wrapTextMulti(ctx, displayMsg, pw - 120, 6).forEach((ln, i) => ctx.fillText(ln, 0, 145 + i * 50));
-        } else {
-          ctx.fillStyle = "#f2ebe1"; ctx.fillRect(-pw/2 + 48, -ph/2 + 48, pw - 96, 680);
-          ctx.textAlign = "center"; ctx.fillStyle = "#2b1d17";
-          const fs = 46; ctx.font = `italic 500 ${fs}px "Cormorant Garamond", serif`;
-          const lines = wrapTextMulti(ctx, displayMsg, pw - 180, 7), lh = fs * 1.38;
-          const sy = -170 - (lines.length * lh) / 2 + 40;
-          lines.forEach((ln, i) => ctx.fillText(ln, 0, sy + i * lh));
-        }
-
-        ctx.textAlign = "center";
-        ctx.fillStyle = "#4a0e1c"; ctx.font = '700 36px Cinzel, serif'; ctx.fillText(senderName, 0, ph/2 - 140);
+      } else if (wishTheme === "polaroid") {
+        const bg = ctx.createLinearGradient(0, 0, W, H); bg.addColorStop(0, "#d7ccc0"); bg.addColorStop(1, "#b8a99a"); ctx.fillStyle = bg; ctx.fillRect(0, 0, W, H);
+        ctx.save(); ctx.translate(W/2, H/2); ctx.rotate(-0.025); ctx.shadowColor = "rgba(0,0,0,0.28)"; ctx.shadowBlur = 42; ctx.shadowOffsetY = 20; ctx.fillStyle = "#fffdf9"; const pw = 860, ph = 1120; ctx.fillRect(-pw/2, -ph/2, pw, ph); ctx.shadowColor = "transparent";
+        ctx.save(); ctx.translate(0, -ph/2); ctx.rotate(0.06); ctx.fillStyle = "rgba(212, 175, 55, 0.45)"; ctx.fillRect(-110, -28, 220, 56); ctx.restore();
+        if (wishSelfieImg) { drawCoverImage(ctx, wishSelfieImg, -pw/2 + 48, -ph/2 + 48, pw - 96, 560, "digicam"); ctx.textAlign = "center"; ctx.fillStyle = "#2b1d17"; ctx.font = 'italic 500 38px "Cormorant Garamond", serif'; wrapTextMulti(ctx, displayMsg, pw - 120, 6).forEach((ln, i) => ctx.fillText(ln, 0, 145 + i * 50)); }
+        else { ctx.fillStyle = "#f2ebe1"; ctx.fillRect(-pw/2 + 48, -ph/2 + 48, pw - 96, 680); ctx.textAlign = "center"; ctx.fillStyle = "#2b1d17"; const fs = 46; ctx.font = `italic 500 ${fs}px "Cormorant Garamond", serif`; const lines = wrapTextMulti(ctx, displayMsg, pw - 180, 7), lh = fs * 1.38; const sy = -170 - (lines.length * lh) / 2 + 40; lines.forEach((ln, i) => ctx.fillText(ln, 0, sy + i * lh)); }
+        ctx.textAlign = "center"; ctx.fillStyle = "#4a0e1c"; ctx.font = '700 36px Cinzel, serif'; ctx.fillText(senderName, 0, ph/2 - 140);
         if (senderNote) { ctx.fillStyle = "#7a685c"; ctx.font = '500 22px "Plus Jakarta Sans", sans-serif'; ctx.fillText(senderNote, 0, ph/2 - 100); }
-        ctx.fillStyle = "#9a7624"; ctx.font = '600 18px "Plus Jakarta Sans", sans-serif'; ctx.fillText("HAYYUN & LILIS · 27.12.2026", 0, ph/2 - 52);
-        ctx.restore();
-      }
-
-      // ---- 7. BOTANICAL SAGE ----
-      else if (wishTheme === "botanical") {
-        const g = ctx.createLinearGradient(0, 0, W, H);
-        g.addColorStop(0, "#4e6355"); g.addColorStop(1, "#2a382f");
-        ctx.fillStyle = g; ctx.fillRect(0, 0, W, H);
+        ctx.fillStyle = "#9a7624"; ctx.font = '600 18px "Plus Jakarta Sans", sans-serif'; ctx.fillText("HAYYUN & LILIS · 27.12.2026", 0, ph/2 - 52); ctx.restore();
+      } else if (wishTheme === "botanical") {
+        const g = ctx.createLinearGradient(0, 0, W, H); g.addColorStop(0, "#4e6355"); g.addColorStop(1, "#2a382f"); ctx.fillStyle = g; ctx.fillRect(0, 0, W, H);
         ctx.strokeStyle = "rgba(236,231,220,0.45)"; ctx.lineWidth = 3; ctx.strokeRect(46, 46, W - 92, H - 92);
-
-        drawLeaf(98, 175, -0.5, 1.05, "rgba(236,231,220,0.22)");
-        drawLeaf(135, 130, 0.35, 0.85, "rgba(236,231,220,0.16)");
-        drawLeaf(W - 100, H - 150, 2.55, 1.1, "rgba(236,231,220,0.22)");
-        drawLeaf(W - 145, H - 110, -2.8, 0.85, "rgba(236,231,220,0.16)");
-
-        ctx.textAlign = "center";
-        ctx.fillStyle = "#dfd6c5"; ctx.font = '600 20px "Plus Jakarta Sans", sans-serif';
-        ctx.fillText("✿   DOA & HARAPAN   ✿", W/2, 134);
-
+        drawLeaf(98, 175, -0.5, 1.05, "rgba(236,231,220,0.22)"); drawLeaf(135, 130, 0.35, 0.85, "rgba(236,231,220,0.16)");
+        drawLeaf(W - 100, H - 150, 2.55, 1.1, "rgba(236,231,220,0.22)"); drawLeaf(W - 145, H - 110, -2.8, 0.85, "rgba(236,231,220,0.16)");
+        ctx.textAlign = "center"; ctx.fillStyle = "#dfd6c5"; ctx.font = '600 20px "Plus Jakarta Sans", sans-serif'; ctx.fillText("✿   DOA & HARAPAN   ✿", W/2, 134);
         let yCursor = 185;
-        if (wishSelfieImg) {
-          const sz = 266, cx = W/2, cy = yCursor + sz/2;
-          ctx.save(); ctx.beginPath(); ctx.arc(cx, cy, sz/2, 0, Math.PI*2); ctx.clip();
-          drawCoverImage(ctx, wishSelfieImg, cx - sz/2, cy - sz/2, sz, sz, "none"); ctx.restore();
-          ctx.strokeStyle = "#ece7dc"; ctx.lineWidth = 4; ctx.beginPath(); ctx.arc(cx, cy, sz/2 + 8, 0, Math.PI*2); ctx.stroke();
-          yCursor += sz + 88;
-        } else {
-          ctx.fillStyle = "rgba(236,231,220,0.24)"; ctx.font = 'italic 700 175px "Playfair Display", serif';
-          ctx.fillText("“", W/2, 355); yCursor = 405;
-        }
-        ctx.fillStyle = "#faf8f3";
-        const fs = wishSelfieImg ? 42 : (displayMsg.length > 140 ? 44 : 52);
-        ctx.font = `italic 500 ${fs}px "Cormorant Garamond", serif`;
-        const lines = wrapTextMulti(ctx, displayMsg, W - 210, 7), lh = fs * 1.38;
-        const startY = wishSelfieImg ? yCursor + 12 : Math.max(yCursor, H/2 - (lines.length * lh)/2 + 15);
+        if (wishSelfieImg) { const sz = 266, cx = W/2, cy = yCursor + sz/2; ctx.save(); ctx.beginPath(); ctx.arc(cx, cy, sz/2, 0, Math.PI*2); ctx.clip(); drawCoverImage(ctx, wishSelfieImg, cx - sz/2, cy - sz/2, sz, sz, "none"); ctx.restore(); ctx.strokeStyle = "#ece7dc"; ctx.lineWidth = 4; ctx.beginPath(); ctx.arc(cx, cy, sz/2 + 8, 0, Math.PI*2); ctx.stroke(); yCursor += sz + 88; }
+        else { ctx.fillStyle = "rgba(236,231,220,0.24)"; ctx.font = 'italic 700 175px "Playfair Display", serif'; ctx.fillText("“", W/2, 355); yCursor = 405; }
+        ctx.fillStyle = "#faf8f3"; const fs = wishSelfieImg ? 42 : (displayMsg.length > 140 ? 44 : 52); ctx.font = `italic 500 ${fs}px "Cormorant Garamond", serif`;
+        const lines = wrapTextMulti(ctx, displayMsg, W - 210, 7), lh = fs * 1.38; const startY = wishSelfieImg ? yCursor + 12 : Math.max(yCursor, H/2 - (lines.length * lh)/2 + 15);
         lines.forEach((ln, i) => ctx.fillText(ln, W/2, startY + i * lh));
-
         ctx.fillStyle = "#f4efe5"; ctx.font = '700 38px Cinzel, serif'; ctx.fillText(senderName, W/2, H - 255);
         if (senderNote) { ctx.fillStyle = "rgba(250,248,243,0.75)"; ctx.font = '500 23px "Plus Jakarta Sans", sans-serif'; ctx.fillText(senderNote, W/2, H - 212); }
         ctx.fillStyle = "#dfd6c5"; ctx.font = '600 22px Cinzel, serif'; ctx.fillText("Hayyun & Lilis  ·  27 · 12 · 2026", W/2, H - 108);
       }
 
       wishFinalDataUrl = canvas.toDataURL("image/jpeg", 0.90);
-      canvas.toBlob(blob => {
-        if (blob) wishFinalFile = new File([blob], `Ucapan-Hayyun-Lilis_${senderName.replace(/[^a-zA-Z0-9]/g, "-")}.jpg`, { type: "image/jpeg" });
-      }, "image/jpeg", 0.90);
+      canvas.toBlob(blob => { if (blob) wishFinalFile = new File([blob], `Ucapan-Hayyun-Lilis_${senderName.replace(/[^a-zA-Z0-9]/g, "-")}.jpg`, { type: "image/jpeg" }); }, "image/jpeg", 0.90);
     }
 
-    function setWishBusy(busy) {
-      wishBusy = busy;
-      ["wishBackBtn", "wishSaveBtn", "wishDownloadBtn", "wishToGalleryBtn", "wishName", "wishNote", "wishText", "wishRemovePhotoBtn"].forEach(id => {
-        const el = document.getElementById(id); if (el) el.disabled = busy;
-      });
-      document.querySelectorAll("#wishThemeRow .chip").forEach(c => c.disabled = busy);
-    }
+    function setWishBusy(busy) { wishBusy = busy; ["wishBackBtn", "wishSaveBtn", "wishDownloadBtn", "wishToGalleryBtn", "wishName", "wishNote", "wishText", "wishRemovePhotoBtn"].forEach(id => { const el = document.getElementById(id); if (el) el.disabled = busy; }); document.querySelectorAll("#wishThemeRow .chip").forEach(c => c.disabled = busy); }
     async function uploadWishIfNeeded() {
       const msg = document.getElementById("wishText").value.trim();
       if (!msg) { showToast("Tulis pesan & doa terlebih dahulu ya", "error"); return false; }
-      if (wishUploaded) return true;
-      setWishBusy(true);
+      if (wishUploaded) return true; setWishBusy(true);
       if (!(await verifyBeforeUpload())) { setWishBusy(false); return false; }
       const sName = document.getElementById("wishName").value.trim() || guestName || "Tamu";
       const progWrap = document.getElementById("wishProgressWrap"), progBar = document.getElementById("wishProgressBar"), statusEl = document.getElementById("wishStatus");
       progWrap.style.display = "block"; progBar.classList.remove("done"); statusEl.textContent = "Mengirim kartu ucapan ke galeri...";
       try {
         const r = await fetch(SCRIPT_URL, { method: "POST", body: JSON.stringify({ name: `${sName} (Ucapan)`, mimeType: "image/jpeg", image: wishFinalDataUrl }) });
-        await r.json();
-        wishUploaded = true; progBar.classList.add("done"); statusEl.textContent = "Tersimpan! Terima kasih atas doa baiknya.";
+        await r.json(); wishUploaded = true; progBar.classList.add("done"); statusEl.textContent = "Tersimpan! Terima kasih atas doa baiknya.";
         document.getElementById("wishSaveBtn").textContent = "Bagikan ke Sosmed ↗";
         document.getElementById("wishToGalleryBtn").style.display = "inline-block";
-        showToast("Kartu ucapan tersimpan di galeri!", "success");
-        loadGallery(false);
-        return true;
-      } catch (e) {
-        wishUploaded = false; progWrap.style.display = "none"; statusEl.textContent = "Gagal mengirim, coba tekan lagi.";
-        showToast("Gagal mengirim, coba lagi", "error");
-        return false;
-      } finally { setWishBusy(false); }
+        showToast("Kartu ucapan tersimpan di galeri!", "success"); loadGallery(false); return true;
+      } catch (e) { wishUploaded = false; progWrap.style.display = "none"; statusEl.textContent = "Gagal mengirim, coba tekan lagi."; showToast("Gagal mengirim, coba lagi", "error"); return false; }
+      finally { setWishBusy(false); }
     }
     function handleWishPrimaryAction() {
       if (wishBusy) return;
       if (!wishUploaded) uploadWishIfNeeded();
-      else if (wishFinalFile && navigator.canShare && navigator.canShare({ files: [wishFinalFile] })) {
-        navigator.share({ files: [wishFinalFile], title: "Ucapan untuk Hayyun & Lilis" }).catch(() => {});
-      } else {
-        triggerDownload(wishFinalDataUrl, "Ucapan-Hayyun-Lilis.jpg");
-        showToast("Kartu disimpan ke HP!", "success");
-      }
+      else if (wishFinalFile && navigator.canShare && navigator.canShare({ files: [wishFinalFile] })) navigator.share({ files: [wishFinalFile], title: "Ucapan untuk Hayyun & Lilis" }).catch(() => {});
+      else { triggerDownload(wishFinalDataUrl, "Ucapan-Hayyun-Lilis.jpg"); showToast("Kartu disimpan ke HP!", "success"); }
     }
-    async function wishDownloadOnly() {
-      if (wishBusy) return;
-      if (!document.getElementById("wishText").value.trim()) { showToast("Tulis pesan & doa dulu ya", "error"); return; }
-      await uploadWishIfNeeded();
-      triggerDownload(wishFinalDataUrl, "Ucapan-Hayyun-Lilis.jpg");
-      showToast("Kartu diunduh ke HP!", "success");
-    }
-    function goToGalleryFromWish() {
-      if (wishBusy) return;
-      document.getElementById("wishScreen").style.display = "none";
-      document.getElementById("coverScreen").style.display = "none";
-      setGalleryFilter('ucapan');
-      currentView = "free";
-      history.replaceState({ view: "free" }, "");
-      loadGallery(true);
-      setTimeout(() => document.getElementById("gallerySection").scrollIntoView({ behavior: "smooth", block: "start" }), 100);
-    }
+    async function wishDownloadOnly() { if (wishBusy) return; if (!document.getElementById("wishText").value.trim()) { showToast("Tulis pesan & doa dulu ya", "error"); return; } await uploadWishIfNeeded(); triggerDownload(wishFinalDataUrl, "Ucapan-Hayyun-Lilis.jpg"); showToast("Kartu diunduh ke HP!", "success"); }
+    function goToGalleryFromWish() { if (wishBusy) return; document.getElementById("wishScreen").style.display = "none"; document.getElementById("coverScreen").style.display = "none"; setGalleryFilter('ucapan'); currentView = "free"; history.replaceState({ view: "free" }, ""); loadGallery(true); setTimeout(() => document.getElementById("gallerySection").scrollIntoView({ behavior: "smooth", block: "start" }), 100); }
 
-    /* ======= PHOTOBOX ======= */
-    async function enterPhotoboxMode() {
-      getGuestNameFromCover(); document.getElementById("coverScreen").style.display = "none"; document.getElementById("missionScreen").style.display = "none"; document.getElementById("wishScreen").style.display = "none";
-      document.getElementById("photoboxScreen").style.display = "flex"; pbShots = [null, null, null, null]; pbFinalDataUrl = ""; pbFinalFile = null;
-      resetPbUploadState(); updatePbUIState(); pushView("photobox"); await renderPbComposite();
-    }
-    function goToGalleryFromPhotobox() {
-      if (pbBusy) return; document.getElementById("photoboxScreen").style.display = "none"; document.getElementById("coverScreen").style.display = "none";
-      setGalleryFilter('all'); currentView = "free"; history.replaceState({ view: "free" }, ""); loadGallery(true);
-      setTimeout(() => document.getElementById("gallerySection").scrollIntoView({ behavior: "smooth", block: "start" }), 100);
-    }
-    function updatePbUIState() {
-      const need = getPbTargetCount(), filled = getPbFilledCount(), ready = filled >= need;
-      document.getElementById("pbBadge").textContent = ready ? `Selesai · ${need} Foto` : `${filled} / ${need} Foto`;
-      document.getElementById("pbPreviewControls").style.display = ready ? "none" : "grid";
-      document.getElementById("pbResultControls").style.display = ready ? "block" : "none";
-      updatePbCamThumbs();
-    }
-    function updatePbCamThumbs(activeIdx = -1) {
-      const need = getPbTargetCount(), filled = getPbFilledCount();
-      document.getElementById("pbCamBadge").textContent = activeIdx >= 0 ? `Foto ${activeIdx + 1} · (${filled}/${need})` : `${filled} / ${need} Foto`;
-      let html = "";
-      for (let i = 0; i < need; i++) html += pbShots[i] ? `<img class="pb-thumb ${i === activeIdx ? 'pb-thumb-active' : ''}" src="${pbShots[i]}">` : `<div class="pb-thumb-empty ${i === activeIdx ? 'pb-thumb-active' : ''}">${i + 1}</div>`;
-      document.getElementById("pbSlotThumbs").innerHTML = html;
-    }
-
-    function getCanvasCoords(cx, cy) { const r = pbCanvas.getBoundingClientRect(); return { x: (cx - r.left) * (pbCanvas.width / r.width), y: (cy - r.top) * (pbCanvas.height / r.height) }; }
-    function computeDropTarget(x, y, fromIdx) {
-      const hitIdx = pbCurrentSlots.findIndex(s => x >= s.x && x <= s.x + s.w && y >= s.y && y <= s.y + s.h);
-      if (hitIdx === -1 || hitIdx === fromIdx) return null;
-      const s = pbCurrentSlots[hitIdx], isStrip = (pbLayout === "strip3" || pbLayout === "strip4");
-      if (isStrip) {
-        const relY = (y - s.y) / s.h;
-        if (relY < 0.2) return { mode: "insert", idx: hitIdx, line: { x1: s.x, y1: s.y - 14, x2: s.x + s.w, y2: s.y - 14 } };
-        if (relY > 0.8) return { mode: "insert", idx: hitIdx + 1, line: { x1: s.x, y1: s.y + s.h + 14, x2: s.x + s.w, y2: s.y + s.h + 14 } };
-        return { mode: "swap", idx: hitIdx };
-      } else {
-        const relX = (x - s.x) / s.w;
-        if (relX < 0.2) return { mode: "insert", idx: hitIdx, line: { x1: s.x - 14, y1: s.y, x2: s.x - 14, y2: s.y + s.h } };
-        if (relX > 0.8) return { mode: "insert", idx: hitIdx + 1, line: { x1: s.x + s.w + 14, y1: s.y, x2: s.x + s.w + 14, y2: s.y + s.h } };
-        return { mode: "swap", idx: hitIdx };
-      }
-    }
-    pbCanvas.addEventListener("pointerdown", (e) => {
-      if (pbRunning || pbBusy || !pbCurrentSlots.length) return;
-      const { x, y } = getCanvasCoords(e.clientX, e.clientY);
-      const hitIdx = pbCurrentSlots.findIndex(s => x >= s.x && x <= s.x + s.w && y >= s.y && y <= s.y + s.h);
-      if (hitIdx === -1) return;
-      dragState.startX = e.clientX; dragState.startY = e.clientY; dragState.fromIdx = hitIdx; dragState.moved = false; dragState.dropTarget = null;
-      if (pbShots[hitIdx]) {
-        pbCanvas.setPointerCapture(e.pointerId);
-        dragState.timer = setTimeout(() => {
-          dragState.active = true; if (navigator.vibrate) navigator.vibrate(35);
-          dragGhost.src = pbShots[hitIdx]; dragGhost.style.left = `${e.clientX}px`; dragGhost.style.top = `${e.clientY}px`; dragGhost.style.display = "block";
-          renderPbComposite();
-        }, 250);
-      }
-    });
-    pbCanvas.addEventListener("pointermove", (e) => {
-      if (dragState.fromIdx === -1) return;
-      const dist = Math.hypot(e.clientX - dragState.startX, e.clientY - dragState.startY);
-      if (dist > 10) dragState.moved = true;
-      if (!dragState.active) { if (dist > 14 && dragState.timer) { clearTimeout(dragState.timer); dragState.timer = null; } return; }
-      dragGhost.style.left = `${e.clientX}px`; dragGhost.style.top = `${e.clientY}px`;
-      const { x, y } = getCanvasCoords(e.clientX, e.clientY);
-      const t = computeDropTarget(x, y, dragState.fromIdx);
-      const pk = dragState.dropTarget ? `${dragState.dropTarget.mode}_${dragState.dropTarget.idx}` : "";
-      const nk = t ? `${t.mode}_${t.idx}` : "";
-      if (pk !== nk) { dragState.dropTarget = t; renderPbComposite(); }
-    });
-    async function finishPointer() {
-      if (dragState.timer) { clearTimeout(dragState.timer); dragState.timer = null; }
-      const fromIdx = dragState.fromIdx, wasActive = dragState.active, target = dragState.dropTarget, moved = dragState.moved;
-      dragState.active = false; dragState.fromIdx = -1; dragState.dropTarget = null; dragGhost.style.display = "none";
-      if (fromIdx === -1) return;
-      if (wasActive && target) {
-        if (target.mode === "swap") { const tmp = pbShots[fromIdx]; pbShots[fromIdx] = pbShots[target.idx]; pbShots[target.idx] = tmp; showToast("Posisi foto ditukar!", "success"); }
-        else if (target.mode === "insert") { const need = getPbTargetCount(), arr = pbShots.slice(0, need), [item] = arr.splice(fromIdx, 1); arr.splice(target.idx > fromIdx ? target.idx - 1 : target.idx, 0, item); for (let i = 0; i < need; i++) pbShots[i] = arr[i]; showToast("Posisi foto digeser!", "success"); }
-        resetPbUploadState(); updatePbUIState(); await renderPbComposite();
-      } else if (wasActive) await renderPbComposite();
-      else if (!moved) { if (pbShots[fromIdx]) openPbSlotModal(fromIdx); else openPbFullscreenCamera(fromIdx, false); }
-    }
-    pbCanvas.addEventListener("pointerup", finishPointer);
-    pbCanvas.addEventListener("pointercancel", finishPointer);
-
-    function openPbSlotModal(idx) { pbActiveSlot = idx; document.getElementById("pbSlotTitle").textContent = `Foto 0${idx + 1}`; document.getElementById("pbSlotPreviewImg").src = pbShots[idx]; document.getElementById("pbSlotModal").style.display = "flex"; }
-    function closePbSlotModal() { document.getElementById("pbSlotModal").style.display = "none"; pbActiveSlot = -1; }
-    async function pbRetakeSelectedSlot() { const idx = pbActiveSlot; if (idx < 0) return; closePbSlotModal(); resetPbUploadState(); await openPbFullscreenCamera(idx, true); }
-    async function pbDeleteSelectedSlot() { const idx = pbActiveSlot; if (idx < 0) return; pbShots[idx] = null; pbFinalDataUrl = ""; resetPbUploadState(); closePbSlotModal(); updatePbUIState(); await renderPbComposite(); }
-    document.getElementById("pbSingleGalleryInput").addEventListener("change", async function(e) { const file = e.target.files[0]; if (!file || pbActiveSlot < 0) return; pbShots[pbActiveSlot] = await readAndCapGalleryFile(file); e.target.value = ""; resetPbUploadState(); closePbSlotModal(); updatePbUIState(); await renderPbComposite(); });
-    function switchPbTab(tab) {
-      if (pbBusy) return;
-      document.getElementById("pbTabTheme").classList.toggle("active", tab === "theme");
-      document.getElementById("pbTabLayout").classList.toggle("active", tab === "layout");
-      document.getElementById("pbTabFilter").classList.toggle("active", tab === "filter");
-      document.getElementById("pbThemeRow").style.display = tab === "theme" ? "flex" : "none";
-      document.getElementById("pbLayoutRow").style.display = tab === "layout" ? "flex" : "none";
-      document.getElementById("pbFilterRow").style.display = tab === "filter" ? "flex" : "none";
-    }
-    async function setPbTheme(theme) {
-      if (pbBusy) return; pbTheme = theme;
-      if (theme === "newspaper") { pbFilter = "mono400"; document.querySelectorAll("#pbFilterRow .chip").forEach(c => c.classList.toggle("active", c.dataset.pbfilter === "mono400")); }
-      resetPbUploadState(); document.querySelectorAll("#pbThemeRow .chip").forEach(c => c.classList.toggle("active", c.dataset.pbtheme === theme)); await renderPbComposite();
-    }
-    async function setPbLayout(layout) { if (pbRunning || pbBusy) return; pbLayout = layout; resetPbUploadState(); document.querySelectorAll("#pbLayoutRow .chip").forEach(c => c.classList.toggle("active", c.dataset.pblayout === layout)); updatePbUIState(); await renderPbComposite(); }
-    async function setPbFilter(filter) { if (pbBusy) return; pbFilter = filter; resetPbUploadState(); document.querySelectorAll("#pbFilterRow .chip").forEach(c => c.classList.toggle("active", c.dataset.pbfilter === filter)); await renderPbComposite(); }
-
-    function buildPbTargetQueue(startSlotIdx = -1, singleOnly = false) {
-      const need = getPbTargetCount(); if (singleOnly && startSlotIdx >= 0 && startSlotIdx < need) return [startSlotIdx];
-      const q = []; if (startSlotIdx >= 0 && startSlotIdx < need && !pbShots[startSlotIdx]) q.push(startSlotIdx);
-      for (let i = 0; i < need; i++) if (!pbShots[i] && !q.includes(i)) q.push(i); return q;
-    }
-    async function openPbFullscreenCamera(startSlotIdx = -1, singleOnly = false) {
-      if (pbBusy) return; unlockAudio(); pbTargetQueue = buildPbTargetQueue(startSlotIdx, singleOnly); if (!pbTargetQueue.length) return;
-      document.getElementById("pbCamModal").style.display = "flex"; updatePbCamThumbs(pbTargetQueue[0]); pushView("pbCam"); await startPbCamera();
-    }
-    function closePbFullscreenCamera() { if (pbRunning) return; stopPbCamera(); document.getElementById("pbCamModal").style.display = "none"; if (currentView === "pbCam") history.back(); updatePbUIState(); renderPbComposite(); }
-    async function startPbCamera() {
-      stopPbCamera(); pbImageCapture = null;
-      try {
-        pbStream = await navigator.mediaDevices.getUserMedia({ video: { facingMode: pbFacing, width: { ideal: 3840 }, height: { ideal: 2160 } }, audio: false });
-        const track = pbStream.getVideoTracks()[0]; if ("ImageCapture" in window && track) try { pbImageCapture = new ImageCapture(track); } catch (e) {}
-        const v = document.getElementById("pbVideo"); v.srcObject = pbStream; v.style.filter = FILTERS[pbFilter] || "none"; v.style.transform = pbFacing === "user" ? "scaleX(-1)" : "none";
-      } catch (e) { showToast("Izinkan akses kamera di browser ya", "error"); closePbFullscreenCamera(); }
-    }
-    function stopPbCamera() { if (pbStream) { pbStream.getTracks().forEach(t => t.stop()); pbStream = null; } pbImageCapture = null; }
-    async function pbSwitchCamera() { pbFacing = pbFacing === "user" ? "environment" : "user"; await startPbCamera(); }
-    async function captureSinglePbShot() {
-      playShutterSound(); const video = document.getElementById("pbVideo"), flash = document.getElementById("pbFlash");
-      flash.style.opacity = "0.85"; setTimeout(() => { flash.style.opacity = "0"; }, 110);
-      let dataUrl = "";
-      if (pbImageCapture) { try { const blob = await pbImageCapture.takePhoto(); dataUrl = await new Promise((res) => { const r = new FileReader(); r.onload = () => res(r.result); r.readAsDataURL(blob); }); } catch (e) { dataUrl = ""; } }
-      if (!dataUrl && video.videoWidth) { const c = document.createElement("canvas"); c.width = video.videoWidth; c.height = video.videoHeight; const ctx = c.getContext("2d"); if (pbFacing === "user") { ctx.translate(c.width, 0); ctx.scale(-1, 1); } ctx.drawImage(video, 0, 0); dataUrl = c.toDataURL("image/jpeg", 0.94); }
-      return dataUrl;
-    }
-    async function startPbAutoBurst() {
-      if (pbRunning || !pbStream || !pbTargetQueue.length) return;
-      unlockAudio(); pbRunning = true; document.getElementById("pbBurstTriggerBtn").disabled = true; const cd = document.getElementById("pbCountdown");
-      for (let i = 0; i < pbTargetQueue.length; i++) {
-        const slotIdx = pbTargetQueue[i]; updatePbCamThumbs(slotIdx); cd.style.display = "flex";
-        for (let t = 3; t >= 1; t--) { cd.textContent = t; playBeep(t === 1); await new Promise(r => setTimeout(r, 780)); }
-        cd.style.display = "none"; const shot = await captureSinglePbShot();
-        if (shot) { pbShots[slotIdx] = shot; updatePbCamThumbs(pbTargetQueue[i + 1] ?? -1); }
-        if (i < pbTargetQueue.length - 1) await new Promise(r => setTimeout(r, 420));
-      }
-      pbRunning = false; document.getElementById("pbBurstTriggerBtn").disabled = false;
-      stopPbCamera(); document.getElementById("pbCamModal").style.display = "none"; if (currentView === "pbCam") history.back();
-      resetPbUploadState(); updatePbUIState(); await renderPbComposite();
-    }
-    async function pbRetake() {
-      if (pbBusy) return;
-      const filled = getPbFilledCount();
-      if (filled > 0 && !confirm("Hapus semua foto & ulang dari awal?")) return;
-      const need = getPbTargetCount(); for (let i = 0; i < need; i++) pbShots[i] = null; pbFinalDataUrl = "";
-      resetPbUploadState(); updatePbUIState(); await renderPbComposite();
-    }
-    document.getElementById("pbGalleryInput").addEventListener("change", async function(e) {
-      if (pbBusy) return; const files = Array.from(e.target.files); if (!files.length) return;
-      const need = getPbTargetCount(); let fIdx = 0;
-      for (let i = 0; i < need && fIdx < files.length; i++) if (!pbShots[i]) pbShots[i] = await readAndCapGalleryFile(files[fIdx++]);
-      if (fIdx === 0) for (let i = 0; i < need && i < files.length; i++) pbShots[i] = await readAndCapGalleryFile(files[i]);
-      e.target.value = ""; resetPbUploadState(); updatePbUIState(); await renderPbComposite();
-    });
-
-    function drawCoverImage(ctx, img, dx, dy, dw, dh, filterKey) {
-      const iw = img.naturalWidth || img.width, ih = img.naturalHeight || img.height, tr = dw / dh, ir = iw / ih; let sx = 0, sy = 0, sw = iw, sh = ih;
-      if (ir > tr) { sw = ih * tr; sx = (iw - sw) / 2; } else { sh = iw / tr; sy = (ih - sh) / 2; }
-      ctx.save(); ctx.filter = FILTERS[filterKey] || "none"; ctx.drawImage(img, sx, sy, sw, sh, dx, dy, dw, dh); ctx.restore();
-    }
-    function roundRectPath(ctx, x, y, w, h, r) {
-      ctx.beginPath(); ctx.moveTo(x + r, y); ctx.lineTo(x + w - r, y); ctx.quadraticCurveTo(x + w, y, x + w, y + r);
-      ctx.lineTo(x + w, y + h - r); ctx.quadraticCurveTo(x + w, y + h, x + w - r, y + h); ctx.lineTo(x + r, y + h);
-      ctx.quadraticCurveTo(x, y + h, x, y + h - r); ctx.lineTo(x, y + r); ctx.quadraticCurveTo(x, y, x + r, y); ctx.closePath();
-    }
-
-    async function renderPbComposite() {
-      const need = getPbTargetCount();
-      const loadedImgs = await Promise.all(Array.from({ length: need }, (_, i) => pbShots[i] ? loadImage(pbShots[i]) : Promise.resolve(null)));
-      const SLOT_W = 900, SLOT_H = 1200, GAP = 40, PAD_X = pbTheme === "retro" ? 116 : 72;
-      const PAD_TOP = pbTheme === "newspaper" ? 235 : (pbTheme === "receipt" ? 200 : (pbTheme === "kawaii" ? 145 : 150));
-      const PAD_BOT = pbTheme === "receipt" ? 370 : (pbTheme === "burgundy" ? 250 : 220);
-      let cw = 0, ch = 0, slots = [];
-      if (pbLayout === "strip3") { cw = SLOT_W + PAD_X * 2; ch = PAD_TOP + SLOT_H * 3 + GAP * 2 + PAD_BOT; for (let i = 0; i < 3; i++) slots.push({ x: PAD_X, y: PAD_TOP + i * (SLOT_H + GAP), w: SLOT_W, h: SLOT_H }); }
-      else if (pbLayout === "strip4") { cw = SLOT_W + PAD_X * 2; ch = PAD_TOP + SLOT_H * 4 + GAP * 3 + PAD_BOT; for (let i = 0; i < 4; i++) slots.push({ x: PAD_X, y: PAD_TOP + i * (SLOT_H + GAP), w: SLOT_W, h: SLOT_H }); }
-      else if (pbLayout === "grid2x2") { const gw = 900, gh = 900; cw = gw * 2 + GAP + PAD_X * 2; ch = PAD_TOP + gh * 2 + GAP + PAD_BOT; slots = [{ x: PAD_X, y: PAD_TOP, w: gw, h: gh }, { x: PAD_X + gw + GAP, y: PAD_TOP, w: gw, h: gh }, { x: PAD_X, y: PAD_TOP + gh + GAP, w: gw, h: gh }, { x: PAD_X + gw + GAP, y: PAD_TOP + gh + GAP, w: gw, h: gh }]; }
-      else { const topW = 1320, topH = 920, botW = (topW - GAP) / 2, botH = 820; cw = topW + PAD_X * 2; ch = PAD_TOP + topH + GAP + botH + PAD_BOT; slots = [{ x: PAD_X, y: PAD_TOP, w: topW, h: topH }, { x: PAD_X, y: PAD_TOP + topH + GAP, w: botW, h: botH }, { x: PAD_X + botW + GAP, y: PAD_TOP + topH + GAP, w: botW, h: botH }]; }
-
-      pbCurrentSlots = slots; pbCanvas.width = cw; pbCanvas.height = ch; const ctx = pbCanvas.getContext("2d");
-      if (pbTheme === "burgundy") {
-        const g = ctx.createLinearGradient(0, 0, cw, ch); g.addColorStop(0, "#4e0f1f"); g.addColorStop(0.5, "#2b0610"); g.addColorStop(1, "#3f0c19"); ctx.fillStyle = g; ctx.fillRect(0, 0, cw, ch);
-        ctx.strokeStyle = "#d4af37"; ctx.lineWidth = 6; ctx.strokeRect(24, 24, cw - 48, ch - 48); ctx.strokeStyle = "rgba(240,215,140,0.55)"; ctx.lineWidth = 2; ctx.strokeRect(38, 38, cw - 76, ch - 76);
-        ctx.fillStyle = "#f0d78c"; ctx.textAlign = "center"; ctx.font = '600 22px "Plus Jakarta Sans", sans-serif'; ctx.fillText("✦   T H E   W E D D I N G   O F   ✦", cw / 2, 92);
-      } else if (pbTheme === "kawaii") {
-        const g = ctx.createLinearGradient(0, 0, 0, ch); g.addColorStop(0, "#fff0f5"); g.addColorStop(0.5, "#fff8fa"); g.addColorStop(1, "#ffe4ec"); ctx.fillStyle = g; ctx.fillRect(0, 0, cw, ch);
-        ctx.strokeStyle = "#f48fb1"; ctx.lineWidth = 8; ctx.setLineDash([20, 14]); roundRectPath(ctx, 22, 22, cw - 44, ch - 44, 34); ctx.stroke(); ctx.setLineDash([]);
-        ctx.fillStyle = "#ec407a"; ctx.textAlign = "center"; ctx.font = '700 32px "Plus Jakarta Sans", sans-serif'; ctx.fillText("♡  ★  ✿  SWEET MEMORIES  ✿  ★  ♡", cw / 2, 92);
-      } else if (pbTheme === "retro") {
-        ctx.fillStyle = "#121212"; ctx.fillRect(0, 0, cw, ch); ctx.fillStyle = "#ececec";
-        for (let y = 60; y < ch - 60; y += 112) { roundRectPath(ctx, 28, y, 48, 64, 8); ctx.fill(); roundRectPath(ctx, cw - 76, y, 48, 64, 8); ctx.fill(); }
-        ctx.fillStyle = "#f4b942"; ctx.textAlign = "center"; ctx.font = '700 26px "Courier Prime", monospace'; ctx.fillText("KODAK GOLD 400  •  WEDDING FILM", cw / 2, 82);
-      } else if (pbTheme === "newspaper") {
-        ctx.fillStyle = "#f2ede2"; ctx.fillRect(0, 0, cw, ch); ctx.strokeStyle = "#1f1d1a"; ctx.lineWidth = 6; ctx.strokeRect(24, 24, cw - 48, ch - 48); ctx.lineWidth = 2; ctx.strokeRect(36, 36, cw - 72, ch - 72);
-        ctx.fillStyle = "#1a1815"; ctx.textAlign = "center"; ctx.font = '700 66px "Playfair Display", serif'; ctx.fillText("The Wedding Times", cw / 2, 118);
-        ctx.fillRect(PAD_X, 144, cw - PAD_X * 2, 4); ctx.font = '700 22px "Plus Jakarta Sans", sans-serif'; ctx.fillText("EDISI SPESIAL  ·  27 DESEMBER 2026  ·  SALASSAE, BULUKUMBA", cw / 2, 182); ctx.fillRect(PAD_X, 200, cw - PAD_X * 2, 2);
-      } else if (pbTheme === "receipt") {
-        ctx.fillStyle = "#1c1c1c"; ctx.fillRect(0, 0, cw, ch); ctx.fillStyle = "#fafafa"; ctx.beginPath(); ctx.moveTo(0, 28);
-        for (let x = 0; x <= cw; x += 36) ctx.lineTo(x + 18, x % 72 === 0 ? 0 : 28); ctx.lineTo(cw, ch - 28);
-        for (let x = cw; x >= 0; x -= 36) ctx.lineTo(x - 18, x % 72 === 0 ? ch : ch - 28); ctx.closePath(); ctx.fill();
-        ctx.fillStyle = "#111"; ctx.textAlign = "center"; ctx.font = '700 44px "Courier Prime", monospace'; ctx.fillText("★ STRUK KENANGAN ★", cw / 2, 98);
-        ctx.font = '400 24px "Courier Prime", monospace'; ctx.fillText("27/12/2026  •  BULUKUMBA, ID", cw / 2, 138); ctx.fillText("================================", cw / 2, 172);
-      }
-
-      slots.forEach((s, idx) => {
-        ctx.save(); if (pbTheme === "kawaii") { roundRectPath(ctx, s.x, s.y, s.w, s.h, 30); ctx.clip(); }
-        if (loadedImgs[idx]) { drawCoverImage(ctx, loadedImgs[idx], s.x, s.y, s.w, s.h, pbFilter); if (dragState.active && dragState.fromIdx === idx) { ctx.fillStyle = "rgba(0,0,0,0.45)"; ctx.fillRect(s.x, s.y, s.w, s.h); } }
-        else {
-          ctx.fillStyle = pbTheme === "kawaii" ? "#ffd6e3" : (pbTheme === "newspaper" ? "#ded8cc" : (pbTheme === "receipt" ? "#efefef" : (pbTheme === "burgundy" ? "#260710" : "#1f1f1f")));
-          ctx.fillRect(s.x, s.y, s.w, s.h); ctx.textAlign = "center"; const cx = s.x + s.w / 2, cy = s.y + s.h / 2;
-          if (pbTheme === "kawaii") { ctx.fillStyle = "#d81b60"; ctx.font = '700 58px "Plus Jakarta Sans", sans-serif'; ctx.fillText(`♡ 0${idx + 1}`, cx, cy - 8); ctx.font = '600 32px "Plus Jakarta Sans", sans-serif'; ctx.fillText("Pose!", cx, cy + 48); }
-          else if (pbTheme === "retro") { ctx.fillStyle = "#f4b942"; ctx.font = '700 44px "Courier Prime", monospace'; ctx.fillText(`FRAME 0${idx + 1}`, cx, cy - 8); ctx.font = '400 28px "Courier Prime", monospace'; ctx.fillText("• SHOOT •", cx, cy + 44); }
-          else if (pbTheme === "newspaper") { ctx.fillStyle = "#3a352f"; ctx.font = 'italic 700 54px "Playfair Display", serif'; ctx.fillText(`No. 0${idx + 1}`, cx, cy - 8); ctx.font = '600 26px "Plus Jakarta Sans", sans-serif'; ctx.fillText("Capture Here", cx, cy + 46); }
-          else if (pbTheme === "receipt") { ctx.fillStyle = "#333"; ctx.font = '700 46px "Courier Prime", monospace'; ctx.fillText(`[ 0${idx + 1} ]`, cx, cy - 8); ctx.font = '400 28px "Courier Prime", monospace'; ctx.fillText("• JEPRET •", cx, cy + 44); }
-          else { ctx.fillStyle = "#f0d78c"; ctx.font = '700 66px Cinzel, serif'; ctx.fillText(`0${idx + 1}`, cx, cy - 10); ctx.font = 'italic 500 32px "Cormorant Garamond", serif'; ctx.fillText("Tap to Snap", cx, cy + 44); }
-        }
-        ctx.restore();
-        if (pbTheme === "burgundy") { ctx.strokeStyle = "#d4af37"; ctx.lineWidth = 4; ctx.strokeRect(s.x, s.y, s.w, s.h); }
-        else if (pbTheme === "kawaii") { ctx.strokeStyle = "#fff"; ctx.lineWidth = 10; roundRectPath(ctx, s.x, s.y, s.w, s.h, 30); ctx.stroke(); }
-        else if (pbTheme === "retro") { ctx.fillStyle = "#f4b942"; ctx.font = '700 28px "Courier Prime", monospace'; ctx.textAlign = "left"; ctx.fillText(`0${idx + 1}A`, s.x + 22, s.y + 46); }
-        else if (pbTheme === "newspaper") { ctx.strokeStyle = "#1a1815"; ctx.lineWidth = 3; ctx.strokeRect(s.x, s.y, s.w, s.h); }
-        if (dragState.active && dragState.dropTarget && dragState.dropTarget.mode === "swap" && dragState.dropTarget.idx === idx) { ctx.save(); ctx.strokeStyle = "#f0d78c"; ctx.lineWidth = 18; ctx.strokeRect(s.x + 9, s.y + 9, s.w - 18, s.h - 18); ctx.restore(); }
-      });
-      if (dragState.active && dragState.dropTarget && dragState.dropTarget.mode === "insert") { const l = dragState.dropTarget.line; ctx.save(); ctx.strokeStyle = "#f0d78c"; ctx.lineWidth = 18; ctx.lineCap = "round"; ctx.beginPath(); ctx.moveTo(l.x1, l.y1); ctx.lineTo(l.x2, l.y2); ctx.stroke(); ctx.restore(); }
-
-      ctx.textAlign = "center";
-      if (pbTheme === "burgundy") { ctx.fillStyle = "#fdf8f2"; ctx.font = '700 68px Cinzel, serif'; ctx.fillText("Hayyun & Lilis", cw / 2, ch - 118); ctx.fillStyle = "#d4af37"; ctx.font = '600 24px "Plus Jakarta Sans", sans-serif'; ctx.fillText(`27 · 12 · 2026   •   Oleh: ${guestName}`, cw / 2, ch - 68); }
-      else if (pbTheme === "kawaii") { ctx.fillStyle = "#c2185b"; ctx.font = '700 58px Cinzel, serif'; ctx.fillText("Hayyun & Lilis ♡", cw / 2, ch - 112); ctx.fillStyle = "#ad1457"; ctx.font = '600 26px "Plus Jakarta Sans", sans-serif'; ctx.fillText(`Forever & Always  ·  27.12.2026`, cw / 2, ch - 60); }
-      else if (pbTheme === "retro") { ctx.fillStyle = "#f4b942"; ctx.font = '700 42px "Courier Prime", monospace'; ctx.fillText("HAYYUN & LILIS  '26", cw / 2, ch - 108); ctx.font = '400 24px "Courier Prime", monospace'; ctx.fillText(`27 DEC 2026  •  CAPTURED BY ${guestName.toUpperCase()}`, cw / 2, ch - 58); }
-      else if (pbTheme === "newspaper") { ctx.fillStyle = "#1a1815"; ctx.font = 'italic 700 46px "Playfair Display", serif'; ctx.fillText("“Resmi Menikah & Bahagia Selamanya”", cw / 2, ch - 112); ctx.font = '600 24px "Plus Jakarta Sans", sans-serif'; ctx.fillText(`Dokumentasi oleh: ${guestName}  |  Hayyun & Lilis`, cw / 2, ch - 60); }
-      else if (pbTheme === "receipt") {
-        ctx.fillStyle = "#111"; ctx.font = '400 26px "Courier Prime", monospace';
-        ctx.fillText("--------------------------------", cw / 2, ch - 295); ctx.fillText("1x Kebahagiaan           GRATIS", cw / 2, ch - 252); ctx.fillText("1x Doa & Restu           GRATIS", cw / 2, ch - 212); ctx.fillText("--------------------------------", cw / 2, ch - 172);
-        ctx.font = '700 32px "Courier Prime", monospace'; ctx.fillText("TOTAL : SELAMANYA", cw / 2, ch - 126);
-        for (let i = 0; i < 42; i++) { const bw = (i % 3 === 0) ? 8 : ((i % 2 === 0) ? 4 : 6); ctx.fillRect(cw / 2 - 210 + i * 10, ch - 96, bw, 42); }
-        ctx.font = '400 20px "Courier Prime", monospace'; ctx.fillText(`HAYYUN & LILIS · ${guestName.toUpperCase()}`, cw / 2, ch - 34);
-      }
-
-      if (!dragState.active && getPbFilledCount() >= need) {
-        pbFinalDataUrl = pbCanvas.toDataURL("image/jpeg", 0.90);
-        pbCanvas.toBlob((blob) => { if (blob) pbFinalFile = new File([blob], `Photobox-Hayyun-Lilis_${pbLayout}_${pbTheme}.jpg`, { type: "image/jpeg" }); }, "image/jpeg", 0.90);
-      } else if (!dragState.active) pbFinalDataUrl = "";
-    }
-
-    async function uploadPbIfNeeded() {
-      const statusEl = document.getElementById("pbStatus"), progWrap = document.getElementById("pbProgressWrap"), progBar = document.getElementById("pbProgressBar");
-      if (pbUploaded) return true; setPbBusy(true);
-      if (!(await verifyBeforeUpload())) { setPbBusy(false); return false; }
-      progWrap.style.display = "block"; progBar.classList.remove("done"); statusEl.textContent = "Menyimpan kolase ke album bersama...";
-      try {
-        const r = await fetch(SCRIPT_URL, { method: "POST", body: JSON.stringify({ name: `${guestName} (Photobox)`, mimeType: "image/jpeg", image: pbFinalDataUrl }) });
-        await r.json(); pbUploaded = true; progBar.classList.add("done"); statusEl.textContent = "Tersimpan di album Hayyun & Lilis!";
-        document.getElementById("pbSaveUploadBtn").textContent = "Bagikan ke Sosmed ↗";
-        document.getElementById("pbToGalleryBtn").style.display = "inline-block";
-        showToast("Tersimpan di Galeri Bersama!", "success"); loadGallery(false); return true;
-      } catch (e) { pbUploaded = false; progWrap.style.display = "none"; statusEl.textContent = "Gagal unggah ke server, coba tekan lagi."; showToast("Gagal mengunggah, coba lagi", "error"); return false; }
-      finally { setPbBusy(false); }
-    }
-    function handlePbPrimaryAction() {
-      if (!pbFinalDataUrl || pbBusy) return;
-      if (!pbUploaded) uploadPbIfNeeded();
-      else if (pbFinalFile && navigator.canShare && navigator.canShare({ files: [pbFinalFile] })) navigator.share({ files: [pbFinalFile], title: "Photobox Hayyun & Lilis" }).catch(() => {});
-      else { triggerDownload(pbFinalDataUrl, `Photobox-Hayyun-Lilis_${pbLayout}_${pbTheme}.jpg`); showToast("Foto berhasil disimpan ke HP!", "success"); }
-    }
-    async function pbDownloadOnly() { if (!pbFinalDataUrl || pbBusy) return; await uploadPbIfNeeded(); triggerDownload(pbFinalDataUrl, `Photobox-Hayyun-Lilis_${pbLayout}_${pbTheme}.jpg`); showToast("Foto berhasil diunduh ke HP!", "success"); }
-
+    /* ======= MISI & OVERLAY ======= */
     function getMissionFilename() { return `Wedding-Hyun-Lis_${currentMission.replace(/[^a-zA-Z0-9\s]/g, "").trim().split(/\s+/).slice(0, 4).join("-") || "Misi"}.jpg`; }
     function setMissionBusy(busy) { missionBusy = busy; ["missionShareBtn", "missionRetakeBtn", "missionDownloadBtn", "missionToGalleryBtn", "missionBackBtn"].forEach(id => document.getElementById(id).disabled = busy); document.querySelectorAll("#missionFilterRow .chip").forEach(c => c.disabled = busy); }
     function handleMissionBackClick() { requestCloseCurrentView(); }
-    function goToGalleryFromMission() { if (missionBusy) return; document.getElementById("missionScreen").style.display = "none"; document.getElementById("coverScreen").style.display = "none"; setGalleryFilter('all'); currentView = "free"; history.replaceState({ view: "free" }, ""); loadGallery(true); setTimeout(() => document.getElementById("gallerySection").scrollIntoView({ behavior: "smooth", block: "start" }), 100); }
+    function goToGalleryFromMission() { if (missionBusy) return; document.getElementById("missionScreen").style.display = "none"; document.getElementById("coverScreen").style.display = "none"; setGalleryFilter('misi'); currentView = "free"; history.replaceState({ view: "free" }, ""); loadGallery(true); setTimeout(() => document.getElementById("gallerySection").scrollIntoView({ behavior: "smooth", block: "start" }), 100); }
     function randomizeMission() { currentMission = MISSIONS[Math.floor(Math.random() * MISSIONS.length)]; const el = document.getElementById("missionCardText"); el.style.animation = "none"; el.offsetHeight; el.style.animation = "textReveal 0.45s ease, softGlowText 3.2s ease-in-out infinite"; el.textContent = `"${currentMission}"`; }
     function getOverlaySVG(frameType, w = 900, h = 1200) {
       if (frameType === "minimal") return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${w} ${h}" width="${w}" height="${h}"><defs><linearGradient id="minGrad" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#000" stop-opacity="0"/><stop offset="100%" stop-color="#1a0409" stop-opacity="0.72"/></linearGradient></defs><rect x="0" y="${h * 0.78}" width="${w}" height="${h * 0.22}" fill="url(#minGrad)"/><line x1="${w * 0.35}" y1="${h - 138}" x2="${w * 0.65}" y2="${h - 138}" stroke="#d4af37" stroke-width="1.5" stroke-opacity="0.8"/><text x="${w/2}" y="${h - 108}" text-anchor="middle" fill="#f0d78c" font-family="Plus Jakarta Sans, sans-serif" font-size="18" letter-spacing="7">THE WEDDING OF</text><text x="${w/2}" y="${h - 60}" text-anchor="middle" fill="#fdf8f2" font-family="Cinzel, serif" font-size="44" font-weight="600" letter-spacing="2">Hayyun &amp; Lilis</text><text x="${w/2}" y="${h - 30}" text-anchor="middle" fill="#d4af37" font-family="Plus Jakarta Sans, sans-serif" font-size="19" letter-spacing="6">27 · 12 · 2026</text></svg>`;
@@ -1596,6 +1303,7 @@
     async function missionDownloadOnly() { if (!missionPreparedDataUrl || missionBusy) return; await uploadMissionIfNeeded(); triggerDownload(missionPreparedDataUrl, getMissionFilename()); showToast("Foto berhasil diunduh ke HP!", "success"); }
     function triggerDownload(dataUrl, filename) { const a = document.createElement("a"); a.href = dataUrl; a.download = filename; a.click(); }
 
+    /* ======= GALERI & LIGHTBOX ======= */
     function setGalleryFilter(cat) {
       galleryFilterKey = cat;
       document.querySelectorAll("#galleryFilterRow .chip").forEach(c => c.classList.toggle("active", c.dataset.gcat === cat));
@@ -1646,26 +1354,6 @@
     document.getElementById("editorStage").addEventListener("touchstart", e => { edTouchStartX = e.changedTouches[0].screenX; }, { passive: true });
     document.getElementById("editorStage").addEventListener("touchend", async e => { const diff = e.changedTouches[0].screenX - edTouchStartX; if (Math.abs(diff) < 55) return; if (diff < 0) await navigateEditor(1); else await navigateEditor(-1); }, { passive: true });
 
-    async function openCamera() { if (photoQueue.length >= MAX_PHOTOS || isMemoryMode) return; unlockAudio(); document.getElementById("cameraModal").style.display = "flex"; updateCamCounter(); updateCamFrameOverlay(); pushView("camera"); await startStream(); }
-    async function startStream() {
-      if (currentStream) currentStream.getTracks().forEach(t => t.stop()); imageCapture = null;
-      try { currentStream = await navigator.mediaDevices.getUserMedia({ video: { facingMode, width: { ideal: 3840 }, height: { ideal: 2160 } }, audio: false }); const t = currentStream.getVideoTracks()[0]; if ("ImageCapture" in window && t) try { imageCapture = new ImageCapture(t); } catch (e) {} const v = document.getElementById("camVideo"); v.srcObject = currentStream; v.style.filter = FILTERS[camFilterKey] || "none"; v.style.transform = facingMode === "user" ? "scaleX(-1)" : "none"; }
-      catch (err) { showToast("Izinkan akses kamera di browser ya", "error"); requestCloseCurrentView(); }
-    }
-    async function switchCamera() { facingMode = facingMode === "environment" ? "user" : "environment"; await startStream(); }
-    function switchCamTab(tab) { document.getElementById("tabFilter").classList.toggle("active", tab === "filter"); document.getElementById("tabFrame").classList.toggle("active", tab === "frame"); document.getElementById("filterRow").style.display = tab === "filter" ? "flex" : "none"; document.getElementById("frameRow").style.display = tab === "frame" ? "flex" : "none"; }
-    function setCamFilter(key, el) { camFilterKey = key; document.getElementById("camVideo").style.filter = FILTERS[key] || "none"; document.querySelectorAll("#filterRow .chip").forEach(c => c.classList.remove("active")); el.classList.add("active"); }
-    function setCamFrame(key, el) { camFrameKey = key; updateCamFrameOverlay(); document.querySelectorAll("#frameRow .chip").forEach(c => c.classList.remove("active")); el.classList.add("active"); }
-    function updateCamFrameOverlay() { const ov = document.getElementById("frameOverlay"); if (camFrameKey === "polaroid") ov.innerHTML = `<div class="live-polaroid"><div class="live-polaroid-text"><div class="lp-sub">THE WEDDING OF</div><div class="lp-name">Hayyun &amp; Lilis</div><div class="lp-date">27 · 12 · 2026</div></div></div>`; else ov.innerHTML = getOverlaySVG(camFrameKey, 900, 1200); }
-    function updateCamCounter() { document.getElementById("camCounter").textContent = `${photoQueue.length} / ${MAX_PHOTOS} Foto`; document.getElementById("camDoneBtn").disabled = photoQueue.length === 0; }
-    async function captureShot() {
-      if (photoQueue.length >= MAX_PHOTOS) return; const v = document.getElementById("camVideo"); if (!v.videoWidth) return;
-      playShutterSound(); const f = document.getElementById("flashEffect"); f.style.opacity = "0.85"; setTimeout(() => { f.style.opacity = "0"; }, 110);
-      let raw = ""; if (imageCapture) { try { const b = await imageCapture.takePhoto(); raw = await new Promise(res => { const r = new FileReader(); r.onload = () => res(r.result); r.readAsDataURL(b); }); } catch (e) { raw = ""; } }
-      if (!raw) { const c = document.createElement("canvas"); c.width = v.videoWidth; c.height = v.videoHeight; const ctx = c.getContext("2d"); if (facingMode === "user") { ctx.translate(c.width, 0); ctx.scale(-1, 1); } ctx.drawImage(v, 0, 0); raw = c.toDataURL("image/jpeg", 0.94); }
-      const out = document.createElement("canvas"); await renderComposite(await loadImage(raw), camFilterKey, camFrameKey, out, 1, "");
-      photoQueue.push({ raw, preview: out.toDataURL("image/jpeg", 0.90), filter: camFilterKey, frame: camFrameKey }); updateCamCounter();
-    }
     document.getElementById("galleryInput").addEventListener("change", async function(e) {
       if (isMemoryMode) return; const files = Array.from(e.target.files); if (!files.length) return; document.getElementById("statusText").textContent = "Menyiapkan foto...";
       for (const file of files) { if (photoQueue.length >= MAX_PHOTOS) break; const raw = await readAndCapGalleryFile(file), out = document.createElement("canvas"); await renderComposite(await loadImage(raw), "none", "none", out, 1, ""); photoQueue.push({ raw, preview: out.toDataURL("image/jpeg", 0.90), filter: "none", frame: "none" }); }

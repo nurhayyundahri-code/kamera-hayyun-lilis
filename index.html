@@ -35,14 +35,14 @@
     .cover-greeting { font-size: 12.5px; line-height: 1.52; color: rgba(253, 248, 242, 0.9); margin-bottom: 12px; text-shadow: 0 2px 10px rgba(0,0,0,0.65); }
     #coverGuestName { width: 100%; padding: 12px 16px; border-radius: var(--squircle); border: 1px solid rgba(212, 175, 55, 0.65); background: rgba(20, 2, 7, 0.55); color: var(--cream); font-size: 14px; text-align: center; margin-bottom: 10px; outline: none; backdrop-filter: blur(6px); }
     #coverGuestName::placeholder { color: rgba(253, 248, 242, 0.62); }
-    .cover-foot { margin-top: 16px; font-size: 10.5px; letter-spacing: 2.2px; color: rgba(253, 248, 242, 0.56); }
+    .cover-foot { margin-top: 14px; font-size: 10.5px; letter-spacing: 2.2px; color: rgba(253, 248, 242, 0.56); }
 
     .btn { display: inline-flex; align-items: center; justify-content: center; gap: 7px; padding: 13px 12px; border-radius: var(--squircle); font-size: 13px; font-weight: 600; border: none; cursor: pointer; transition: transform 0.15s ease, opacity 0.2s; text-decoration: none; letter-spacing: 0.2px; }
     .btn:active { transform: scale(0.97); }
     .btn:disabled { opacity: 0.45; cursor: not-allowed; }
     .btn-gold { background: linear-gradient(135deg, var(--gold), #b88e1f); color: #24050c; box-shadow: 0 6px 20px rgba(0,0,0,0.35); }
     .btn-outline { background: rgba(20, 2, 7, 0.52); color: var(--gold-soft); border: 1px solid rgba(212, 175, 55, 0.65); backdrop-filter: blur(6px); }
-    .btn-full { width: 100%; padding: 13.5px; font-size: 13.5px; }
+    .btn-full { width: 100%; padding: 13px; font-size: 13.5px; }
     .btn-group { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
     .btn-danger { background: rgba(140, 24, 48, 0.65); color: #ffd6de; border: 1px solid rgba(255, 130, 155, 0.45); }
     .icon-circle-btn { width: 38px; height: 38px; border-radius: 14px; background: rgba(20, 2, 7, 0.6); border: 1px solid rgba(212, 175, 55, 0.6); color: var(--gold-soft); display: flex; align-items: center; justify-content: center; cursor: pointer; backdrop-filter: blur(6px); flex-shrink: 0; }
@@ -57,6 +57,27 @@
     #musicBtn.playing svg { animation: spinCenter 6s linear infinite; }
     #scrollTopBtn { position: fixed; bottom: 74px; right: 20px; width: 42px; height: 42px; border-radius: 50%; border: 1px solid rgba(212, 175, 55, 0.65); background: rgba(29, 3, 10, 0.9); color: var(--gold-soft); display: none; align-items: center; justify-content: center; box-shadow: 0 6px 18px rgba(0,0,0,0.5); cursor: pointer; z-index: 119; backdrop-filter: blur(8px); }
     input[type="file"] { display: none; }
+
+    /* Kartu Ucapan & Doa Screen */
+    #wishScreen { display: none; position: fixed; inset: 0; height: 100dvh; z-index: 1560; background: #140207; flex-direction: column; overflow: hidden; }
+    .wish-top { display: flex; justify-content: space-between; align-items: center; padding: 14px 16px 8px; z-index: 10; flex-shrink: 0; border-bottom: 1px solid rgba(212,175,55,0.16); }
+    .wish-scroll { flex: 1; overflow-y: auto; padding: 14px 16px 28px; display: flex; flex-direction: column; gap: 14px; }
+    @media (min-width: 720px), (orientation: landscape) {
+      .wish-scroll { flex-direction: row; align-items: flex-start; max-width: 1040px; margin: 0 auto; width: 100%; gap: 22px; }
+      .wish-preview-box { flex: 0 0 360px; position: sticky; top: 0; }
+      .wish-form-box { flex: 1; }
+    }
+    .wish-preview-box { display: flex; justify-content: center; align-items: center; padding: 4px; background: radial-gradient(circle at center, #2d0711 0%, #140207 75%); border-radius: 16px; }
+    #wishCanvas { width: 100%; max-width: 310px; height: auto; border-radius: 8px; box-shadow: 0 14px 36px rgba(0,0,0,0.72); display: block; }
+    .wish-form-box { display: flex; flex-direction: column; gap: 10px; }
+    .wish-label { font-size: 11px; letter-spacing: 0.8px; text-transform: uppercase; color: var(--gold-soft); font-weight: 600; margin-bottom: -4px; display: flex; justify-content: space-between; }
+    .wish-input, .wish-textarea { width: 100%; padding: 11px 14px; border-radius: 12px; border: 1px solid rgba(212, 175, 55, 0.42); background: rgba(255, 255, 255, 0.06); color: var(--cream); font-family: 'Plus Jakarta Sans', sans-serif; font-size: 13.5px; outline: none; }
+    .wish-input::placeholder, .wish-textarea::placeholder { color: rgba(253, 248, 242, 0.45); }
+    .wish-textarea { resize: none; min-height: 82px; line-height: 1.45; }
+    .wish-selfie-row { display: flex; gap: 8px; align-items: center; }
+    .wish-selfie-row .btn { padding: 10px 12px; font-size: 12px; flex: 1; }
+    #wishProgressWrap { display: none; width: 100%; height: 5px; border-radius: 99px; background: rgba(255, 255, 255, 0.14); overflow: hidden; position: relative; }
+    #wishStatus { text-align: center; font-size: 12px; color: var(--gold-soft); min-height: 15px; }
 
     #photoboxScreen { display: none; position: fixed; inset: 0; height: 100dvh; z-index: 1550; background: #140207; flex-direction: column; justify-content: space-between; overflow: hidden; }
     .pb-top { display: flex; justify-content: space-between; align-items: center; padding: 14px 16px 8px; z-index: 10; flex-shrink: 0; }
@@ -113,7 +134,7 @@
     .mission-bottom-links { display: flex; justify-content: center; align-items: center; gap: 16px; margin-top: 2px; }
     .mission-link-btn { background: none; border: none; color: rgba(253, 248, 242, 0.85); font-size: 12px; text-decoration: underline; cursor: pointer; }
     .mission-link-btn:disabled { opacity: 0.45; cursor: not-allowed; }
-    #missionToGalleryBtn, #pbToGalleryBtn { display: none; color: var(--gold-soft); font-weight: 600; }
+    #missionToGalleryBtn, #pbToGalleryBtn, #wishToGalleryBtn { display: none; color: var(--gold-soft); font-weight: 600; }
 
     /* Container & Galeri Responsif Portrait / Landscape */
     .container { position: relative; z-index: 1; max-width: 680px; margin: 0 auto; padding: 20px 16px 78px; transition: max-width 0.25s ease; }
@@ -157,22 +178,11 @@
     .photo-item { position: relative; break-inside: avoid; margin-bottom: 10px; border-radius: 12px; overflow: hidden; border: 1px solid rgba(212, 175, 55, 0.14); background: rgba(16, 2, 6, 0.45); box-shadow: 0 4px 14px rgba(0, 0, 0, 0.32); cursor: pointer; display: block; }
     @media (min-width: 640px), (orientation: landscape) { .photo-item { margin-bottom: 14px; } }
     .photo-item img { width: 100%; height: auto; display: block; }
-    /* Foto biasa: rapi kotak 1:1 */
     .photo-item.is-regular img { aspect-ratio: 1 / 1; object-fit: cover; }
-    /* Misi (Polaroid): lebar 1 kolom, tinggi ikut rasio asli */
-    .photo-item.is-mission img { height: auto; object-fit: contain; }
-    /* Photobox Strip: pendek (3:4), fit lebar & nempel bawah, gradasi fade out di atas */
+    .photo-item.is-mission img, .photo-item.is-wish img { height: auto; object-fit: contain; }
     .photo-item.is-photobox { aspect-ratio: 3 / 4; background: #140207; }
     .photo-item.is-photobox img { width: 100%; height: 100%; object-fit: cover; object-position: bottom center; }
-    .photo-item.is-photobox::before {
-      content: "";
-      position: absolute;
-      top: 0; left: 0; right: 0;
-      height: 36%;
-      background: linear-gradient(180deg, rgba(20, 2, 7, 0.92) 0%, rgba(20, 2, 7, 0.45) 55%, rgba(20, 2, 7, 0) 100%);
-      pointer-events: none;
-      z-index: 1;
-    }
+    .photo-item.is-photobox::before { content: ""; position: absolute; top: 0; left: 0; right: 0; height: 36%; background: linear-gradient(180deg, rgba(20, 2, 7, 0.92) 0%, rgba(20, 2, 7, 0.45) 55%, rgba(20, 2, 7, 0) 100%); pointer-events: none; z-index: 1; }
     .pb-tag { position: absolute; top: 8px; left: 8px; padding: 3px 8px; border-radius: 99px; background: rgba(20, 2, 7, 0.72); backdrop-filter: blur(6px); border: 1px solid rgba(255, 255, 255, 0.22); color: #f0d78c; font-size: 9.5px; font-weight: 600; letter-spacing: 0.6px; text-transform: uppercase; pointer-events: none; z-index: 2; }
     .dl-btn { position: absolute; bottom: 8px; right: 8px; background: rgba(20, 2, 7, 0.62); color: #f8f4ec; border: 1px solid rgba(255, 255, 255, 0.16); border-radius: 99px; width: 30px; height: 30px; display: flex; align-items: center; justify-content: center; text-decoration: none; z-index: 2; backdrop-filter: blur(6px); }
 
@@ -237,22 +247,26 @@
       <div class="cover-date">27 · 12 · 2026</div>
     </div>
     <div class="cover-bottom">
-      <p class="cover-greeting">Abadikan hari bahagia kami. Coba <strong>Photobox</strong> seru bareng gengmu, jalankan <strong>Misi Rahasia</strong>, atau jelajahi <strong>Galeri Bersama</strong>.</p>
+      <p class="cover-greeting">Abadikan hari bahagia kami lewat <strong>Photobox</strong>, <strong>Misi Rahasia</strong>, atau kirim <strong>Kartu Ucapan &amp; Doa</strong> dari jauh.</p>
       <input type="text" id="coverGuestName" placeholder="Tulis namamu di sini...">
-      <button class="btn btn-gold btn-full" style="margin-bottom:10px;" onclick="enterPhotoboxMode()">
+      <button class="btn btn-gold btn-full" style="margin-bottom:9px;" onclick="enterPhotoboxMode()">
         <svg class="ico-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="3"/><line x1="3" y1="9" x2="21" y2="9"/><line x1="3" y1="15" x2="21" y2="15"/></svg>
         Photobox (Multi-Foto &amp; Frame)
       </button>
-      <div class="btn-group">
+      <div class="btn-group" style="margin-bottom:9px;">
         <button class="btn btn-outline" onclick="enterMissionMode()">
           <svg class="ico-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
           Ikuti Misi
         </button>
-        <button class="btn btn-outline" onclick="enterFreeMode()">
-          <svg class="ico-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="3"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="M21 15l-5-5L5 21"/></svg>
-          Lihat Galeri
+        <button class="btn btn-outline" onclick="enterWishMode()">
+          <svg class="ico-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+          Tulis Doa
         </button>
       </div>
+      <button class="btn btn-outline btn-full" onclick="enterFreeMode()">
+        <svg class="ico-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="3"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="M21 15l-5-5L5 21"/></svg>
+        Lihat Galeri Bersama
+      </button>
       <div class="cover-foot">Dari kamu, untuk kenangan kami</div>
     </div>
   </div>
@@ -269,6 +283,59 @@
       <p class="memory-quote">“Pesta telah usai, namun setiap senyum, tawa, dan doa baik yang kamu abadikan akan selalu hidup di sini.”</p>
       <button class="btn btn-gold btn-full" onclick="openMemoryGallery()">Buka Galeri Kenangan</button>
       <div class="cover-foot" style="margin-top:20px;">Unggahan foto telah ditutup</div>
+    </div>
+  </div>
+
+  <!-- KARTU UCAPAN & DOA SCREEN -->
+  <div id="wishScreen">
+    <div class="wish-top">
+      <button id="wishBackBtn" class="icon-circle-btn" onclick="requestCloseCurrentView()" aria-label="Kembali">
+        <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"/></svg>
+      </button>
+      <div class="cam-badge">Kartu Ucapan &amp; Doa</div>
+      <div style="width:38px;"></div>
+    </div>
+    <div class="wish-scroll">
+      <div class="wish-preview-box">
+        <canvas id="wishCanvas"></canvas>
+      </div>
+      <div class="wish-form-box">
+        <div class="wish-label"><span>Pilih Tema Kartu</span></div>
+        <div id="wishThemeRow" class="chip-scroll">
+          <button class="chip active" data-wtheme="burgundy" onclick="setWishTheme('burgundy')"><span class="chip-swatch" style="background:#3a0a16;border-color:#d4af37;"></span>Burgundy Royal</button>
+          <button class="chip" data-wtheme="ivory" onclick="setWishTheme('ivory')"><span class="chip-swatch" style="background:#f8f4ec;border-color:#4a0e1c;"></span>Ivory Classic</button>
+          <button class="chip" data-wtheme="kajang" onclick="setWishTheme('kajang')"><span class="chip-swatch" style="background:#141416;border-color:#64b5f6;"></span>Kajang Heritage</button>
+          <button class="chip" data-wtheme="midnight" onclick="setWishTheme('midnight')"><span class="chip-swatch" style="background:#0f172a;border-color:#f0d78c;"></span>Midnight Gold</button>
+          <button class="chip" data-wtheme="sage" onclick="setWishTheme('sage')"><span class="chip-swatch" style="background:#3d4f43;border-color:#e9e4d9;"></span>Sage Botanical</button>
+        </div>
+
+        <div class="wish-label"><span>Nama Pengirim</span></div>
+        <input type="text" id="wishName" class="wish-input" placeholder="Tulis namamu..." oninput="onWishInput()">
+
+        <div class="wish-label"><span>Keterangan / Asal (Opsional)</span></div>
+        <input type="text" id="wishNote" class="wish-input" placeholder="Contoh: Teman Kuliah · Makassar" oninput="onWishInput()">
+
+        <div class="wish-label"><span>Pesan &amp; Doa</span><span id="wishCharCount">0 / 220</span></div>
+        <textarea id="wishText" class="wish-textarea" maxlength="220" placeholder="Tulis doa dan harapan terbaikmu untuk Hayyun & Lilis..." oninput="onWishInput()"></textarea>
+
+        <div class="wish-label"><span>Foto Selfie (Opsional)</span></div>
+        <div class="wish-selfie-row">
+          <button type="button" class="btn btn-outline" onclick="document.getElementById('wishCamInput').click()">Kamera</button>
+          <button type="button" class="btn btn-outline" onclick="document.getElementById('wishFileInput').click()">Pilih HP</button>
+          <button type="button" id="wishRemovePhotoBtn" class="btn btn-danger" style="display:none;flex:0 0 auto;padding:10px 12px;" onclick="removeWishPhoto()">Hapus</button>
+        </div>
+        <input type="file" id="wishCamInput" accept="image/*" capture="user">
+        <input type="file" id="wishFileInput" accept="image/*">
+
+        <div id="wishProgressWrap"><div id="wishProgressBar" class="mission-progress-bar"></div></div>
+        <div id="wishStatus"></div>
+
+        <button id="wishSaveBtn" class="btn btn-gold btn-full" onclick="handleWishPrimaryAction()">Kirim ke Galeri Bersama</button>
+        <div class="mission-bottom-links">
+          <button id="wishDownloadBtn" class="mission-link-btn" onclick="wishDownloadOnly()">Simpan ke HP</button>
+          <button id="wishToGalleryBtn" class="mission-link-btn" onclick="goToGalleryFromWish()">Lihat Kartu Ucapan</button>
+        </div>
+      </div>
     </div>
   </div>
 
@@ -464,6 +531,7 @@
       </div>
       <div class="gallery-filter-row" id="galleryFilterRow">
         <button class="chip active" data-gcat="all" onclick="setGalleryFilter('all')">Semua</button>
+        <button class="chip" data-gcat="ucapan" onclick="setGalleryFilter('ucapan')">Kartu Ucapan</button>
         <button class="chip" data-gcat="photobox" onclick="setGalleryFilter('photobox')">Photobox</button>
         <button class="chip" data-gcat="misi" onclick="setGalleryFilter('misi')">Misi</button>
         <button class="chip" data-gcat="foto" onclick="setGalleryFilter('foto')">Foto</button>
@@ -632,7 +700,7 @@
     function getRealNow() { return Date.now() + serverTimeOffset; }
     function activateMemoryMode() {
       isMemoryMode = true;
-      ["coverScreen", "missionScreen", "photoboxScreen", "pbCamModal", "uploadCard", "mainBackBtn"].forEach(id => document.getElementById(id).style.display = "none");
+      ["coverScreen", "missionScreen", "photoboxScreen", "wishScreen", "pbCamModal", "uploadCard", "mainBackBtn"].forEach(id => { const el = document.getElementById(id); if (el) el.style.display = "none"; });
       document.getElementById("activeGuestLabel").textContent = "Album Kenangan · Terima Kasih Telah Hadir";
       document.getElementById("memoryCoverScreen").style.display = "flex";
     }
@@ -670,6 +738,9 @@
     let dragState = { active: false, fromIdx: -1, dropTarget: null, timer: null, startX: 0, startY: 0, moved: false };
     const pbCanvas = document.getElementById("pbPreviewCanvas"), dragGhost = document.getElementById("pbDragGhost");
 
+    /* State Kartu Ucapan & Doa */
+    let wishTheme = "burgundy", wishSelfieImg = null, wishFinalDataUrl = "", wishFinalFile = null, wishUploaded = false, wishBusy = false;
+
     function getPbTargetCount() { return (pbLayout === "strip4" || pbLayout === "grid2x2") ? 4 : 3; }
     function getPbFilledCount() { const need = getPbTargetCount(); let c = 0; for (let i = 0; i < need; i++) if (pbShots[i]) c++; return c; }
     function setPbBusy(busy) {
@@ -685,19 +756,20 @@
     let currentView = "cover";
     history.replaceState({ view: "cover" }, "");
     function pushView(view) { if (currentView !== view) { currentView = view; history.pushState({ view }, ""); } }
-    function requestCloseCurrentView() { if (missionBusy || pbRunning || pbBusy) return; if (currentView !== "cover") history.back(); }
+    function requestCloseCurrentView() { if (missionBusy || pbRunning || pbBusy || wishBusy) return; if (currentView !== "cover") history.back(); }
 
     window.addEventListener("popstate", (e) => {
       const target = (e.state && e.state.view) ? e.state.view : "cover";
-      if (missionBusy || pbRunning || pbBusy) { history.pushState({ view: currentView }, ""); return; }
+      if (missionBusy || pbRunning || pbBusy || wishBusy) { history.pushState({ view: currentView }, ""); return; }
       if (currentView === "pbCam") { stopPbCamera(); document.getElementById("pbCamModal").style.display = "none"; }
       else if (currentView === "photobox") { stopPbCamera(); closePbSlotModal(); document.getElementById("photoboxScreen").style.display = "none"; }
+      else if (currentView === "wish") { document.getElementById("wishScreen").style.display = "none"; }
       else if (currentView === "lightbox") { document.getElementById("lightboxModal").style.display = "none"; lightboxIdx = -1; }
       else if (currentView === "editor") { document.getElementById("editorModal").style.display = "none"; editingIndex = -1; edBaseImg = null; renderQueue(); }
       else if (currentView === "camera") { if (currentStream) { currentStream.getTracks().forEach(t => t.stop()); currentStream = null; } imageCapture = null; document.getElementById("cameraModal").style.display = "none"; renderQueue(); }
       currentView = target;
       if (isMemoryMode) { document.getElementById("coverScreen").style.display = "none"; document.getElementById("missionScreen").style.display = "none"; return; }
-      if (target === "cover") { document.getElementById("coverScreen").style.display = "flex"; document.getElementById("missionScreen").style.display = "none"; }
+      if (target === "cover") { document.getElementById("coverScreen").style.display = "flex"; document.getElementById("missionScreen").style.display = "none"; document.getElementById("wishScreen").style.display = "none"; }
       else if (target === "mission") { document.getElementById("coverScreen").style.display = "none"; document.getElementById("missionScreen").style.display = "flex"; document.getElementById("missionPromptBox").style.display = "flex"; document.getElementById("missionPreviewBox").style.display = "none"; }
       else if (target === "missionPreview") { document.getElementById("coverScreen").style.display = "none"; document.getElementById("missionScreen").style.display = "flex"; document.getElementById("missionPromptBox").style.display = "none"; document.getElementById("missionPreviewBox").style.display = "flex"; }
       else if (target === "free") { document.getElementById("coverScreen").style.display = "none"; document.getElementById("missionScreen").style.display = "none"; }
@@ -710,9 +782,9 @@
       document.getElementById("activeGuestLabel").textContent = `Hai, ${guestName}!`;
       document.getElementById("missionGreeting").textContent = `Hai, ${guestName}!`;
     }
-    function enterFreeMode() { getGuestNameFromCover(); document.getElementById("coverScreen").style.display = "none"; document.getElementById("missionScreen").style.display = "none"; document.getElementById("photoboxScreen").style.display = "none"; setGalleryFilter('all'); pushView("free"); }
+    function enterFreeMode() { getGuestNameFromCover(); document.getElementById("coverScreen").style.display = "none"; document.getElementById("missionScreen").style.display = "none"; document.getElementById("photoboxScreen").style.display = "none"; document.getElementById("wishScreen").style.display = "none"; setGalleryFilter('all'); pushView("free"); }
     function enterMissionMode() {
-      getGuestNameFromCover(); document.getElementById("coverScreen").style.display = "none"; document.getElementById("photoboxScreen").style.display = "none";
+      getGuestNameFromCover(); document.getElementById("coverScreen").style.display = "none"; document.getElementById("photoboxScreen").style.display = "none"; document.getElementById("wishScreen").style.display = "none";
       document.getElementById("missionScreen").style.display = "flex"; document.getElementById("missionPromptBox").style.display = "flex";
       document.getElementById("missionPreviewBox").style.display = "none"; document.getElementById("missionStatus").textContent = "";
       document.getElementById("missionProgressWrap").style.display = "none"; document.getElementById("missionToGalleryBtn").style.display = "none";
@@ -720,8 +792,210 @@
       missionBaseImg = null; missionFilterKey = "none"; missionPreparedDataUrl = ""; missionPreparedFile = null; missionUploaded = false; randomizeMission(); pushView("mission");
     }
 
+    /* ======= LOGIC KARTU UCAPAN & DOA ======= */
+    function enterWishMode() {
+      getGuestNameFromCover();
+      document.getElementById("coverScreen").style.display = "none";
+      document.getElementById("missionScreen").style.display = "none";
+      document.getElementById("photoboxScreen").style.display = "none";
+      document.getElementById("wishScreen").style.display = "flex";
+      const wn = document.getElementById("wishName");
+      if (!wn.value.trim() && guestName !== "Tamu") wn.value = guestName;
+      resetWishUploadState();
+      onWishInput();
+      pushView("wish");
+    }
+    function resetWishUploadState() {
+      wishUploaded = false;
+      const btn = document.getElementById("wishSaveBtn"); if (btn) btn.textContent = "Kirim ke Galeri Bersama";
+      document.getElementById("wishStatus").textContent = "";
+      document.getElementById("wishProgressWrap").style.display = "none";
+      document.getElementById("wishToGalleryBtn").style.display = "none";
+    }
+    function setWishTheme(t) {
+      if (wishBusy) return;
+      wishTheme = t;
+      document.querySelectorAll("#wishThemeRow .chip").forEach(c => c.classList.toggle("active", c.dataset.wtheme === t));
+      resetWishUploadState();
+      renderWishCard();
+    }
+    function onWishInput() {
+      const txt = document.getElementById("wishText").value || "";
+      document.getElementById("wishCharCount").textContent = `${txt.length} / 220`;
+      resetWishUploadState();
+      renderWishCard();
+    }
+    async function handleWishFile(file) {
+      if (!file) return;
+      const dataUrl = await readAndCapGalleryFile(file);
+      wishSelfieImg = await loadImage(dataUrl);
+      document.getElementById("wishRemovePhotoBtn").style.display = "inline-flex";
+      resetWishUploadState();
+      renderWishCard();
+    }
+    document.getElementById("wishCamInput").addEventListener("change", e => { handleWishFile(e.target.files[0]); e.target.value = ""; });
+    document.getElementById("wishFileInput").addEventListener("change", e => { handleWishFile(e.target.files[0]); e.target.value = ""; });
+    function removeWishPhoto() {
+      wishSelfieImg = null;
+      document.getElementById("wishRemovePhotoBtn").style.display = "none";
+      resetWishUploadState();
+      renderWishCard();
+    }
+    function wrapTextMulti(ctx, text, maxWidth, maxLines = 7) {
+      const words = text.replace(/\n/g, " \n ").split(" ");
+      const lines = [];
+      let line = "";
+      for (let i = 0; i < words.length; i++) {
+        const w = words[i];
+        if (w === "\n") { lines.push(line); line = ""; continue; }
+        const test = line ? line + " " + w : w;
+        if (ctx.measureText(test).width > maxWidth && line) { lines.push(line); line = w; }
+        else line = test;
+      }
+      if (line) lines.push(line);
+      return lines.slice(0, maxLines);
+    }
+    function renderWishCard() {
+      const canvas = document.getElementById("wishCanvas");
+      const W = 1080, H = 1350;
+      canvas.width = W; canvas.height = H;
+      const ctx = canvas.getContext("2d");
+
+      const themes = {
+        burgundy: { bg1: "#4d0e1f", bg2: "#22040c", border: "#d4af37", border2: "rgba(240,215,140,0.45)", title: "#f0d78c", text: "#fdf8f2", sub: "#d4af37", muted: "rgba(253,248,242,0.72)", quote: "rgba(212,175,55,0.28)" },
+        ivory: { bg1: "#fdf9f1", bg2: "#f1e8d6", border: "#6b1d2e", border2: "rgba(184,142,31,0.55)", title: "#4a0e1c", text: "#2f0a13", sub: "#9a7624", muted: "rgba(74,14,28,0.68)", quote: "rgba(154,118,36,0.22)" },
+        kajang: { bg1: "#18181b", bg2: "#0a0a0c", border: "#d4af37", border2: "rgba(100,181,246,0.55)", title: "#f0d78c", text: "#f4f4f5", sub: "#7dd3fc", muted: "rgba(244,244,245,0.68)", quote: "rgba(125,211,252,0.22)" },
+        midnight: { bg1: "#162038", bg2: "#090e1c", border: "#f0d78c", border2: "rgba(212,175,55,0.4)", title: "#f0d78c", text: "#f8fafc", sub: "#d4af37", muted: "rgba(248,250,252,0.68)", quote: "rgba(240,215,140,0.22)" },
+        sage: { bg1: "#495e50", bg2: "#2c3a31", border: "#ece7dc", border2: "rgba(236,231,220,0.48)", title: "#f4efe5", text: "#faf8f3", sub: "#dfd6c5", muted: "rgba(250,248,243,0.75)", quote: "rgba(236,231,220,0.24)" }
+      };
+      const th = themes[wishTheme] || themes.burgundy;
+
+      const grad = ctx.createLinearGradient(0, 0, W, H);
+      grad.addColorStop(0, th.bg1); grad.addColorStop(1, th.bg2);
+      ctx.fillStyle = grad; ctx.fillRect(0, 0, W, H);
+
+      ctx.strokeStyle = th.border; ctx.lineWidth = 5; ctx.strokeRect(42, 42, W - 84, H - 84);
+      ctx.strokeStyle = th.border2; ctx.lineWidth = 2; ctx.strokeRect(58, 58, W - 116, H - 116);
+
+      ctx.textAlign = "center";
+      ctx.fillStyle = th.sub;
+      ctx.font = '600 22px "Plus Jakarta Sans", sans-serif';
+      ctx.fillText("✦   D O A   &   U C A P A N   ✦", W / 2, 126);
+
+      let yCursor = 175;
+      if (wishSelfieImg) {
+        const size = 270, cx = W / 2, cy = yCursor + size / 2;
+        ctx.save();
+        ctx.beginPath(); ctx.arc(cx, cy, size / 2, 0, Math.PI * 2); ctx.closePath(); ctx.clip();
+        drawCoverImage(ctx, wishSelfieImg, cx - size / 2, cy - size / 2, size, size, "none");
+        ctx.restore();
+        ctx.strokeStyle = th.border; ctx.lineWidth = 6;
+        ctx.beginPath(); ctx.arc(cx, cy, size / 2 + 6, 0, Math.PI * 2); ctx.stroke();
+        yCursor += size + 84;
+      } else {
+        ctx.fillStyle = th.quote;
+        ctx.font = 'italic 700 170px "Playfair Display", serif';
+        ctx.fillText("“", W / 2, 345);
+        yCursor = 395;
+      }
+
+      const rawText = document.getElementById("wishText").value.trim();
+      const displayMsg = rawText || "Semoga menjadi keluarga yang sakinah, mawaddah, warahmah dan selalu bahagia selamanya.";
+      ctx.fillStyle = th.text;
+      const fontSize = wishSelfieImg ? 42 : (displayMsg.length > 140 ? 44 : 52);
+      ctx.font = `italic 500 ${fontSize}px "Cormorant Garamond", serif`;
+      const lines = wrapTextMulti(ctx, displayMsg, W - 210, 7);
+      const lineH = fontSize * 1.38;
+      const startY = wishSelfieImg ? yCursor + 20 : Math.max(yCursor, H / 2 - (lines.length * lineH) / 2 + 20);
+      lines.forEach((ln, i) => ctx.fillText(ln, W / 2, startY + i * lineH));
+
+      const senderY = H - 270;
+      ctx.strokeStyle = th.border2; ctx.lineWidth = 2;
+      ctx.beginPath(); ctx.moveTo(W / 2 - 90, senderY - 58); ctx.lineTo(W / 2 + 90, senderY - 58); ctx.stroke();
+
+      const senderName = document.getElementById("wishName").value.trim() || guestName || "Tamu Undangan";
+      const senderNote = document.getElementById("wishNote").value.trim();
+      ctx.fillStyle = th.title;
+      ctx.font = '700 38px Cinzel, serif';
+      ctx.fillText(senderName, W / 2, senderY);
+
+      if (senderNote) {
+        ctx.fillStyle = th.muted;
+        ctx.font = '500 24px "Plus Jakarta Sans", sans-serif';
+        ctx.fillText(senderNote, W / 2, senderY + 42);
+      }
+
+      ctx.fillStyle = th.sub;
+      ctx.font = '600 24px Cinzel, serif';
+      ctx.fillText("Hayyun & Lilis  ·  27 · 12 · 2026", W / 2, H - 110);
+
+      wishFinalDataUrl = canvas.toDataURL("image/jpeg", 0.90);
+      canvas.toBlob(blob => {
+        if (blob) wishFinalFile = new File([blob], `Ucapan-Hayyun-Lilis_${senderName.replace(/[^a-zA-Z0-9]/g, "-")}.jpg`, { type: "image/jpeg" });
+      }, "image/jpeg", 0.90);
+    }
+    function setWishBusy(busy) {
+      wishBusy = busy;
+      ["wishBackBtn", "wishSaveBtn", "wishDownloadBtn", "wishToGalleryBtn", "wishName", "wishNote", "wishText", "wishRemovePhotoBtn"].forEach(id => {
+        const el = document.getElementById(id); if (el) el.disabled = busy;
+      });
+      document.querySelectorAll("#wishThemeRow .chip").forEach(c => c.disabled = busy);
+    }
+    async function uploadWishIfNeeded() {
+      const msg = document.getElementById("wishText").value.trim();
+      if (!msg) { showToast("Tulis pesan & doa terlebih dahulu ya", "error"); return false; }
+      if (wishUploaded) return true;
+      setWishBusy(true);
+      if (!(await verifyBeforeUpload())) { setWishBusy(false); return false; }
+      const sName = document.getElementById("wishName").value.trim() || guestName || "Tamu";
+      const progWrap = document.getElementById("wishProgressWrap"), progBar = document.getElementById("wishProgressBar"), statusEl = document.getElementById("wishStatus");
+      progWrap.style.display = "block"; progBar.classList.remove("done"); statusEl.textContent = "Mengirim kartu ucapan ke galeri...";
+      try {
+        const r = await fetch(SCRIPT_URL, { method: "POST", body: JSON.stringify({ name: `${sName} (Ucapan)`, mimeType: "image/jpeg", image: wishFinalDataUrl }) });
+        await r.json();
+        wishUploaded = true; progBar.classList.add("done"); statusEl.textContent = "Tersimpan! Terima kasih atas doa baiknya.";
+        document.getElementById("wishSaveBtn").textContent = "Bagikan ke Sosmed ↗";
+        document.getElementById("wishToGalleryBtn").style.display = "inline-block";
+        showToast("Kartu ucapan tersimpan di galeri!", "success");
+        loadGallery(false);
+        return true;
+      } catch (e) {
+        wishUploaded = false; progWrap.style.display = "none"; statusEl.textContent = "Gagal mengirim, coba tekan lagi.";
+        showToast("Gagal mengirim, coba lagi", "error");
+        return false;
+      } finally { setWishBusy(false); }
+    }
+    function handleWishPrimaryAction() {
+      if (wishBusy) return;
+      if (!wishUploaded) uploadWishIfNeeded();
+      else if (wishFinalFile && navigator.canShare && navigator.canShare({ files: [wishFinalFile] })) {
+        navigator.share({ files: [wishFinalFile], title: "Ucapan untuk Hayyun & Lilis" }).catch(() => {});
+      } else {
+        triggerDownload(wishFinalDataUrl, "Ucapan-Hayyun-Lilis.jpg");
+        showToast("Kartu disimpan ke HP!", "success");
+      }
+    }
+    async function wishDownloadOnly() {
+      if (wishBusy) return;
+      if (!document.getElementById("wishText").value.trim()) { showToast("Tulis pesan & doa dulu ya", "error"); return; }
+      await uploadWishIfNeeded();
+      triggerDownload(wishFinalDataUrl, "Ucapan-Hayyun-Lilis.jpg");
+      showToast("Kartu diunduh ke HP!", "success");
+    }
+    function goToGalleryFromWish() {
+      if (wishBusy) return;
+      document.getElementById("wishScreen").style.display = "none";
+      document.getElementById("coverScreen").style.display = "none";
+      setGalleryFilter('ucapan');
+      currentView = "free";
+      history.replaceState({ view: "free" }, "");
+      loadGallery(true);
+      setTimeout(() => document.getElementById("gallerySection").scrollIntoView({ behavior: "smooth", block: "start" }), 100);
+    }
+
+    /* ======= PHOTOBOX ======= */
     async function enterPhotoboxMode() {
-      getGuestNameFromCover(); document.getElementById("coverScreen").style.display = "none"; document.getElementById("missionScreen").style.display = "none";
+      getGuestNameFromCover(); document.getElementById("coverScreen").style.display = "none"; document.getElementById("missionScreen").style.display = "none"; document.getElementById("wishScreen").style.display = "none";
       document.getElementById("photoboxScreen").style.display = "flex"; pbShots = [null, null, null, null]; pbFinalDataUrl = ""; pbFinalFile = null;
       resetPbUploadState(); updatePbUIState(); pushView("photobox"); await renderPbComposite();
     }
@@ -1080,9 +1354,10 @@
       const g = document.getElementById("galleryGrid");
       filteredPhotos = galleryPhotos.filter(p => {
         const nm = (p.name || "").toLowerCase();
+        if (galleryFilterKey === "ucapan") return nm.includes("ucapan");
         if (galleryFilterKey === "photobox") return nm.includes("photobox");
         if (galleryFilterKey === "misi") return nm.includes("misi");
-        if (galleryFilterKey === "foto") return !nm.includes("photobox") && !nm.includes("misi");
+        if (galleryFilterKey === "foto") return !nm.includes("photobox") && !nm.includes("misi") && !nm.includes("ucapan");
         return true;
       });
       if (!filteredPhotos.length) { g.innerHTML = `<div class="empty-msg">${galleryPhotos.length ? 'Belum ada foto di kategori ini.' : 'Belum ada foto. Jadilah yang pertama berbagi momen hari ini.'}</div>`; return; }
@@ -1090,8 +1365,10 @@
         const nm = (p.name || "").toLowerCase();
         const isPb = nm.includes("photobox");
         const isMs = nm.includes("misi");
-        const cls = isPb ? "is-photobox" : (isMs ? "is-mission" : "is-regular");
-        return `<div class="photo-item ${cls}" onclick="openLightbox(${i})">${isPb ? '<span class="pb-tag">Strip</span>' : ''}<img src="${p.url}" alt="${p.name}" loading="lazy"><a class="dl-btn" href="${p.downloadUrl}" target="_blank" onclick="event.stopPropagation(); showToast('Mengunduh foto ke HP...', 'success');" aria-label="Simpan ke HP"><svg class="ico-sm" style="width:14px;height:14px;" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg></a></div>`;
+        const isWs = nm.includes("ucapan");
+        const cls = isPb ? "is-photobox" : (isWs ? "is-wish" : (isMs ? "is-mission" : "is-regular"));
+        const badge = isPb ? '<span class="pb-tag">Strip</span>' : (isWs ? '<span class="pb-tag">Ucapan</span>' : '');
+        return `<div class="photo-item ${cls}" onclick="openLightbox(${i})">${badge}<img src="${p.url}" alt="${p.name}" loading="lazy"><a class="dl-btn" href="${p.downloadUrl}" target="_blank" onclick="event.stopPropagation(); showToast('Mengunduh foto ke HP...', 'success');" aria-label="Simpan ke HP"><svg class="ico-sm" style="width:14px;height:14px;" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg></a></div>`;
       }).join("");
     }
     function openLightbox(idx) { if (!filteredPhotos.length) return; lightboxIdx = idx; document.getElementById("lightboxModal").style.display = "flex"; updateLightboxUI(); pushView("lightbox"); }

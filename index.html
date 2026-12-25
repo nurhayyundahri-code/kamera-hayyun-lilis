@@ -183,7 +183,8 @@
     .studio-body { flex: 1; display: flex; flex-direction: column; min-height: 0; overflow: hidden; position: relative; }
     .studio-stage { flex: 1; min-height: 0; display: flex; align-items: center; justify-content: center; padding: 10px; background: radial-gradient(circle at center, #26050f 0%, #090104 82%); position: relative; overflow: hidden; }
 
-    .preview-frame-shell { position: relative; display: flex; align-items: center; justify-content: center; max-width: 100%; max-height: 100%; height: 100%; border-radius: 10px; overflow: hidden; box-shadow: 0 14px 40px rgba(0,0,0,0.8); background: #000; }
+    .preview-frame-shell { position: relative; display: flex; align-items: center; justify-content: center; max-width: 100%; max-height: 100%; height: 100%; border-radius: 10px; overflow: hidden; box-shadow: 0 14px 40px rgba(0,0,0,0.8); background: #000; transition: outline 0.15s ease; }
+    .preview-frame-shell.drag-over { outline: 3px dashed var(--gold); outline-offset: 4px; }
     #livePreviewCanvas { width: 100%; height: 100%; object-fit: contain; display: block; }
     #camVideo { display: none; }
 
@@ -200,6 +201,15 @@
       .cam-bottom.studio-controls .mode-chip { min-width: 84px; flex: 1 1 30%; }
       .cam-bottom.studio-controls .shutter-row { margin-top: auto; padding-top: 16px; }
     }
+
+    /* Tray Thumbnail Kecil di Studio Kamera */
+    #studioThumbTray { display: none; gap: 8px; overflow-x: auto; padding: 6px 2px 4px; margin-top: 8px; scrollbar-width: none; }
+    #studioThumbTray::-webkit-scrollbar { display: none; }
+    .st-thumb { position: relative; flex: 0 0 54px; height: 70px; border-radius: 10px; overflow: hidden; border: 2px solid rgba(255,255,255,0.28); background: #111; cursor: grab; transition: transform 0.15s ease, border-color 0.15s ease; }
+    .st-thumb.active { border-color: var(--gold); box-shadow: 0 0 0 2px rgba(212,175,55,0.35); transform: scale(1.04); }
+    .st-thumb img { width: 100%; height: 100%; object-fit: cover; display: block; pointer-events: none; }
+    .st-thumb-del { position: absolute; top: 2px; right: 2px; width: 18px; height: 18px; border-radius: 50%; background: rgba(24,4,10,0.9); border: 1px solid rgba(212,175,55,0.7); color: #fff; font-size: 11px; line-height: 1; display: flex; align-items: center; justify-content: center; cursor: pointer; }
+    .st-thumb-hint { font-size: 10px; color: rgba(240,215,140,0.78); text-align: center; margin-top: 4px; display: none; }
 
     .lb-sender { text-align: center; font-size: 12px; color: rgba(240, 215, 140, 0.9); margin-bottom: 10px; letter-spacing: 0.3px; }
     .mode-tabs { display: flex; justify-content: center; gap: 18px; margin-bottom: 10px; }
@@ -607,6 +617,9 @@
             <button class="chip" data-stheme="sage" onclick="setStudioFrame('sage', this)"><span class="chip-swatch" style="background:#3e5245;border-color:#ece7dc;"></span>Matcha Sage</button>
             <button class="chip" data-stheme="sky" onclick="setStudioFrame('sky', this)"><span class="chip-swatch" style="background:#e3f2fd;border-color:#5b9bd5;"></span>Sky Picnic</button>
           </div>
+
+          <div id="studioThumbTray"></div>
+          <div id="studioThumbHint" class="st-thumb-hint">Ketuk atau seret foto ke bingkai untuk memilih</div>
         </div>
 
         <div class="shutter-row">
@@ -743,6 +756,7 @@
     let photoQueue = [], currentStream = null, imageCapture = null, facingMode = "environment";
     let camMode = "single", camFilterKey = "none", camFrameKey = "none", camRunning = false, liveRafId = null;
     let activeSlotIdx = 0, liveShotImgs = [];
+    let studioSelectedThumbIdx = -1, studioSelectedImg = null, dragThumbIdx = -1;
     let editingIndex = -1, edFilterKey = "none", edFrameKey = "none", edBaseImg = null, edDirty = false;
     let pbShots = [], pbBusy = false, pbUploaded = false, pbFinalDataUrl = "", pbFinalFile = null;
     const pbCanvas = document.getElementById("pbPreviewCanvas");
@@ -865,7 +879,7 @@
           { x: PAD_X, y: PAD_TOP, w: sw, h: sh }, { x: PAD_X + sw + GAP, y: PAD_TOP, w: sw, h: sh },
           { x: PAD_X, y: PAD_TOP + sh + GAP, w: sw, h: sh }, { x: PAD_X + sw + GAP, y: PAD_TOP + sh + GAP, w: sw, h: sh }
         ];
-      } else { // editorial (3 Kolase)
+      } else {
         const topW = Math.round(1120 * scale), topH = Math.round(700 * scale), botW = (topW - GAP) / 2, botH = Math.round(620 * scale);
         cw = topW + PAD_X * 2; ch = PAD_TOP + topH + GAP + botH + PAD_BOT;
         slots = [
@@ -890,7 +904,6 @@
       if (canvas.width !== cw || canvas.height !== totalH) { canvas.width = cw; canvas.height = totalH; }
       const ctx = canvas.getContext("2d");
 
-      // 1. Background Frame (10 Themes)
       ctx.textAlign = "center";
       if (theme === "none") {
         ctx.fillStyle = "#111"; ctx.fillRect(0, 0, cw, totalH);
@@ -963,7 +976,6 @@
         ctx.fillText("OUR HAPPY DAY  ☁", cw / 2, 78 * scale);
       }
 
-      // 2. Photo Slots
       const isLight = ["minimal", "polaroid", "newspaper", "blush", "sage", "sky"].includes(theme);
       slots.forEach((s, idx) => {
         ctx.save();
@@ -997,7 +1009,6 @@
         }
       });
 
-      // 3. Footer Text (Safe-Zone)
       ctx.textAlign = "center";
       if (theme === "burgundy") {
         ctx.fillStyle = "#fdf8f2"; ctx.font = `700 ${Math.round(52 * scale)}px Cinzel, serif`; ctx.fillText("Hayyun & Lilis", cw / 2, ch - 96 * scale);
@@ -1033,6 +1044,65 @@
       }
     }
 
+    /* ======= TRAY THUMBNAIL & DRAG-AND-DROP STUDIO KAMERA ======= */
+    function renderStudioThumbs() {
+      const tray = document.getElementById("studioThumbTray");
+      const hint = document.getElementById("studioThumbHint");
+      if (!tray || !hint) return;
+      if (!photoQueue.length) {
+        tray.style.display = "none"; hint.style.display = "none";
+        studioSelectedThumbIdx = -1; studioSelectedImg = null;
+        return;
+      }
+      tray.style.display = "flex"; hint.style.display = "block";
+      tray.innerHTML = photoQueue.map((item, idx) => `
+        <div class="st-thumb ${idx === studioSelectedThumbIdx ? "active" : ""}"
+             draggable="true"
+             ondragstart="onStudioThumbDragStart(event, ${idx})"
+             onclick="selectStudioThumb(${idx})">
+          <img src="${item.preview}" alt="Thumb ${idx + 1}">
+          <button type="button" class="st-thumb-del" onclick="event.stopPropagation(); deleteStudioThumb(${idx});" aria-label="Hapus">×</button>
+        </div>
+      `).join("");
+    }
+    async function selectStudioThumb(idx) {
+      if (idx < 0 || idx >= photoQueue.length) {
+        studioSelectedThumbIdx = -1; studioSelectedImg = null; renderStudioThumbs(); return;
+      }
+      studioSelectedThumbIdx = idx;
+      studioSelectedImg = await loadImage(photoQueue[idx].raw);
+      renderStudioThumbs();
+    }
+    function deleteStudioThumb(idx) {
+      photoQueue.splice(idx, 1);
+      if (studioSelectedThumbIdx === idx) { studioSelectedThumbIdx = -1; studioSelectedImg = null; }
+      else if (studioSelectedThumbIdx > idx) { studioSelectedThumbIdx--; }
+      updateCamCounter(); renderStudioThumbs();
+    }
+    function onStudioThumbDragStart(e, idx) {
+      dragThumbIdx = idx;
+      if (e.dataTransfer) { e.dataTransfer.effectAllowed = "copy"; e.dataTransfer.setData("text/plain", String(idx)); }
+    }
+    (function bindStudioDropZone() {
+      const shell = document.getElementById("previewShell");
+      if (!shell) return;
+      shell.addEventListener("dragover", (e) => { e.preventDefault(); shell.classList.add("drag-over"); });
+      shell.addEventListener("dragleave", () => { shell.classList.remove("drag-over"); });
+      shell.addEventListener("drop", async (e) => {
+        e.preventDefault(); shell.classList.remove("drag-over");
+        const idxStr = e.dataTransfer ? e.dataTransfer.getData("text/plain") : "";
+        const idx = idxStr !== "" ? parseInt(idxStr, 10) : dragThumbIdx;
+        if (isNaN(idx) || idx < 0 || idx >= photoQueue.length) return;
+        await selectStudioThumb(idx);
+        if (camMode !== "single" && studioSelectedImg) {
+          liveShotImgs[activeSlotIdx] = studioSelectedImg;
+          const targetCount = getStudioTargetCount();
+          if (activeSlotIdx < targetCount - 1) activeSlotIdx++;
+        }
+        showToast(`Foto #${idx + 1} dipasang ke frame!`, "success");
+      });
+    })();
+
     /* ======= STUDIO KAMERA LIVE PREVIEW ======= */
     function getStudioTargetCount() { return (camMode === "strip4" || camMode === "grid2x2") ? 4 : (camMode === "single" ? 1 : 3); }
     function updatePreviewShellAspect() {
@@ -1045,7 +1115,8 @@
       const canvas = document.getElementById("livePreviewCanvas");
       const loop = () => {
         if (!currentStream) return;
-        renderUnifiedCanvas(canvas, camMode, camFrameKey, camFilterKey, liveShotImgs, {
+        const previewSources = (camMode === "single" && studioSelectedImg) ? [studioSelectedImg] : liveShotImgs;
+        renderUnifiedCanvas(canvas, camMode, camFrameKey, camFilterKey, previewSources, {
           scale: 0.42, liveVideo: video, activeSlotIdx: activeSlotIdx, mirrorLive: facingMode === "user"
         });
         liveRafId = requestAnimationFrame(loop);
@@ -1059,7 +1130,7 @@
       unlockAudio();
       activeSlotIdx = 0; liveShotImgs = [];
       document.getElementById("cameraModal").style.display = "flex";
-      updateCamCounter(); updatePreviewShellAspect();
+      updateCamCounter(); updatePreviewShellAspect(); renderStudioThumbs();
       pushView("camera");
       await startStream();
     }
@@ -1090,9 +1161,10 @@
     function setCamMode(mode, el) {
       if (camRunning) return;
       camMode = mode; activeSlotIdx = 0; liveShotImgs = [];
+      if (mode !== "single") { studioSelectedThumbIdx = -1; studioSelectedImg = null; }
       document.querySelectorAll("#modeRow .chip").forEach(c => c.classList.remove("active"));
       el.classList.add("active");
-      updateCamCounter(); updatePreviewShellAspect();
+      updateCamCounter(); updatePreviewShellAspect(); renderStudioThumbs();
     }
     function setCamFilter(key, el) {
       if (camRunning) return;
@@ -1142,7 +1214,9 @@
         const out = document.createElement("canvas");
         renderUnifiedCanvas(out, "single", camFrameKey, camFilterKey, [img], { scale: 1 });
         photoQueue.push({ raw, preview: out.toDataURL("image/jpeg", 0.90), filter: camFilterKey, frame: camFrameKey });
-        updateCamCounter();
+        studioSelectedThumbIdx = photoQueue.length - 1;
+        studioSelectedImg = img;
+        updateCamCounter(); renderStudioThumbs();
       } else {
         const count = getStudioTargetCount();
         pbShots = []; liveShotImgs = []; activeSlotIdx = 0; camRunning = true;
@@ -1262,11 +1336,8 @@
       const displayMsg = rawText || "Semoga menjadi keluarga yang sakinah, mawaddah, warahmah dan selalu bahagia selamanya.";
       const senderName = document.getElementById("wishName").value.trim() || guestName || "Tamu Undangan";
       const senderNote = document.getElementById("wishNote").value.trim();
+      const t = wishTheme; ctx.textAlign = "center";
 
-      const t = wishTheme;
-      ctx.textAlign = "center";
-
-      // Palette config per theme
       const cfg = {
         none:      { bg: "#fdfaf4", border: "#e2d8c5", accent: "#8c6d23", text: "#2c1c12", sub: "#6e5a49", label: "UCAPAN & DOA", headFont: 'Cinzel, serif', bodyFont: '"Cormorant Garamond", serif' },
         burgundy:  { bg: "radial",  border: "#d4af37", accent: "#f0d78c", text: "#fdf8f2", sub: "rgba(253,248,242,0.75)", label: "✦   DOA & UCAPAN   ✦", headFont: 'Cinzel, serif', bodyFont: '"Cormorant Garamond", serif' },
@@ -1280,7 +1351,6 @@
         sky:       { bg: "#e8f4fc", border: "#6ca6d9", accent: "#3d72a4", text: "#224566", sub: "#4f799e", label: "HAPPY WEDDING DAY  ☁", headFont: 'Cinzel, serif', bodyFont: '"Cormorant Garamond", serif' }
       }[t] || { bg: "#fdfaf4", border: "#e2d8c5", accent: "#8c6d23", text: "#2c1c12", sub: "#6e5a49", label: "UCAPAN & DOA", headFont: 'Cinzel, serif', bodyFont: '"Cormorant Garamond", serif' };
 
-      // 1. Background
       if (t === "burgundy") {
         const g = ctx.createRadialGradient(W/2, H*0.42, 80, W/2, H/2, 820); g.addColorStop(0, "#5c1224"); g.addColorStop(1, "#1e030a");
         ctx.fillStyle = g; ctx.fillRect(0, 0, W, H);
@@ -1293,46 +1363,33 @@
       } else if (t === "polaroid") {
         ctx.fillStyle = "#e8e0d5"; ctx.fillRect(0, 0, W, H);
         ctx.fillStyle = "#ffffff"; ctx.fillRect(72, 68, W - 144, H - 150);
-      } else {
-        ctx.fillStyle = cfg.bg; ctx.fillRect(0, 0, W, H);
-      }
+      } else { ctx.fillStyle = cfg.bg; ctx.fillRect(0, 0, W, H); }
 
-      // 2. Borders & Corner Accents (outside text safe-zone)
       if (t === "retro") {
         ctx.fillStyle = "#e8e8e8";
-        for (let y = 60; y < H - 60; y += 110) {
-          roundRectPath(ctx, 22, y, 36, 52, 6); ctx.fill();
-          roundRectPath(ctx, W - 58, y, 36, 52, 6); ctx.fill();
-        }
+        for (let y = 60; y < H - 60; y += 110) { roundRectPath(ctx, 22, y, 36, 52, 6); ctx.fill(); roundRectPath(ctx, W - 58, y, 36, 52, 6); ctx.fill(); }
       } else if (t === "blush") {
         ctx.strokeStyle = "#e899b1"; ctx.lineWidth = 4; ctx.setLineDash([14, 10]); ctx.strokeRect(48, 48, W - 96, H - 96); ctx.setLineDash([]);
         drawMiniHeart(ctx, 110, 122, 16, "#d86c8e"); drawMiniHeart(ctx, W - 110, 122, 16, "#d86c8e");
       } else if (t === "sage") {
         ctx.strokeStyle = "rgba(228,234,223,0.45)"; ctx.lineWidth = 3; ctx.strokeRect(48, 48, W - 96, H - 96);
-        drawMiniLeaf(ctx, 102, 175, -0.5, 1.0, "rgba(228,234,223,0.22)");
-        drawMiniLeaf(ctx, W - 102, H - 140, 2.55, 1.05, "rgba(228,234,223,0.22)");
+        drawMiniLeaf(ctx, 102, 175, -0.5, 1.0, "rgba(228,234,223,0.22)"); drawMiniLeaf(ctx, W - 102, H - 140, 2.55, 1.05, "rgba(228,234,223,0.22)");
       } else if (t === "newspaper") {
         ctx.strokeStyle = "#1a1815"; ctx.lineWidth = 6; ctx.strokeRect(42, 42, W - 84, H - 84);
         ctx.lineWidth = 2; ctx.strokeRect(54, 54, W - 108, H - 108);
       } else if (t === "burgundy" || t === "obsidian") {
         ctx.strokeStyle = cfg.border; ctx.lineWidth = 4; ctx.strokeRect(42, 42, W - 84, H - 84);
         ctx.strokeStyle = t === "obsidian" ? "rgba(125,211,252,0.45)" : "rgba(240,215,140,0.45)"; ctx.lineWidth = 1.5; ctx.strokeRect(56, 56, W - 112, H - 112);
-      } else if (t !== "polaroid") {
-        ctx.strokeStyle = cfg.border; ctx.lineWidth = 3; ctx.strokeRect(48, 48, W - 96, H - 96);
-      }
+      } else if (t !== "polaroid") { ctx.strokeStyle = cfg.border; ctx.lineWidth = 3; ctx.strokeRect(48, 48, W - 96, H - 96); }
 
-      // 3. Header (safe Y: 138)
       ctx.fillStyle = cfg.accent;
       if (t === "newspaper") {
         ctx.font = `700 62px ${cfg.headFont}`; ctx.fillText(cfg.label, W / 2, 152);
         ctx.fillStyle = "#1a1815"; ctx.fillRect(100, 178, W - 200, 3);
         ctx.font = '700 18px "Plus Jakarta Sans", sans-serif'; ctx.fillText("KOLOM DOA & UCAPAN  ·  27 DESEMBER 2026", W / 2, 212);
         ctx.fillRect(100, 228, W - 200, 1.5);
-      } else {
-        ctx.font = `600 22px "Plus Jakarta Sans", sans-serif`; ctx.fillText(cfg.label, W / 2, 134);
-      }
+      } else { ctx.font = `600 22px "Plus Jakarta Sans", sans-serif`; ctx.fillText(cfg.label, W / 2, 134); }
 
-      // 4. Optional Selfie + Message Body (strict safe-zone Y: 250..980)
       let yCursor = t === "newspaper" ? 280 : 210;
       if (wishSelfieImg) {
         const sz = 250, cx = W / 2, cy = yCursor + sz / 2;
@@ -1343,9 +1400,7 @@
         if (t !== "polaroid") { ctx.strokeStyle = cfg.accent; ctx.lineWidth = 4; ctx.beginPath(); ctx.arc(cx, cy, sz / 2 + 8, 0, Math.PI * 2); ctx.stroke(); }
       } else {
         ctx.fillStyle = t === "burgundy" ? "rgba(212,175,55,0.28)" : "rgba(128,128,128,0.22)";
-        ctx.font = 'italic 700 160px "Playfair Display", serif';
-        ctx.fillText("“", W / 2, yCursor + 120);
-        yCursor += 185;
+        ctx.font = 'italic 700 160px "Playfair Display", serif'; ctx.fillText("“", W / 2, yCursor + 120); yCursor += 185;
       }
 
       ctx.fillStyle = cfg.text;
@@ -1356,18 +1411,10 @@
       const blockTop = wishSelfieImg ? yCursor : Math.max(yCursor, H / 2 - (lines.length * lineH) / 2 + 12);
       lines.forEach((ln, i) => ctx.fillText(ln, W / 2, blockTop + i * lineH));
 
-      // 5. Sender & Footer (strict safe-zone Y: 1080..1240)
       ctx.fillStyle = t === "burgundy" ? "#f0d78c" : cfg.text;
-      ctx.font = `700 ${t === "retro" ? 34 : 38}px ${cfg.headFont}`;
-      ctx.fillText(senderName, W / 2, H - 245);
-      if (senderNote) {
-        ctx.fillStyle = cfg.sub;
-        ctx.font = '500 22px "Plus Jakarta Sans", sans-serif';
-        ctx.fillText(senderNote, W / 2, H - 202);
-      }
-      ctx.fillStyle = cfg.accent;
-      ctx.font = `600 21px ${cfg.headFont}`;
-      ctx.fillText("Hayyun & Lilis  ·  27 · 12 · 2026", W / 2, H - 122);
+      ctx.font = `700 ${t === "retro" ? 34 : 38}px ${cfg.headFont}`; ctx.fillText(senderName, W / 2, H - 245);
+      if (senderNote) { ctx.fillStyle = cfg.sub; ctx.font = '500 22px "Plus Jakarta Sans", sans-serif'; ctx.fillText(senderNote, W / 2, H - 202); }
+      ctx.fillStyle = cfg.accent; ctx.font = `600 21px ${cfg.headFont}`; ctx.fillText("Hayyun & Lilis  ·  27 · 12 · 2026", W / 2, H - 122);
 
       wishFinalDataUrl = canvas.toDataURL("image/jpeg", 0.90);
       canvas.toBlob(blob => { if (blob) wishFinalFile = new File([blob], `Ucapan-Hayyun-Lilis_${senderName.replace(/[^a-zA-Z0-9]/g, "-")}.jpg`, { type: "image/jpeg" }); }, "image/jpeg", 0.90);
@@ -1485,7 +1532,7 @@
     document.getElementById("galleryInput").addEventListener("change", async function(e) {
       if (isMemoryMode) return; const files = Array.from(e.target.files); if (!files.length) return; document.getElementById("statusText").textContent = "Menyiapkan foto...";
       for (const file of files) { if (photoQueue.length >= MAX_PHOTOS) break; const raw = await readAndCapGalleryFile(file), out = document.createElement("canvas"); renderUnifiedCanvas(out, "single", "none", "none", [await loadImage(raw)], { scale: 1 }); photoQueue.push({ raw, preview: out.toDataURL("image/jpeg", 0.90), filter: "none", frame: "none" }); }
-      e.target.value = ""; document.getElementById("statusText").textContent = ""; renderQueue();
+      e.target.value = ""; document.getElementById("statusText").textContent = ""; renderQueue(); renderStudioThumbs();
     });
     function readAndCapGalleryFile(file) { return new Promise(res => { const r = new FileReader(); r.onload = ev => { const img = new Image(); img.onload = () => { const MAX = 2200; let w = img.width, h = img.height; if (Math.max(w, h) > MAX) { if (w >= h) { h = Math.round(h * (MAX / w)); w = MAX; } else { w = Math.round(w * (MAX / h)); h = MAX; } } const c = document.createElement("canvas"); c.width = w; c.height = h; c.getContext("2d").drawImage(img, 0, 0, w, h); res(c.toDataURL("image/jpeg", 0.90)); }; img.src = ev.target.result; }; r.readAsDataURL(file); }); }
     function renderQueue() {
@@ -1497,8 +1544,8 @@
       if (photoQueue.length < MAX_PHOTOS) html += `<button class="add-tile" onclick="document.getElementById('galleryInput').click()"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg><span>Tambah</span></button>`;
       g.innerHTML = html;
     }
-    function removePhoto(idx) { photoQueue.splice(idx, 1); renderQueue(); }
-    function clearQueue() { photoQueue = []; renderQueue(); document.getElementById("statusText").textContent = ""; }
+    function removePhoto(idx) { photoQueue.splice(idx, 1); renderQueue(); renderStudioThumbs(); }
+    function clearQueue() { photoQueue = []; renderQueue(); renderStudioThumbs(); document.getElementById("statusText").textContent = ""; }
     async function openEditor(idx) { editingIndex = idx; const item = photoQueue[idx]; edFilterKey = item.filter; edFrameKey = item.frame; edDirty = false; document.getElementById("editorModal").style.display = "flex"; updateEditorNavUI(); syncEditorChips(); pushView("editor"); edBaseImg = await loadImage(item.raw); await renderEditorPreview(); }
     function updateEditorNavUI() { document.getElementById("edCounter").textContent = `Foto ${editingIndex + 1} / ${photoQueue.length}`; document.getElementById("edPrevBtn").style.display = editingIndex > 0 ? "flex" : "none"; document.getElementById("edNextBtn").style.display = (editingIndex < photoQueue.length - 1 || photoQueue.length < MAX_PHOTOS) ? "flex" : "none"; }
     async function persistCurrentEdit() { if (!edDirty || editingIndex < 0 || !edBaseImg) return; const c = document.createElement("canvas"); renderUnifiedCanvas(c, "single", edFrameKey, edFilterKey, [edBaseImg], { scale: 1 }); photoQueue[editingIndex] = { ...photoQueue[editingIndex], filter: edFilterKey, frame: edFrameKey, preview: c.toDataURL("image/jpeg", 0.90) }; edDirty = false; }
@@ -1521,7 +1568,7 @@
         try { const r = await fetch(SCRIPT_URL, { method: "POST", body: JSON.stringify({ name: guestName, mimeType: "image/jpeg", image: photoQueue[i].preview }) }); if ((await r.json()).status === "success") ok++; } catch (e) {}
         pct.textContent = `${Math.round(((i + 1) / total) * 100)}%`; fill.style.width = pct.textContent;
       }
-      btn.disabled = false; photoQueue = []; renderQueue(); setTimeout(() => { box.style.display = "none"; }, 1200);
+      btn.disabled = false; photoQueue = []; renderQueue(); renderStudioThumbs(); setTimeout(() => { box.style.display = "none"; }, 1200);
       if (ok > 0) showToast(`${ok} foto tersimpan di Galeri Bersama!`, "success"); else showToast("Gagal mengunggah foto", "error");
       st.textContent = ok === total ? `Terima kasih! ${ok} foto sudah tersimpan di album Hayyun & Lilis.` : `${ok} dari ${total} foto berhasil tersimpan.`; loadGallery(false);
     }

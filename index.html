@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
   <title>Momen Pernikahan — Hayyun & Lilis</title>
-  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700&family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500;1,600&family=Courier+Prime:wght@400;700&family=Playfair+Display:ital,wght@0,600;0,700;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700&family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500;1,600&family=Courier+Prime:wght@400;700&family=Great+Vibes&family=Playfair+Display:ital,wght@0,600;0,700;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
   <style>
     :root { --burgundy-dark: #1d030a; --burgundy: #4a0e1c; --gold: #d4af37; --gold-soft: #f0d78c; --cream: #fdf8f2; --ivory: #f8f4ec; --squircle: 16px; }
     * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
@@ -358,18 +358,14 @@
         <canvas id="wishCanvas"></canvas>
       </div>
       <div class="wish-form-box">
-        <div class="wish-label"><span>Pilih Tema Kartu (10 Tema)</span></div>
+        <div class="wish-label"><span>Pilih Tema Kartu</span></div>
         <div id="wishThemeRow" class="chip-scroll">
           <button class="chip" data-wtheme="none" onclick="setWishTheme('none')">Polos</button>
-          <button class="chip active" data-wtheme="burgundy" onclick="setWishTheme('burgundy')"><span class="chip-swatch" style="background:#3a0a16;border-color:#d4af37;"></span>Burgundy Royal</button>
-          <button class="chip" data-wtheme="minimal" onclick="setWishTheme('minimal')"><span class="chip-swatch" style="background:#f8f4ec;border-color:#9a7624;"></span>Minimalis</button>
-          <button class="chip" data-wtheme="polaroid" onclick="setWishTheme('polaroid')"><span class="chip-swatch" style="background:#fff;border-color:#bbb;"></span>Polaroid</button>
-          <button class="chip" data-wtheme="obsidian" onclick="setWishTheme('obsidian')"><span class="chip-swatch" style="background:#0a0a0d;border-color:#7dd3fc;"></span>Obsidian Gold</button>
-          <button class="chip" data-wtheme="retro" onclick="setWishTheme('retro')"><span class="chip-swatch" style="background:#141414;border-color:#f4b942;"></span>Retro Film</button>
-          <button class="chip" data-wtheme="newspaper" onclick="setWishTheme('newspaper')"><span class="chip-swatch" style="background:#f1ede4;border-color:#1a1a1a;"></span>Wedding Times</button>
-          <button class="chip" data-wtheme="blush" onclick="setWishTheme('blush')"><span class="chip-swatch" style="background:#fce4ec;border-color:#d86c8e;"></span>Blush Cute</button>
-          <button class="chip" data-wtheme="sage" onclick="setWishTheme('sage')"><span class="chip-swatch" style="background:#3e5245;border-color:#ece7dc;"></span>Matcha Sage</button>
-          <button class="chip" data-wtheme="sky" onclick="setWishTheme('sky')"><span class="chip-swatch" style="background:#e3f2fd;border-color:#5b9bd5;"></span>Sky Picnic</button>
+          <button class="chip active" data-wtheme="burgundy" onclick="setWishTheme('burgundy')"><span class="chip-swatch" style="background:#3a0915;border-color:#d4af37;"></span>Burgundy Velvet</button>
+          <button class="chip" data-wtheme="coquette" onclick="setWishTheme('coquette')"><span class="chip-swatch" style="background:#faf6ee;border-color:#7a1c2e;"></span>Coquette Cream</button>
+          <button class="chip" data-wtheme="film" onclick="setWishTheme('film')"><span class="chip-swatch" style="background:#111;border-color:#d4af37;"></span>35mm Noir</button>
+          <button class="chip" data-wtheme="ivory" onclick="setWishTheme('ivory')"><span class="chip-swatch" style="background:#f6f2ea;border-color:#9a7624;"></span>Editorial Ivory</button>
+          <button class="chip" data-wtheme="obsidian" onclick="setWishTheme('obsidian')"><span class="chip-swatch" style="background:#0d0d10;border-color:#d4af37;"></span>Obsidian Gold</button>
         </div>
 
         <div class="wish-label"><span>Nama Pengirim</span></div>
@@ -419,15 +415,11 @@
       </div>
       <div id="pbThemeRow" class="chip-scroll">
         <button class="chip" data-pbtheme="none" onclick="setPbTheme('none')">Polos</button>
-        <button class="chip active" data-pbtheme="burgundy" onclick="setPbTheme('burgundy')"><span class="chip-swatch" style="background:#3a0a16;border-color:#d4af37;"></span>Burgundy Royal</button>
-        <button class="chip" data-pbtheme="minimal" onclick="setPbTheme('minimal')"><span class="chip-swatch" style="background:#f8f4ec;border-color:#9a7624;"></span>Minimalis</button>
-        <button class="chip" data-pbtheme="polaroid" onclick="setPbTheme('polaroid')"><span class="chip-swatch" style="background:#fff;border-color:#bbb;"></span>Polaroid</button>
-        <button class="chip" data-pbtheme="obsidian" onclick="setPbTheme('obsidian')"><span class="chip-swatch" style="background:#0a0a0d;border-color:#7dd3fc;"></span>Obsidian Gold</button>
-        <button class="chip" data-pbtheme="retro" onclick="setPbTheme('retro')"><span class="chip-swatch" style="background:#141414;border-color:#f4b942;"></span>Retro Film</button>
-        <button class="chip" data-pbtheme="newspaper" onclick="setPbTheme('newspaper')"><span class="chip-swatch" style="background:#f1ede4;border-color:#1a1a1a;"></span>Wedding Times</button>
-        <button class="chip" data-pbtheme="blush" onclick="setPbTheme('blush')"><span class="chip-swatch" style="background:#fce4ec;border-color:#d86c8e;"></span>Blush Cute</button>
-        <button class="chip" data-pbtheme="sage" onclick="setPbTheme('sage')"><span class="chip-swatch" style="background:#3e5245;border-color:#ece7dc;"></span>Matcha Sage</button>
-        <button class="chip" data-pbtheme="sky" onclick="setPbTheme('sky')"><span class="chip-swatch" style="background:#e3f2fd;border-color:#5b9bd5;"></span>Sky Picnic</button>
+        <button class="chip active" data-pbtheme="burgundy" onclick="setPbTheme('burgundy')"><span class="chip-swatch" style="background:#3a0915;border-color:#d4af37;"></span>Burgundy Velvet</button>
+        <button class="chip" data-pbtheme="coquette" onclick="setPbTheme('coquette')"><span class="chip-swatch" style="background:#faf6ee;border-color:#7a1c2e;"></span>Coquette Cream</button>
+        <button class="chip" data-pbtheme="film" onclick="setPbTheme('film')"><span class="chip-swatch" style="background:#111;border-color:#d4af37;"></span>35mm Noir</button>
+        <button class="chip" data-pbtheme="ivory" onclick="setPbTheme('ivory')"><span class="chip-swatch" style="background:#f6f2ea;border-color:#9a7624;"></span>Editorial Ivory</button>
+        <button class="chip" data-pbtheme="obsidian" onclick="setPbTheme('obsidian')"><span class="chip-swatch" style="background:#0d0d10;border-color:#d4af37;"></span>Obsidian Gold</button>
       </div>
       <div id="pbFilterRow" class="chip-scroll" style="display:none;">
         <button class="chip active" data-pbfilter="none" onclick="setPbFilter('none')">Normal</button>
@@ -660,15 +652,11 @@
 
           <div id="frameRow" class="chip-scroll" style="display:none;">
             <button class="chip active" data-stheme="none" onclick="setStudioFrame('none', this)">Polos</button>
-            <button class="chip" data-stheme="burgundy" onclick="setStudioFrame('burgundy', this)"><span class="chip-swatch" style="background:#3a0a16;border-color:#d4af37;"></span>Burgundy Royal</button>
-            <button class="chip" data-stheme="minimal" onclick="setStudioFrame('minimal', this)"><span class="chip-swatch" style="background:#f8f4ec;border-color:#9a7624;"></span>Minimalis</button>
-            <button class="chip" data-stheme="polaroid" onclick="setStudioFrame('polaroid', this)"><span class="chip-swatch" style="background:#fff;border-color:#bbb;"></span>Polaroid</button>
-            <button class="chip" data-stheme="obsidian" onclick="setStudioFrame('obsidian', this)"><span class="chip-swatch" style="background:#0a0a0d;border-color:#7dd3fc;"></span>Obsidian Gold</button>
-            <button class="chip" data-stheme="retro" onclick="setStudioFrame('retro', this)"><span class="chip-swatch" style="background:#141414;border-color:#f4b942;"></span>Retro Film</button>
-            <button class="chip" data-stheme="newspaper" onclick="setStudioFrame('newspaper', this)"><span class="chip-swatch" style="background:#f1ede4;border-color:#1a1a1a;"></span>Wedding Times</button>
-            <button class="chip" data-stheme="blush" onclick="setStudioFrame('blush', this)"><span class="chip-swatch" style="background:#fce4ec;border-color:#d86c8e;"></span>Blush Cute</button>
-            <button class="chip" data-stheme="sage" onclick="setStudioFrame('sage', this)"><span class="chip-swatch" style="background:#3e5245;border-color:#ece7dc;"></span>Matcha Sage</button>
-            <button class="chip" data-stheme="sky" onclick="setStudioFrame('sky', this)"><span class="chip-swatch" style="background:#e3f2fd;border-color:#5b9bd5;"></span>Sky Picnic</button>
+            <button class="chip" data-stheme="burgundy" onclick="setStudioFrame('burgundy', this)"><span class="chip-swatch" style="background:#3a0915;border-color:#d4af37;"></span>Burgundy Velvet</button>
+            <button class="chip" data-stheme="coquette" onclick="setStudioFrame('coquette', this)"><span class="chip-swatch" style="background:#faf6ee;border-color:#7a1c2e;"></span>Coquette Cream</button>
+            <button class="chip" data-stheme="film" onclick="setStudioFrame('film', this)"><span class="chip-swatch" style="background:#111;border-color:#d4af37;"></span>35mm Noir</button>
+            <button class="chip" data-stheme="ivory" onclick="setStudioFrame('ivory', this)"><span class="chip-swatch" style="background:#f6f2ea;border-color:#9a7624;"></span>Editorial Ivory</button>
+            <button class="chip" data-stheme="obsidian" onclick="setStudioFrame('obsidian', this)"><span class="chip-swatch" style="background:#0d0d10;border-color:#d4af37;"></span>Obsidian Gold</button>
           </div>
         </div>
 
@@ -714,15 +702,11 @@
       </div>
       <div id="edFrameRow" class="chip-scroll" style="display:none;">
         <button class="chip" data-eframe="none" onclick="setEdFrame('none')">Polos</button>
-        <button class="chip" data-eframe="burgundy" onclick="setEdFrame('burgundy')"><span class="chip-swatch" style="background:#3a0a16;border-color:#d4af37;"></span>Burgundy Royal</button>
-        <button class="chip" data-eframe="minimal" onclick="setEdFrame('minimal')"><span class="chip-swatch" style="background:#f8f4ec;border-color:#9a7624;"></span>Minimalis</button>
-        <button class="chip" data-eframe="polaroid" onclick="setEdFrame('polaroid')"><span class="chip-swatch" style="background:#fff;border-color:#bbb;"></span>Polaroid</button>
-        <button class="chip" data-eframe="obsidian" onclick="setEdFrame('obsidian')"><span class="chip-swatch" style="background:#0a0a0d;border-color:#7dd3fc;"></span>Obsidian Gold</button>
-        <button class="chip" data-eframe="retro" onclick="setEdFrame('retro')"><span class="chip-swatch" style="background:#141414;border-color:#f4b942;"></span>Retro Film</button>
-        <button class="chip" data-eframe="newspaper" onclick="setEdFrame('newspaper')"><span class="chip-swatch" style="background:#f1ede4;border-color:#1a1a1a;"></span>Wedding Times</button>
-        <button class="chip" data-eframe="blush" onclick="setEdFrame('blush')"><span class="chip-swatch" style="background:#fce4ec;border-color:#d86c8e;"></span>Blush Cute</button>
-        <button class="chip" data-eframe="sage" onclick="setEdFrame('sage')"><span class="chip-swatch" style="background:#3e5245;border-color:#ece7dc;"></span>Matcha Sage</button>
-        <button class="chip" data-eframe="sky" onclick="setEdFrame('sky')"><span class="chip-swatch" style="background:#e3f2fd;border-color:#5b9bd5;"></span>Sky Picnic</button>
+        <button class="chip" data-eframe="burgundy" onclick="setEdFrame('burgundy')"><span class="chip-swatch" style="background:#3a0915;border-color:#d4af37;"></span>Burgundy Velvet</button>
+        <button class="chip" data-eframe="coquette" onclick="setEdFrame('coquette')"><span class="chip-swatch" style="background:#faf6ee;border-color:#7a1c2e;"></span>Coquette Cream</button>
+        <button class="chip" data-eframe="film" onclick="setEdFrame('film')"><span class="chip-swatch" style="background:#111;border-color:#d4af37;"></span>35mm Noir</button>
+        <button class="chip" data-eframe="ivory" onclick="setEdFrame('ivory')"><span class="chip-swatch" style="background:#f6f2ea;border-color:#9a7624;"></span>Editorial Ivory</button>
+        <button class="chip" data-eframe="obsidian" onclick="setEdFrame('obsidian')"><span class="chip-swatch" style="background:#0d0d10;border-color:#d4af37;"></span>Obsidian Gold</button>
       </div>
       <div class="btn-group" style="margin-top:10px;">
         <button class="btn btn-outline" onclick="requestCloseCurrentView()">Batal</button>
@@ -858,21 +842,64 @@
     }
 
     /* =====================================================================
-       HELPER ORNAMEN SAFE-ZONE (10 TEMA SERAGAM)
+       HELPER TEKSTUR & LINE-ART EDITORIAL (GAYA 4 REFERENSI)
        ===================================================================== */
-    function drawMiniHeart(ctx, cx, cy, sz, color) {
-      ctx.save(); ctx.translate(cx, cy); ctx.fillStyle = color;
-      ctx.beginPath(); ctx.moveTo(0, sz * 0.35);
-      ctx.bezierCurveTo(-sz, -sz * 0.45, -sz * 0.55, -sz * 1.1, 0, -sz * 0.45);
-      ctx.bezierCurveTo(sz * 0.55, -sz * 1.1, sz, -sz * 0.45, 0, sz * 0.35);
-      ctx.fill(); ctx.restore();
+    let cachedNoiseCanvas = null;
+    function getPaperNoisePattern(ctx, alpha = 0.045) {
+      if (!cachedNoiseCanvas) {
+        cachedNoiseCanvas = document.createElement("canvas");
+        cachedNoiseCanvas.width = 140; cachedNoiseCanvas.height = 140;
+        const nctx = cachedNoiseCanvas.getContext("2d");
+        const imgData = nctx.createImageData(140, 140);
+        for (let i = 0; i < imgData.data.length; i += 4) {
+          const v = Math.random() * 255;
+          imgData.data[i] = v; imgData.data[i + 1] = v; imgData.data[i + 2] = v; imgData.data[i + 3] = 255;
+        }
+        nctx.putImageData(imgData, 0, 0);
+      }
+      ctx.save(); ctx.globalAlpha = alpha;
+      const pat = ctx.createPattern(cachedNoiseCanvas, "repeat");
+      ctx.fillStyle = pat; ctx.fillRect(0, 0, ctx.canvas.width, ctx.canvas.height);
+      ctx.restore();
     }
-    function drawMiniLeaf(ctx, x, y, rot, s, color) {
-      ctx.save(); ctx.translate(x, y); ctx.rotate(rot); ctx.scale(s, s);
-      ctx.fillStyle = color; ctx.beginPath(); ctx.moveTo(0, 0);
-      ctx.quadraticCurveTo(18, -32, 0, -72); ctx.quadraticCurveTo(-18, -32, 0, 0);
-      ctx.fill(); ctx.restore();
+
+    // Garis gelombang suara tipis (Spotify-inspired) untuk Burgundy Velvet (Ref. 2)
+    function drawWaveform(ctx, cx, cy, scale, color) {
+      ctx.save(); ctx.fillStyle = color;
+      const heights = [6, 12, 18, 10, 22, 14, 24, 11, 19, 25, 13, 18, 9, 22, 15, 12, 20, 8, 14, 6];
+      const gap = 8 * scale, bw = 3.2 * scale;
+      const totalW = heights.length * gap;
+      heights.forEach((h, i) => {
+        const x = cx - totalW / 2 + i * gap;
+        const bh = h * scale;
+        ctx.beginPath(); ctx.roundRect(x, cy - bh / 2, bw, bh, 99); ctx.fill();
+      });
+      ctx.restore();
     }
+
+    // Pita & garis lengkung hand-drawn tinta marun (Ref. 3 - Coquette Cream)
+    function drawRibbonLineArt(ctx, cw, ch, scale, color) {
+      ctx.save(); ctx.strokeStyle = color; ctx.lineWidth = 2.4 * scale; ctx.lineCap = "round"; ctx.lineJoin = "round";
+      // Garis gelombang atas
+      ctx.beginPath();
+      ctx.moveTo(46 * scale, 52 * scale);
+      ctx.bezierCurveTo(cw * 0.25, 34 * scale, cw * 0.38, 66 * scale, cw * 0.52, 46 * scale);
+      ctx.bezierCurveTo(cw * 0.68, 28 * scale, cw * 0.82, 62 * scale, cw - 46 * scale, 48 * scale);
+      ctx.stroke();
+      // Pita kecil di sudut kiri atas
+      const bx = cw * 0.26, by = 48 * scale;
+      ctx.beginPath(); ctx.moveTo(bx, by); ctx.bezierCurveTo(bx - 26 * scale, by - 22 * scale, bx - 32 * scale, by + 12 * scale, bx, by); ctx.stroke();
+      ctx.beginPath(); ctx.moveTo(bx, by); ctx.bezierCurveTo(bx + 26 * scale, by - 22 * scale, bx + 32 * scale, by + 12 * scale, bx, by); ctx.stroke();
+      ctx.beginPath(); ctx.moveTo(bx, by); ctx.lineTo(bx - 14 * scale, by + 24 * scale); ctx.moveTo(bx, by); ctx.lineTo(bx + 16 * scale, by + 22 * scale); ctx.stroke();
+      // Garis gelombang bawah
+      ctx.beginPath();
+      ctx.moveTo(46 * scale, ch - 46 * scale);
+      ctx.bezierCurveTo(cw * 0.26, ch - 64 * scale, cw * 0.44, ch - 26 * scale, cw * 0.58, ch - 48 * scale);
+      ctx.bezierCurveTo(cw * 0.74, ch - 68 * scale, cw * 0.88, ch - 30 * scale, cw - 46 * scale, ch - 48 * scale);
+      ctx.stroke();
+      ctx.restore();
+    }
+
     function roundRectPath(ctx, x, y, w, h, r) {
       ctx.beginPath(); ctx.moveTo(x + r, y); ctx.lineTo(x + w - r, y); ctx.quadraticCurveTo(x + w, y, x + w, y + r);
       ctx.lineTo(x + w, y + h - r); ctx.quadraticCurveTo(x + w, y + h, x + w - r, y + h); ctx.lineTo(x + r, y + h);
@@ -899,18 +926,17 @@
     }
 
     /* =====================================================================
-       UNIFIED FRAME & LAYOUT ENGINE (5 MODES x 10 IDENTICAL THEMES)
+       UNIFIED FRAME & LAYOUT ENGINE (5 MODES x 6 EDITORIAL THEMES)
        ===================================================================== */
     function getUnifiedLayout(mode, theme, scale = 1) {
-      const GAP = Math.round(32 * scale);
+      const GAP = Math.round(28 * scale);
       const isNone = theme === "none";
-      const isRetro = theme === "retro";
-      const isNews = theme === "newspaper";
-      const isPol = theme === "polaroid";
-      const isMin = theme === "minimal";
-      const PAD_X = isNone ? (mode === "single" ? 0 : Math.round(20 * scale)) : (isRetro ? Math.round(104 * scale) : Math.round(62 * scale));
-      const PAD_TOP = isNone ? (mode === "single" ? 0 : Math.round(20 * scale)) : (isNews ? Math.round(200 * scale) : (isMin ? Math.round(58 * scale) : Math.round(126 * scale)));
-      const PAD_BOT = isNone ? (mode === "single" ? 0 : Math.round(20 * scale)) : (isPol ? Math.round(260 * scale) : (isMin ? Math.round(180 * scale) : Math.round(200 * scale)));
+      const isFilm = theme === "film";
+      const isIvory = theme === "ivory";
+      const isCoq = theme === "coquette";
+      const PAD_X = isNone ? (mode === "single" ? 0 : Math.round(16 * scale)) : (isFilm ? Math.round(84 * scale) : Math.round(52 * scale));
+      const PAD_TOP = isNone ? (mode === "single" ? 0 : Math.round(16 * scale)) : (isIvory ? Math.round(52 * scale) : (isCoq ? Math.round(92 * scale) : Math.round(108 * scale)));
+      const PAD_BOT = isNone ? (mode === "single" ? 0 : Math.round(16 * scale)) : (isIvory ? Math.round(168 * scale) : Math.round(200 * scale));
 
       let cw = 0, ch = 0, slots = [];
       if (mode === "single") {
@@ -952,7 +978,7 @@
 
       const layout = getUnifiedLayout(mode, theme, scale);
       const { cw, ch, slots, PAD_X } = layout;
-      const extraH = missionText ? Math.round(90 * scale) : 0;
+      const extraH = missionText ? Math.round(80 * scale) : 0;
       const totalH = ch + extraH;
       if (canvas.width !== cw || canvas.height !== totalH) { canvas.width = cw; canvas.height = totalH; }
       const ctx = canvas.getContext("2d");
@@ -961,75 +987,43 @@
       if (theme === "none") {
         ctx.fillStyle = "#111"; ctx.fillRect(0, 0, cw, totalH);
       } else if (theme === "burgundy") {
-        const g = ctx.createLinearGradient(0, 0, cw, totalH); g.addColorStop(0, "#4e0f1f"); g.addColorStop(0.5, "#2b0610"); g.addColorStop(1, "#3f0c19");
+        // Burgundy Velvet (Ref. 2 & 4): marun pekat bertekstur tanpa border kotak kaku
+        const g = ctx.createRadialGradient(cw / 2, totalH * 0.4, cw * 0.1, cw / 2, totalH / 2, totalH * 0.72);
+        g.addColorStop(0, "#4f1020"); g.addColorStop(1, "#26050d");
         ctx.fillStyle = g; ctx.fillRect(0, 0, cw, totalH);
-        ctx.strokeStyle = "#d4af37"; ctx.lineWidth = 4 * scale; ctx.strokeRect(20 * scale, 20 * scale, cw - 40 * scale, totalH - 40 * scale);
-        ctx.strokeStyle = "rgba(240,215,140,0.5)"; ctx.lineWidth = 1.5 * scale; ctx.strokeRect(32 * scale, 32 * scale, cw - 64 * scale, totalH - 64 * scale);
-        ctx.fillStyle = "#f0d78c"; ctx.font = `600 ${Math.round(20 * scale)}px "Plus Jakarta Sans", sans-serif`;
-        ctx.fillText("✦   THE WEDDING OF   ✦", cw / 2, 82 * scale);
-      } else if (theme === "minimal") {
-        ctx.fillStyle = "#f8f4ec"; ctx.fillRect(0, 0, cw, totalH);
-      } else if (theme === "polaroid") {
-        ctx.fillStyle = "#ffffff"; ctx.fillRect(0, 0, cw, totalH);
-        ctx.fillStyle = "#9a7624"; ctx.font = `600 ${Math.round(19 * scale)}px "Plus Jakarta Sans", sans-serif`;
-        ctx.fillText("THE WEDDING OF", cw / 2, 80 * scale);
-      } else if (theme === "obsidian") {
-        ctx.fillStyle = "#08080b"; ctx.fillRect(0, 0, cw, totalH);
-        ctx.strokeStyle = "#d4af37"; ctx.lineWidth = 3 * scale; ctx.strokeRect(20 * scale, 20 * scale, cw - 40 * scale, totalH - 40 * scale);
-        ctx.strokeStyle = "rgba(125,211,252,0.55)"; ctx.lineWidth = 1.5 * scale; ctx.strokeRect(32 * scale, 32 * scale, cw - 64 * scale, totalH - 64 * scale);
-        ctx.fillStyle = "#7dd3fc"; ctx.font = `600 ${Math.round(20 * scale)}px "Plus Jakarta Sans", sans-serif`;
-        ctx.fillText("◆   HAYYUN & LILIS   ◆", cw / 2, 82 * scale);
-      } else if (theme === "retro") {
-        ctx.fillStyle = "#121212"; ctx.fillRect(0, 0, cw, totalH);
-        ctx.fillStyle = "#e8e8e8";
-        for (let y = 50 * scale; y < totalH - 50 * scale; y += 98 * scale) {
-          roundRectPath(ctx, 24 * scale, y, 42 * scale, 56 * scale, 7 * scale); ctx.fill();
-          roundRectPath(ctx, cw - 66 * scale, y, 42 * scale, 56 * scale, 7 * scale); ctx.fill();
+        getPaperNoisePattern(ctx, 0.055);
+        // Waveform dekoratif di atas
+        drawWaveform(ctx, cw / 2, 54 * scale, 0.85 * scale, "rgba(240,215,140,0.78)");
+      } else if (theme === "coquette") {
+        // Coquette Cream (Ref. 3): putih gading hangat + coretan pita tipis marun
+        ctx.fillStyle = "#faf6ee"; ctx.fillRect(0, 0, cw, totalH);
+        getPaperNoisePattern(ctx, 0.032);
+        drawRibbonLineArt(ctx, cw, totalH, scale, "rgba(122, 28, 46, 0.72)");
+      } else if (theme === "film") {
+        // 35mm Noir Film (Ref. 1): hitam pekat + lubang film analog proporsional
+        ctx.fillStyle = "#0e0e0f"; ctx.fillRect(0, 0, cw, totalH);
+        ctx.fillStyle = "#f2eee6";
+        const holeW = 28 * scale, holeH = 42 * scale;
+        for (let y = 42 * scale; y < totalH - 42 * scale; y += 78 * scale) {
+          roundRectPath(ctx, 26 * scale, y, holeW, holeH, 5 * scale); ctx.fill();
+          roundRectPath(ctx, cw - 26 * scale - holeW, y, holeW, holeH, 5 * scale); ctx.fill();
         }
-        ctx.fillStyle = "#f4b942"; ctx.font = `700 ${Math.round(22 * scale)}px "Courier Prime", monospace`;
-        ctx.fillText("KODAK GOLD 400  •  WEDDING FILM", cw / 2, 74 * scale);
-      } else if (theme === "newspaper") {
-        ctx.fillStyle = "#f2ede2"; ctx.fillRect(0, 0, cw, totalH);
-        ctx.strokeStyle = "#1f1d1a"; ctx.lineWidth = 5 * scale; ctx.strokeRect(20 * scale, 20 * scale, cw - 40 * scale, totalH - 40 * scale);
-        ctx.lineWidth = 2 * scale; ctx.strokeRect(30 * scale, 30 * scale, cw - 60 * scale, totalH - 60 * scale);
-        ctx.fillStyle = "#1a1815"; ctx.font = `700 ${Math.round(52 * scale)}px "Playfair Display", serif`;
-        ctx.fillText("The Wedding Times", cw / 2, 102 * scale);
-        ctx.fillRect(PAD_X, 124 * scale, cw - PAD_X * 2, 3 * scale);
-        ctx.font = `700 ${Math.round(18 * scale)}px "Plus Jakarta Sans", sans-serif`;
-        ctx.fillText("EDISI SPESIAL  ·  27 DESEMBER 2026  ·  SALASSAE", cw / 2, 158 * scale);
-        ctx.fillRect(PAD_X, 174 * scale, cw - PAD_X * 2, 1.5 * scale);
-      } else if (theme === "blush") {
-        ctx.fillStyle = "#fff0f4"; ctx.fillRect(0, 0, cw, totalH);
-        ctx.strokeStyle = "#e899b1"; ctx.lineWidth = 3 * scale;
-        ctx.setLineDash([12 * scale, 8 * scale]);
-        ctx.strokeRect(22 * scale, 22 * scale, cw - 44 * scale, totalH - 44 * scale);
-        ctx.setLineDash([]);
-        drawMiniHeart(ctx, cw / 2 - 148 * scale, 74 * scale, 11 * scale, "#d86c8e");
-        drawMiniHeart(ctx, cw / 2 + 148 * scale, 74 * scale, 11 * scale, "#d86c8e");
-        ctx.fillStyle = "#b5486b"; ctx.font = `600 ${Math.round(19 * scale)}px "Plus Jakarta Sans", sans-serif`;
-        ctx.fillText("SWEET MOMENTS  •  H & L", cw / 2, 78 * scale);
-      } else if (theme === "sage") {
-        ctx.fillStyle = "#eef2ec"; ctx.fillRect(0, 0, cw, totalH);
-        ctx.strokeStyle = "#5c7562"; ctx.lineWidth = 2.5 * scale;
-        ctx.strokeRect(24 * scale, 24 * scale, cw - 48 * scale, totalH - 48 * scale);
-        drawMiniLeaf(ctx, 56 * scale, 98 * scale, -0.6, 0.72 * scale, "rgba(62,82,69,0.28)");
-        drawMiniLeaf(ctx, cw - 56 * scale, 98 * scale, 0.6, 0.72 * scale, "rgba(62,82,69,0.28)");
-        ctx.fillStyle = "#3e5245"; ctx.font = `600 ${Math.round(19 * scale)}px "Plus Jakarta Sans", sans-serif`;
-        ctx.fillText("THE WEDDING OF", cw / 2, 78 * scale);
-      } else if (theme === "sky") {
-        ctx.fillStyle = "#e8f4fc"; ctx.fillRect(0, 0, cw, totalH);
-        ctx.fillStyle = "rgba(91,155,213,0.14)";
-        const step = 36 * scale;
-        for (let x = 0; x < cw; x += step * 2) ctx.fillRect(x, 0, step, totalH);
-        for (let y = 0; y < totalH; y += step * 2) ctx.fillRect(0, y, cw, step);
-        ctx.fillStyle = "#ffffff"; ctx.fillRect(28 * scale, 28 * scale, cw - 56 * scale, totalH - 56 * scale);
-        ctx.strokeStyle = "#6ca6d9"; ctx.lineWidth = 2.5 * scale;
-        ctx.strokeRect(28 * scale, 28 * scale, cw - 56 * scale, totalH - 56 * scale);
-        ctx.fillStyle = "#3d72a4"; ctx.font = `600 ${Math.round(19 * scale)}px "Plus Jakarta Sans", sans-serif`;
-        ctx.fillText("OUR HAPPY DAY  ☁", cw / 2, 78 * scale);
+        ctx.fillStyle = "rgba(212,175,55,0.75)";
+        ctx.font = `700 ${Math.round(16 * scale)}px "Courier Prime", monospace`;
+        ctx.fillText("ILFORD 400  •  27.12.26", cw / 2, 62 * scale);
+      } else if (theme === "ivory") {
+        // Editorial Ivory (Ref. 1 kanan): super bersih dengan whitespace lega
+        ctx.fillStyle = "#f6f2ea"; ctx.fillRect(0, 0, cw, totalH);
+        getPaperNoisePattern(ctx, 0.028);
+      } else if (theme === "obsidian") {
+        ctx.fillStyle = "#0b0b0e"; ctx.fillRect(0, 0, cw, totalH);
+        getPaperNoisePattern(ctx, 0.045);
+        ctx.fillStyle = "rgba(240,215,140,0.68)";
+        ctx.font = `500 ${Math.round(15 * scale)}px "Plus Jakarta Sans", sans-serif`;
+        ctx.fillText("THE WEDDING OF", cw / 2, 64 * scale);
       }
 
-      const isLight = ["minimal", "polaroid", "newspaper", "blush", "sage", "sky"].includes(theme);
+      const isLight = (theme === "coquette" || theme === "ivory");
       slots.forEach((s, idx) => {
         ctx.save();
         if (sources[idx]) {
@@ -1037,63 +1031,77 @@
         } else if (liveVideo && idx === activeIdx && liveVideo.readyState >= 2) {
           drawCoverMedia(ctx, liveVideo, s.x, s.y, s.w, s.h, filterKey, mirrorLive);
         } else {
-          ctx.fillStyle = isLight ? "rgba(0,0,0,0.07)" : "rgba(255,255,255,0.08)";
+          ctx.fillStyle = isLight ? "rgba(0,0,0,0.05)" : "rgba(255,255,255,0.07)";
           ctx.fillRect(s.x, s.y, s.w, s.h);
-          ctx.fillStyle = isLight ? "rgba(74,14,28,0.45)" : "rgba(240,215,140,0.55)";
+          ctx.fillStyle = isLight ? "rgba(74,14,28,0.35)" : "rgba(240,215,140,0.45)";
           ctx.textAlign = "center"; ctx.textBaseline = "middle";
-          ctx.font = `700 ${Math.round(Math.min(s.w, s.h) * 0.18)}px "Cinzel", serif`;
+          ctx.font = `500 ${Math.round(Math.min(s.w, s.h) * 0.14)}px "Cinzel", serif`;
           ctx.fillText(`${idx + 1}`, s.x + s.w / 2, s.y + s.h / 2);
           ctx.textBaseline = "alphabetic";
         }
         ctx.restore();
 
+        // Highlight slot aktif hanya saat live camera
         if (idx === activeIdx && liveVideo && mode !== "single") {
-          ctx.strokeStyle = "#f0d78c"; ctx.lineWidth = 5 * scale; ctx.strokeRect(s.x, s.y, s.w, s.h);
-        } else if (theme === "burgundy") { ctx.strokeStyle = "#d4af37"; ctx.lineWidth = 3 * scale; ctx.strokeRect(s.x, s.y, s.w, s.h); }
-        else if (theme === "obsidian") { ctx.strokeStyle = "rgba(125,211,252,0.7)"; ctx.lineWidth = 2.5 * scale; ctx.strokeRect(s.x, s.y, s.w, s.h); }
-        else if (theme === "polaroid") { ctx.strokeStyle = "#e0d8cc"; ctx.lineWidth = 2 * scale; ctx.strokeRect(s.x, s.y, s.w, s.h); }
-        else if (theme === "newspaper") { ctx.strokeStyle = "#1a1815"; ctx.lineWidth = 2.5 * scale; ctx.strokeRect(s.x, s.y, s.w, s.h); }
-        else if (theme === "blush") { ctx.strokeStyle = "#f2b8cb"; ctx.lineWidth = 2.5 * scale; ctx.strokeRect(s.x, s.y, s.w, s.h); }
-        else if (theme === "sage") { ctx.strokeStyle = "#8fa393"; ctx.lineWidth = 2 * scale; ctx.strokeRect(s.x, s.y, s.w, s.h); }
-        else if (theme === "sky") { ctx.strokeStyle = "#8ec0e8"; ctx.lineWidth = 2 * scale; ctx.strokeRect(s.x, s.y, s.w, s.h); }
-        else if (theme === "retro") {
-          ctx.fillStyle = "#f4b942"; ctx.font = `700 ${Math.round(24 * scale)}px "Courier Prime", monospace`; ctx.textAlign = "left";
-          ctx.fillText(`0${idx + 1}A`, s.x + 18 * scale, s.y + 38 * scale);
+          ctx.strokeStyle = "rgba(240,215,140,0.85)"; ctx.lineWidth = 4 * scale; ctx.strokeRect(s.x, s.y, s.w, s.h);
         }
       });
 
+      // Tipografi Editorial (kecil, bernapas, tidak berteriak)
       ctx.textAlign = "center";
       if (theme === "burgundy") {
-        ctx.fillStyle = "#fdf8f2"; ctx.font = `700 ${Math.round(52 * scale)}px Cinzel, serif`; ctx.fillText("Hayyun & Lilis", cw / 2, ch - 96 * scale);
-        ctx.fillStyle = "#d4af37"; ctx.font = `600 ${Math.round(21 * scale)}px "Plus Jakarta Sans", sans-serif`; ctx.fillText(`27 · 12 · 2026   •   Oleh: ${guestName}`, cw / 2, ch - 54 * scale);
-      } else if (theme === "minimal") {
-        ctx.fillStyle = "#4a0e1c"; ctx.font = `700 ${Math.round(48 * scale)}px Cinzel, serif`; ctx.fillText("Hayyun & Lilis", cw / 2, ch - 92 * scale);
-        ctx.fillStyle = "#9a7624"; ctx.font = `600 ${Math.round(20 * scale)}px "Plus Jakarta Sans", sans-serif`; ctx.fillText(`27 · 12 · 2026   •   Oleh: ${guestName}`, cw / 2, ch - 50 * scale);
-      } else if (theme === "polaroid") {
-        ctx.fillStyle = "#4a0e1c"; ctx.font = `700 ${Math.round(58 * scale)}px Cinzel, serif`; ctx.fillText("Hayyun & Lilis", cw / 2, ch - 138 * scale);
-        ctx.fillStyle = "#8b6b21"; ctx.font = `500 ${Math.round(22 * scale)}px "Plus Jakarta Sans", sans-serif`; ctx.fillText(`27 · 12 · 2026   •   Oleh: ${guestName}`, cw / 2, ch - 90 * scale);
-        if (missionText) {
-          ctx.fillStyle = "#4a0e1c"; ctx.font = `italic 500 ${Math.round(23 * scale)}px "Plus Jakarta Sans", sans-serif`;
-          wrapTextMulti(ctx, `"Misi: ${missionText}"`, cw - 120 * scale, 2).forEach((ln, i) => ctx.fillText(ln, cw / 2, ch - 30 * scale + i * 30 * scale));
-        }
+        ctx.fillStyle = "rgba(253,248,242,0.8)";
+        ctx.font = `500 ${Math.round(14 * scale)}px "Plus Jakarta Sans", sans-serif`;
+        ctx.fillText("THE WEDDING OF", cw / 2, ch - 118 * scale);
+        ctx.fillStyle = "#fdf8f2";
+        ctx.font = `600 ${Math.round(38 * scale)}px "Cinzel", serif`;
+        ctx.fillText("HAYYUN & LILIS", cw / 2, ch - 76 * scale);
+        ctx.fillStyle = "rgba(240,215,140,0.85)";
+        ctx.font = `400 ${Math.round(15 * scale)}px "Plus Jakarta Sans", sans-serif`;
+        ctx.fillText(`27 DECEMBER 2026  ·  ${guestName}`, cw / 2, ch - 42 * scale);
+      } else if (theme === "coquette") {
+        ctx.fillStyle = "rgba(122,28,46,0.75)";
+        ctx.font = `500 ${Math.round(13 * scale)}px "Plus Jakarta Sans", sans-serif`;
+        ctx.fillText("THE WEDDING OF", cw / 2, ch - 126 * scale);
+        ctx.fillStyle = "#6e1627";
+        ctx.font = `400 ${Math.round(52 * scale)}px "Great Vibes", cursive`;
+        ctx.fillText("Hayyun & Lilis", cw / 2, ch - 76 * scale);
+        ctx.fillStyle = "rgba(122,28,46,0.72)";
+        ctx.font = `500 ${Math.round(14 * scale)}px "Plus Jakarta Sans", sans-serif`;
+        ctx.fillText(`27 . 12 . 2026  ·  ${guestName}`, cw / 2, ch - 42 * scale);
+      } else if (theme === "film") {
+        ctx.fillStyle = "#f2eee6";
+        ctx.font = `400 ${Math.round(30 * scale)}px "Courier Prime", monospace`;
+        ctx.fillText("Hayyun & Lilis", cw / 2, ch - 94 * scale);
+        ctx.fillStyle = "rgba(212,175,55,0.8)";
+        ctx.font = `400 ${Math.round(15 * scale)}px "Courier Prime", monospace`;
+        ctx.fillText(`27 DEC 2026  •  BY ${guestName.toUpperCase()}`, cw / 2, ch - 56 * scale);
+      } else if (theme === "ivory") {
+        ctx.textAlign = "left";
+        ctx.fillStyle = "#3a1b20";
+        ctx.font = `600 ${Math.round(24 * scale)}px "Cinzel", serif`;
+        ctx.fillText("HAYYUN & LILIS", PAD_X, ch - 84 * scale);
+        ctx.fillStyle = "#8a7560";
+        ctx.font = `400 ${Math.round(14 * scale)}px "Plus Jakarta Sans", sans-serif`;
+        ctx.fillText(`Oleh: ${guestName}`, PAD_X, ch - 54 * scale);
+        ctx.textAlign = "right";
+        ctx.fillStyle = "#8a7560";
+        ctx.font = `500 ${Math.round(16 * scale)}px "Courier Prime", monospace`;
+        ctx.fillText("27.12.26", cw - PAD_X, ch - 72 * scale);
+        ctx.textAlign = "center";
       } else if (theme === "obsidian") {
-        ctx.fillStyle = "#f0d78c"; ctx.font = `700 ${Math.round(52 * scale)}px Cinzel, serif`; ctx.fillText("Hayyun & Lilis", cw / 2, ch - 96 * scale);
-        ctx.fillStyle = "#7dd3fc"; ctx.font = `600 ${Math.round(20 * scale)}px "Plus Jakarta Sans", sans-serif`; ctx.fillText(`27 · 12 · 2026   •   Oleh: ${guestName}`, cw / 2, ch - 54 * scale);
-      } else if (theme === "retro") {
-        ctx.fillStyle = "#f4b942"; ctx.font = `700 ${Math.round(38 * scale)}px "Courier Prime", monospace`; ctx.fillText("HAYYUN & LILIS  '26", cw / 2, ch - 94 * scale);
-        ctx.font = `400 ${Math.round(21 * scale)}px "Courier Prime", monospace`; ctx.fillText(`27 DEC 2026  •  BY ${guestName.toUpperCase()}`, cw / 2, ch - 52 * scale);
-      } else if (theme === "newspaper") {
-        ctx.fillStyle = "#1a1815"; ctx.font = `italic 700 ${Math.round(38 * scale)}px "Playfair Display", serif`; ctx.fillText("“Resmi Menikah & Bahagia Selamanya”", cw / 2, ch - 94 * scale);
-        ctx.font = `600 ${Math.round(20 * scale)}px "Plus Jakarta Sans", sans-serif`; ctx.fillText(`Dokumentasi oleh: ${guestName}`, cw / 2, ch - 50 * scale);
-      } else if (theme === "blush") {
-        ctx.fillStyle = "#b5486b"; ctx.font = `700 ${Math.round(48 * scale)}px Cinzel, serif`; ctx.fillText("Hayyun & Lilis", cw / 2, ch - 94 * scale);
-        ctx.fillStyle = "#d86c8e"; ctx.font = `600 ${Math.round(20 * scale)}px "Plus Jakarta Sans", sans-serif`; ctx.fillText(`27 · 12 · 2026   •   Oleh: ${guestName}`, cw / 2, ch - 52 * scale);
-      } else if (theme === "sage") {
-        ctx.fillStyle = "#2f4235"; ctx.font = `700 ${Math.round(48 * scale)}px Cinzel, serif`; ctx.fillText("Hayyun & Lilis", cw / 2, ch - 94 * scale);
-        ctx.fillStyle = "#5c7562"; ctx.font = `600 ${Math.round(20 * scale)}px "Plus Jakarta Sans", sans-serif`; ctx.fillText(`27 · 12 · 2026   •   Oleh: ${guestName}`, cw / 2, ch - 52 * scale);
-      } else if (theme === "sky") {
-        ctx.fillStyle = "#2f5f8c"; ctx.font = `700 ${Math.round(48 * scale)}px Cinzel, serif`; ctx.fillText("Hayyun & Lilis", cw / 2, ch - 94 * scale);
-        ctx.fillStyle = "#5b9bd5"; ctx.font = `600 ${Math.round(20 * scale)}px "Plus Jakarta Sans", sans-serif`; ctx.fillText(`27 · 12 · 2026   •   Oleh: ${guestName}`, cw / 2, ch - 52 * scale);
+        ctx.fillStyle = "#f0d78c";
+        ctx.font = `500 ${Math.round(34 * scale)}px "Cinzel", serif`;
+        ctx.fillText("HAYYUN & LILIS", cw / 2, ch - 92 * scale);
+        ctx.fillStyle = "rgba(253,248,242,0.65)";
+        ctx.font = `400 ${Math.round(15 * scale)}px "Plus Jakarta Sans", sans-serif`;
+        ctx.fillText(`27 DECEMBER 2026  ·  ${guestName}`, cw / 2, ch - 52 * scale);
+      }
+
+      if (missionText && theme !== "none") {
+        ctx.fillStyle = isLight ? "#5c1b28" : "rgba(240,215,140,0.9)";
+        ctx.font = `italic 500 ${Math.round(20 * scale)}px "Cormorant Garamond", serif`;
+        wrapTextMulti(ctx, `"Misi: ${missionText}"`, cw - 120 * scale, 2).forEach((ln, i) => ctx.fillText(ln, cw / 2, ch + 14 * scale + i * 26 * scale));
       }
     }
 
@@ -1243,7 +1251,6 @@
       if (mode === "single") {
         activeSlotIdx = 0; liveShotImgs = []; pbShots = [];
       } else {
-        // Otomatis isi slot dari hasil foto sebelumnya di mode 1 Foto
         const targetCount = getStudioTargetCount();
         const takeCount = Math.min(photoQueue.length, targetCount);
         const selected = photoQueue.slice(0, takeCount);
@@ -1322,10 +1329,7 @@
     async function handleStudioShutter() {
       if (camRunning) return;
       if (camMode === "single") {
-        if (studioSelectedImg) {
-          clearStudioPreview();
-          return;
-        }
+        if (studioSelectedImg) { clearStudioPreview(); return; }
         if (photoQueue.length >= MAX_PHOTOS) { showToast(`Maksimal ${MAX_PHOTOS} foto per unggahan`, "error"); return; }
         const raw = await grabHighResShot(); if (!raw) return;
         const img = await loadImage(raw);
@@ -1336,7 +1340,6 @@
         showToast(`Foto #${photoQueue.length} tersimpan!`, "success");
       } else {
         const count = getStudioTargetCount();
-        // Jika semua slot sudah terisi otomatis, tekan Shutter langsung membuka hasil kolase
         if (pbShots.length >= count) {
           stopCameraStream();
           document.getElementById("cameraModal").style.display = "none";
@@ -1398,7 +1401,6 @@
     }
     async function setPbTheme(theme) {
       if (pbBusy) return; camFrameKey = theme;
-      if (theme === "newspaper") { camFilterKey = "mono400"; document.querySelectorAll("#pbFilterRow .chip").forEach(c => c.classList.toggle("active", c.dataset.pbfilter === "mono400")); }
       resetPbUploadState(); document.querySelectorAll("#pbThemeRow .chip").forEach(c => c.classList.toggle("active", c.dataset.pbtheme === theme)); await renderPbComposite();
     }
     async function setPbFilter(filter) { if (pbBusy) return; camFilterKey = filter; resetPbUploadState(); document.querySelectorAll("#pbFilterRow .chip").forEach(c => c.classList.toggle("active", c.dataset.pbfilter === filter)); await renderPbComposite(); }
@@ -1435,7 +1437,7 @@
     }
     async function pbDownloadOnly() { if (!pbFinalDataUrl || pbBusy) return; await uploadPbIfNeeded(); triggerDownload(pbFinalDataUrl, `Kolase-Hayyun-Lilis_${camMode}_${camFrameKey}.jpg`); showToast("Foto berhasil diunduh ke HP!", "success"); }
 
-    /* ======= KARTU UCAPAN & DOA (10 TEMA SERAGAM SAFE-ZONE) ======= */
+    /* ======= KARTU UCAPAN & DOA (6 TEMA EDITORIAL) ======= */
     function enterWishMode() {
       getGuestNameFromCover();
       document.getElementById("coverScreen").style.display = "none"; document.getElementById("missionScreen").style.display = "none";
@@ -1464,82 +1466,58 @@
       const t = wishTheme; ctx.textAlign = "center";
 
       const cfg = {
-        none:      { bg: "#fdfaf4", border: "#e2d8c5", accent: "#8c6d23", text: "#2c1c12", sub: "#6e5a49", label: "UCAPAN & DOA", headFont: 'Cinzel, serif', bodyFont: '"Cormorant Garamond", serif' },
-        burgundy:  { bg: "radial",  border: "#d4af37", accent: "#f0d78c", text: "#fdf8f2", sub: "rgba(253,248,242,0.75)", label: "✦   DOA & UCAPAN   ✦", headFont: 'Cinzel, serif', bodyFont: '"Cormorant Garamond", serif' },
-        minimal:   { bg: "#f8f4ec", border: "#c8b795", accent: "#9a7624", text: "#4a0e1c", sub: "#7a6652", label: "UNTUK HAYYUN & LILIS", headFont: 'Cinzel, serif', bodyFont: '"Cormorant Garamond", serif' },
-        polaroid:  { bg: "#e8e0d5", border: "#ffffff", accent: "#8b6b21", text: "#3b1720", sub: "#705c4e", label: "POLAROID WISH", headFont: 'Cinzel, serif', bodyFont: '"Cormorant Garamond", serif' },
-        obsidian:  { bg: "#08080b", border: "#d4af37", accent: "#7dd3fc", text: "#faf8f3", sub: "rgba(250,248,243,0.72)", label: "◆   DOA TERBAIK   ◆", headFont: 'Cinzel, serif', bodyFont: '"Cormorant Garamond", serif' },
-        retro:     { bg: "#141414", border: "#f4b942", accent: "#f4b942", text: "#f2efe9", sub: "#b8b2a6", label: "FILM NOTE  •  27 DEC '26", headFont: '"Courier Prime", monospace', bodyFont: '"Courier Prime", monospace' },
-        newspaper: { bg: "#f2ede2", border: "#1a1815", accent: "#1a1815", text: "#1a1815", sub: "#4d483f", label: "The Wedding Times", headFont: '"Playfair Display", serif', bodyFont: '"Cormorant Garamond", serif' },
-        blush:     { bg: "#fff0f4", border: "#e899b1", accent: "#d86c8e", text: "#6e2c42", sub: "#9c5970", label: "WITH LOVE & PRAYERS", headFont: 'Cinzel, serif', bodyFont: '"Cormorant Garamond", serif' },
-        sage:      { bg: "#384b3e", border: "#d8dfd6", accent: "#e4eadf", text: "#f4f6f2", sub: "rgba(244,246,242,0.76)", label: "BLESSINGS & WISHES", headFont: 'Cinzel, serif', bodyFont: '"Cormorant Garamond", serif' },
-        sky:       { bg: "#e8f4fc", border: "#6ca6d9", accent: "#3d72a4", text: "#224566", sub: "#4f799e", label: "HAPPY WEDDING DAY  ☁", headFont: 'Cinzel, serif', bodyFont: '"Cormorant Garamond", serif' }
-      }[t] || { bg: "#fdfaf4", border: "#e2d8c5", accent: "#8c6d23", text: "#2c1c12", sub: "#6e5a49", label: "UCAPAN & DOA", headFont: 'Cinzel, serif', bodyFont: '"Cormorant Garamond", serif' };
+        none:     { bg: "#faf7f2", accent: "#8c6d23", text: "#2c1c12", sub: "#6e5a49", label: "UCAPAN & DOA", headFont: 'Cinzel, serif', bodyFont: '"Cormorant Garamond", serif' },
+        burgundy: { bg: "radial",  accent: "#f0d78c", text: "#fdf8f2", sub: "rgba(253,248,242,0.72)", label: "DOA & UCAPAN", headFont: 'Cinzel, serif', bodyFont: '"Cormorant Garamond", serif' },
+        coquette: { bg: "#faf6ee", accent: "#7a1c2e", text: "#4f101d", sub: "rgba(122,28,46,0.68)", label: "WITH LOVE", headFont: '"Great Vibes", cursive', bodyFont: '"Cormorant Garamond", serif' },
+        film:     { bg: "#0e0e0f", accent: "#d4af37", text: "#f2eee6", sub: "rgba(242,238,230,0.68)", label: "ILFORD 400  •  NOTE", headFont: '"Courier Prime", monospace', bodyFont: '"Courier Prime", monospace' },
+        ivory:    { bg: "#f6f2ea", accent: "#8a7560", text: "#3a1b20", sub: "#8a7560", label: "THE WEDDING OF", headFont: 'Cinzel, serif', bodyFont: '"Cormorant Garamond", serif' },
+        obsidian: { bg: "#0b0b0e", accent: "#f0d78c", text: "#fdf8f2", sub: "rgba(253,248,242,0.65)", label: "BEST WISHES", headFont: 'Cinzel, serif', bodyFont: '"Cormorant Garamond", serif' }
+      }[t] || { bg: "#faf7f2", accent: "#8c6d23", text: "#2c1c12", sub: "#6e5a49", label: "UCAPAN & DOA", headFont: 'Cinzel, serif', bodyFont: '"Cormorant Garamond", serif' };
 
       if (t === "burgundy") {
-        const g = ctx.createRadialGradient(W/2, H*0.42, 80, W/2, H/2, 820); g.addColorStop(0, "#5c1224"); g.addColorStop(1, "#1e030a");
-        ctx.fillStyle = g; ctx.fillRect(0, 0, W, H);
-      } else if (t === "sky") {
-        ctx.fillStyle = "#e8f4fc"; ctx.fillRect(0, 0, W, H);
-        ctx.fillStyle = "rgba(91,155,213,0.14)";
-        for (let x = 0; x < W; x += 72) ctx.fillRect(x, 0, 36, H);
-        for (let y = 0; y < H; y += 72) ctx.fillRect(0, y, W, 36);
-        ctx.fillStyle = "#ffffff"; ctx.fillRect(48, 48, W - 96, H - 96);
-      } else if (t === "polaroid") {
-        ctx.fillStyle = "#e8e0d5"; ctx.fillRect(0, 0, W, H);
-        ctx.fillStyle = "#ffffff"; ctx.fillRect(72, 68, W - 144, H - 150);
-      } else { ctx.fillStyle = cfg.bg; ctx.fillRect(0, 0, W, H); }
-
-      if (t === "retro") {
-        ctx.fillStyle = "#e8e8e8";
-        for (let y = 60; y < H - 60; y += 110) { roundRectPath(ctx, 22, y, 36, 52, 6); ctx.fill(); roundRectPath(ctx, W - 58, y, 36, 52, 6); ctx.fill(); }
-      } else if (t === "blush") {
-        ctx.strokeStyle = "#e899b1"; ctx.lineWidth = 4; ctx.setLineDash([14, 10]); ctx.strokeRect(48, 48, W - 96, H - 96); ctx.setLineDash([]);
-        drawMiniHeart(ctx, 110, 122, 16, "#d86c8e"); drawMiniHeart(ctx, W - 110, 122, 16, "#d86c8e");
-      } else if (t === "sage") {
-        ctx.strokeStyle = "rgba(228,234,223,0.45)"; ctx.lineWidth = 3; ctx.strokeRect(48, 48, W - 96, H - 96);
-        drawMiniLeaf(ctx, 102, 175, -0.5, 1.0, "rgba(228,234,223,0.22)"); drawMiniLeaf(ctx, W - 102, H - 140, 2.55, 1.05, "rgba(228,234,223,0.22)");
-      } else if (t === "newspaper") {
-        ctx.strokeStyle = "#1a1815"; ctx.lineWidth = 6; ctx.strokeRect(42, 42, W - 84, H - 84);
-        ctx.lineWidth = 2; ctx.strokeRect(54, 54, W - 108, H - 108);
-      } else if (t === "burgundy" || t === "obsidian") {
-        ctx.strokeStyle = cfg.border; ctx.lineWidth = 4; ctx.strokeRect(42, 42, W - 84, H - 84);
-        ctx.strokeStyle = t === "obsidian" ? "rgba(125,211,252,0.45)" : "rgba(240,215,140,0.45)"; ctx.lineWidth = 1.5; ctx.strokeRect(56, 56, W - 112, H - 112);
-      } else if (t !== "polaroid") { ctx.strokeStyle = cfg.border; ctx.lineWidth = 3; ctx.strokeRect(48, 48, W - 96, H - 96); }
+        const g = ctx.createRadialGradient(W/2, H*0.42, 80, W/2, H/2, 820); g.addColorStop(0, "#4f1020"); g.addColorStop(1, "#26050d");
+        ctx.fillStyle = g; ctx.fillRect(0, 0, W, H); getPaperNoisePattern(ctx, 0.055);
+        drawWaveform(ctx, W / 2, 130, 1.0, "rgba(240,215,140,0.75)");
+      } else if (t === "coquette") {
+        ctx.fillStyle = cfg.bg; ctx.fillRect(0, 0, W, H); getPaperNoisePattern(ctx, 0.032);
+        drawRibbonLineArt(ctx, W, H, 1.0, "rgba(122, 28, 46, 0.72)");
+      } else if (t === "film") {
+        ctx.fillStyle = cfg.bg; ctx.fillRect(0, 0, W, H);
+        ctx.fillStyle = "#f2eee6";
+        for (let y = 50; y < H - 50; y += 88) { roundRectPath(ctx, 26, y, 30, 44, 5); ctx.fill(); roundRectPath(ctx, W - 56, y, 30, 44, 5); ctx.fill(); }
+      } else {
+        ctx.fillStyle = cfg.bg; ctx.fillRect(0, 0, W, H); getPaperNoisePattern(ctx, 0.035);
+      }
 
       ctx.fillStyle = cfg.accent;
-      if (t === "newspaper") {
-        ctx.font = `700 62px ${cfg.headFont}`; ctx.fillText(cfg.label, W / 2, 152);
-        ctx.fillStyle = "#1a1815"; ctx.fillRect(100, 178, W - 200, 3);
-        ctx.font = '700 18px "Plus Jakarta Sans", sans-serif'; ctx.fillText("KOLOM DOA & UCAPAN  ·  27 DESEMBER 2026", W / 2, 212);
-        ctx.fillRect(100, 228, W - 200, 1.5);
-      } else { ctx.font = `600 22px "Plus Jakarta Sans", sans-serif`; ctx.fillText(cfg.label, W / 2, 134); }
+      ctx.font = `500 18px "Plus Jakarta Sans", sans-serif`;
+      ctx.fillText(cfg.label, W / 2, t === "burgundy" ? 196 : 148);
 
-      let yCursor = t === "newspaper" ? 280 : 210;
+      let yCursor = t === "burgundy" ? 260 : 220;
       if (wishSelfieImg) {
-        const sz = 250, cx = W / 2, cy = yCursor + sz / 2;
-        ctx.save();
-        if (t === "polaroid") { ctx.rect(cx - 190, yCursor, 380, 280); ctx.clip(); drawCoverMedia(ctx, wishSelfieImg, cx - 190, yCursor, 380, 280, "none"); yCursor += 340; }
-        else { ctx.beginPath(); ctx.arc(cx, cy, sz / 2, 0, Math.PI * 2); ctx.clip(); drawCoverMedia(ctx, wishSelfieImg, cx - sz / 2, yCursor, sz, sz, t === "newspaper" ? "mono400" : "none"); yCursor += sz + 78; }
-        ctx.restore();
-        if (t !== "polaroid") { ctx.strokeStyle = cfg.accent; ctx.lineWidth = 4; ctx.beginPath(); ctx.arc(cx, cy, sz / 2 + 8, 0, Math.PI * 2); ctx.stroke(); }
+        const sz = 240, cx = W / 2, cy = yCursor + sz / 2;
+        ctx.save(); ctx.beginPath(); ctx.arc(cx, cy, sz / 2, 0, Math.PI * 2); ctx.clip();
+        drawCoverMedia(ctx, wishSelfieImg, cx - sz / 2, yCursor, sz, sz, t === "film" ? "mono400" : "none");
+        ctx.restore(); yCursor += sz + 72;
       } else {
-        ctx.fillStyle = t === "burgundy" ? "rgba(212,175,55,0.28)" : "rgba(128,128,128,0.22)";
-        ctx.font = 'italic 700 160px "Playfair Display", serif'; ctx.fillText("“", W / 2, yCursor + 120); yCursor += 185;
+        ctx.fillStyle = t === "burgundy" ? "rgba(212,175,55,0.22)" : "rgba(128,128,128,0.18)";
+        ctx.font = 'italic 700 140px "Playfair Display", serif'; ctx.fillText("“", W / 2, yCursor + 100); yCursor += 160;
       }
 
       ctx.fillStyle = cfg.text;
-      const bodySize = t === "retro" ? 32 : (wishSelfieImg ? 42 : 48);
-      ctx.font = `${t === "retro" ? "400" : "italic 500"} ${bodySize}px ${cfg.bodyFont}`;
-      const lines = wrapTextMulti(ctx, displayMsg, W - 230, 7);
-      const lineH = bodySize * 1.42;
+      const bodySize = t === "film" ? 30 : (wishSelfieImg ? 40 : 46);
+      ctx.font = `${t === "film" ? "400" : "italic 500"} ${bodySize}px ${cfg.bodyFont}`;
+      const lines = wrapTextMulti(ctx, displayMsg, W - 240, 7);
+      const lineH = bodySize * 1.44;
       const blockTop = wishSelfieImg ? yCursor : Math.max(yCursor, H / 2 - (lines.length * lineH) / 2 + 12);
       lines.forEach((ln, i) => ctx.fillText(ln, W / 2, blockTop + i * lineH));
 
       ctx.fillStyle = t === "burgundy" ? "#f0d78c" : cfg.text;
-      ctx.font = `700 ${t === "retro" ? 34 : 38}px ${cfg.headFont}`; ctx.fillText(senderName, W / 2, H - 245);
-      if (senderNote) { ctx.fillStyle = cfg.sub; ctx.font = '500 22px "Plus Jakarta Sans", sans-serif'; ctx.fillText(senderNote, W / 2, H - 202); }
-      ctx.fillStyle = cfg.accent; ctx.font = `600 21px ${cfg.headFont}`; ctx.fillText("Hayyun & Lilis  ·  27 · 12 · 2026", W / 2, H - 122);
+      ctx.font = `${t === "coquette" ? "400 54px" : "600 32px"} ${cfg.headFont}`;
+      ctx.fillText(senderName, W / 2, H - 235);
+      if (senderNote) { ctx.fillStyle = cfg.sub; ctx.font = '400 20px "Plus Jakarta Sans", sans-serif'; ctx.fillText(senderNote, W / 2, H - 192); }
+      ctx.fillStyle = cfg.accent; ctx.font = '500 18px "Plus Jakarta Sans", sans-serif';
+      ctx.fillText("Hayyun & Lilis  ·  27 . 12 . 2026", W / 2, H - 118);
 
       wishFinalDataUrl = canvas.toDataURL("image/jpeg", 0.98);
       canvas.toBlob(blob => { if (blob) wishFinalFile = new File([blob], `Ucapan-Hayyun-Lilis_${senderName.replace(/[^a-zA-Z0-9]/g, "-")}.jpg`, { type: "image/jpeg" }); }, "image/jpeg", 0.98);
@@ -1573,9 +1551,9 @@
     function loadImage(src) { return new Promise(res => { const img = new Image(); img.onload = () => res(img); img.src = src; }); }
     async function prepareMissionOutput() {
       if (!missionBaseImg) return;
-      renderUnifiedCanvas(document.getElementById("missionCanvas"), "single", "polaroid", missionFilterKey, [missionBaseImg], { scale: 0.7, missionText: currentMission });
+      renderUnifiedCanvas(document.getElementById("missionCanvas"), "single", "ivory", missionFilterKey, [missionBaseImg], { scale: 0.7, missionText: currentMission });
       const fullCanvas = document.createElement("canvas");
-      renderUnifiedCanvas(fullCanvas, "single", "polaroid", missionFilterKey, [missionBaseImg], { scale: 1, missionText: currentMission });
+      renderUnifiedCanvas(fullCanvas, "single", "ivory", missionFilterKey, [missionBaseImg], { scale: 1, missionText: currentMission });
       missionPreparedDataUrl = fullCanvas.toDataURL("image/jpeg", 0.98);
       fullCanvas.toBlob(blob => { if (blob) missionPreparedFile = new File([blob], getMissionFilename(), { type: "image/jpeg" }); }, "image/jpeg", 0.98);
     }

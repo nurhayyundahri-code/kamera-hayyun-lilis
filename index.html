@@ -302,11 +302,13 @@
       <div class="wish-form-box">
         <div class="wish-label"><span>Pilih Tema Kartu</span></div>
         <div id="wishThemeRow" class="chip-scroll">
-          <button class="chip active" data-wtheme="burgundy" onclick="setWishTheme('burgundy')"><span class="chip-swatch" style="background:#3a0a16;border-color:#d4af37;"></span>Burgundy Royal</button>
-          <button class="chip" data-wtheme="ivory" onclick="setWishTheme('ivory')"><span class="chip-swatch" style="background:#f8f4ec;border-color:#4a0e1c;"></span>Ivory Classic</button>
-          <button class="chip" data-wtheme="kajang" onclick="setWishTheme('kajang')"><span class="chip-swatch" style="background:#141416;border-color:#64b5f6;"></span>Kajang Heritage</button>
-          <button class="chip" data-wtheme="midnight" onclick="setWishTheme('midnight')"><span class="chip-swatch" style="background:#0f172a;border-color:#f0d78c;"></span>Midnight Gold</button>
-          <button class="chip" data-wtheme="sage" onclick="setWishTheme('sage')"><span class="chip-swatch" style="background:#3d4f43;border-color:#e9e4d9;"></span>Sage Botanical</button>
+          <button class="chip active" data-wtheme="velvet" onclick="setWishTheme('velvet')"><span class="chip-swatch" style="background:#4a0e1c;border-color:#d4af37;"></span>Royal Velvet</button>
+          <button class="chip" data-wtheme="alabaster" onclick="setWishTheme('alabaster')"><span class="chip-swatch" style="background:#f7f2e8;border-color:#9a7624;"></span>Alabaster Arch</button>
+          <button class="chip" data-wtheme="obsidian" onclick="setWishTheme('obsidian')"><span class="chip-swatch" style="background:#0d0d10;border-color:#64b5f6;"></span>Obsidian Gold</button>
+          <button class="chip" data-wtheme="telegram" onclick="setWishTheme('telegram')"><span class="chip-swatch" style="background:#f4ead5;border-color:#b33939;"></span>Telegram Pos</button>
+          <button class="chip" data-wtheme="newspaper" onclick="setWishTheme('newspaper')"><span class="chip-swatch" style="background:#f0ece1;border-color:#1a1815;"></span>The Love Times</button>
+          <button class="chip" data-wtheme="polaroid" onclick="setWishTheme('polaroid')"><span class="chip-swatch" style="background:#d9cfc1;border-color:#fff;"></span>Polaroid Whisper</button>
+          <button class="chip" data-wtheme="botanical" onclick="setWishTheme('botanical')"><span class="chip-swatch" style="background:#3e5245;border-color:#ece7dc;"></span>Botanical Sage</button>
         </div>
 
         <div class="wish-label"><span>Nama Pengirim</span></div>
@@ -739,7 +741,7 @@
     const pbCanvas = document.getElementById("pbPreviewCanvas"), dragGhost = document.getElementById("pbDragGhost");
 
     /* State Kartu Ucapan & Doa */
-    let wishTheme = "burgundy", wishSelfieImg = null, wishFinalDataUrl = "", wishFinalFile = null, wishUploaded = false, wishBusy = false;
+    let wishTheme = "velvet", wishSelfieImg = null, wishFinalDataUrl = "", wishFinalFile = null, wishUploaded = false, wishBusy = false;
 
     function getPbTargetCount() { return (pbLayout === "strip4" || pbLayout === "grid2x2") ? 4 : 3; }
     function getPbFilledCount() { const need = getPbTargetCount(); let c = 0; for (let i = 0; i < need; i++) if (pbShots[i]) c++; return c; }
@@ -792,7 +794,7 @@
       missionBaseImg = null; missionFilterKey = "none"; missionPreparedDataUrl = ""; missionPreparedFile = null; missionUploaded = false; randomizeMission(); pushView("mission");
     }
 
-    /* ======= LOGIC KARTU UCAPAN & DOA ======= */
+    /* ======= LOGIC KARTU UCAPAN & DOA (7 TEMA KREATIF) ======= */
     function enterWishMode() {
       getGuestNameFromCover();
       document.getElementById("coverScreen").style.display = "none";
@@ -861,79 +863,328 @@
       canvas.width = W; canvas.height = H;
       const ctx = canvas.getContext("2d");
 
-      const themes = {
-        burgundy: { bg1: "#4d0e1f", bg2: "#22040c", border: "#d4af37", border2: "rgba(240,215,140,0.45)", title: "#f0d78c", text: "#fdf8f2", sub: "#d4af37", muted: "rgba(253,248,242,0.72)", quote: "rgba(212,175,55,0.28)" },
-        ivory: { bg1: "#fdf9f1", bg2: "#f1e8d6", border: "#6b1d2e", border2: "rgba(184,142,31,0.55)", title: "#4a0e1c", text: "#2f0a13", sub: "#9a7624", muted: "rgba(74,14,28,0.68)", quote: "rgba(154,118,36,0.22)" },
-        kajang: { bg1: "#18181b", bg2: "#0a0a0c", border: "#d4af37", border2: "rgba(100,181,246,0.55)", title: "#f0d78c", text: "#f4f4f5", sub: "#7dd3fc", muted: "rgba(244,244,245,0.68)", quote: "rgba(125,211,252,0.22)" },
-        midnight: { bg1: "#162038", bg2: "#090e1c", border: "#f0d78c", border2: "rgba(212,175,55,0.4)", title: "#f0d78c", text: "#f8fafc", sub: "#d4af37", muted: "rgba(248,250,252,0.68)", quote: "rgba(240,215,140,0.22)" },
-        sage: { bg1: "#495e50", bg2: "#2c3a31", border: "#ece7dc", border2: "rgba(236,231,220,0.48)", title: "#f4efe5", text: "#faf8f3", sub: "#dfd6c5", muted: "rgba(250,248,243,0.75)", quote: "rgba(236,231,220,0.24)" }
-      };
-      const th = themes[wishTheme] || themes.burgundy;
-
-      const grad = ctx.createLinearGradient(0, 0, W, H);
-      grad.addColorStop(0, th.bg1); grad.addColorStop(1, th.bg2);
-      ctx.fillStyle = grad; ctx.fillRect(0, 0, W, H);
-
-      ctx.strokeStyle = th.border; ctx.lineWidth = 5; ctx.strokeRect(42, 42, W - 84, H - 84);
-      ctx.strokeStyle = th.border2; ctx.lineWidth = 2; ctx.strokeRect(58, 58, W - 116, H - 116);
-
-      ctx.textAlign = "center";
-      ctx.fillStyle = th.sub;
-      ctx.font = '600 22px "Plus Jakarta Sans", sans-serif';
-      ctx.fillText("✦   D O A   &   U C A P A N   ✦", W / 2, 126);
-
-      let yCursor = 175;
-      if (wishSelfieImg) {
-        const size = 270, cx = W / 2, cy = yCursor + size / 2;
-        ctx.save();
-        ctx.beginPath(); ctx.arc(cx, cy, size / 2, 0, Math.PI * 2); ctx.closePath(); ctx.clip();
-        drawCoverImage(ctx, wishSelfieImg, cx - size / 2, cy - size / 2, size, size, "none");
-        ctx.restore();
-        ctx.strokeStyle = th.border; ctx.lineWidth = 6;
-        ctx.beginPath(); ctx.arc(cx, cy, size / 2 + 6, 0, Math.PI * 2); ctx.stroke();
-        yCursor += size + 84;
-      } else {
-        ctx.fillStyle = th.quote;
-        ctx.font = 'italic 700 170px "Playfair Display", serif';
-        ctx.fillText("“", W / 2, 345);
-        yCursor = 395;
-      }
-
       const rawText = document.getElementById("wishText").value.trim();
       const displayMsg = rawText || "Semoga menjadi keluarga yang sakinah, mawaddah, warahmah dan selalu bahagia selamanya.";
-      ctx.fillStyle = th.text;
-      const fontSize = wishSelfieImg ? 42 : (displayMsg.length > 140 ? 44 : 52);
-      ctx.font = `italic 500 ${fontSize}px "Cormorant Garamond", serif`;
-      const lines = wrapTextMulti(ctx, displayMsg, W - 210, 7);
-      const lineH = fontSize * 1.38;
-      const startY = wishSelfieImg ? yCursor + 20 : Math.max(yCursor, H / 2 - (lines.length * lineH) / 2 + 20);
-      lines.forEach((ln, i) => ctx.fillText(ln, W / 2, startY + i * lineH));
-
-      const senderY = H - 270;
-      ctx.strokeStyle = th.border2; ctx.lineWidth = 2;
-      ctx.beginPath(); ctx.moveTo(W / 2 - 90, senderY - 58); ctx.lineTo(W / 2 + 90, senderY - 58); ctx.stroke();
-
       const senderName = document.getElementById("wishName").value.trim() || guestName || "Tamu Undangan";
       const senderNote = document.getElementById("wishNote").value.trim();
-      ctx.fillStyle = th.title;
-      ctx.font = '700 38px Cinzel, serif';
-      ctx.fillText(senderName, W / 2, senderY);
 
-      if (senderNote) {
-        ctx.fillStyle = th.muted;
-        ctx.font = '500 24px "Plus Jakarta Sans", sans-serif';
-        ctx.fillText(senderNote, W / 2, senderY + 42);
+      const drawCornerOrnament = (x, y, sx, sy, color) => {
+        ctx.save(); ctx.translate(x, y); ctx.scale(sx, sy);
+        ctx.strokeStyle = color; ctx.lineWidth = 3;
+        ctx.beginPath(); ctx.moveTo(0, 0); ctx.lineTo(74, 0); ctx.moveTo(0, 0); ctx.lineTo(0, 74); ctx.stroke();
+        ctx.lineWidth = 1.5;
+        ctx.beginPath(); ctx.moveTo(12, 12); ctx.quadraticCurveTo(38, 12, 38, 38); ctx.quadraticCurveTo(12, 38, 12, 12); ctx.stroke();
+        ctx.fillStyle = color; ctx.beginPath(); ctx.arc(12, 12, 4, 0, Math.PI * 2); ctx.fill();
+        ctx.restore();
+      };
+
+      const drawLeaf = (x, y, rot, scale, color) => {
+        ctx.save(); ctx.translate(x, y); ctx.rotate(rot); ctx.scale(scale, scale);
+        ctx.fillStyle = color; ctx.strokeStyle = color; ctx.lineWidth = 2;
+        ctx.beginPath(); ctx.moveTo(0, 0); ctx.quadraticCurveTo(22, -40, 0, -90); ctx.quadraticCurveTo(-22, -40, 0, 0); ctx.fill();
+        ctx.beginPath(); ctx.moveTo(0, 10); ctx.lineTo(0, -80); ctx.stroke();
+        ctx.restore();
+      };
+
+      // ---- 1. ROYAL VELVET ----
+      if (wishTheme === "velvet") {
+        const g = ctx.createRadialGradient(W/2, H*0.42, 80, W/2, H/2, 820);
+        g.addColorStop(0, "#5c1224"); g.addColorStop(1, "#1e030a");
+        ctx.fillStyle = g; ctx.fillRect(0, 0, W, H);
+        ctx.strokeStyle = "#d4af37"; ctx.lineWidth = 4; ctx.strokeRect(42, 42, W - 84, H - 84);
+        ctx.strokeStyle = "rgba(240,215,140,0.4)"; ctx.lineWidth = 1.5; ctx.strokeRect(58, 58, W - 116, H - 116);
+        drawCornerOrnament(62, 62, 1, 1, "#d4af37");
+        drawCornerOrnament(W - 62, 62, -1, 1, "#d4af37");
+        drawCornerOrnament(62, H - 62, 1, -1, "#d4af37");
+        drawCornerOrnament(W - 62, H - 62, -1, -1, "#d4af37");
+
+        ctx.textAlign = "center";
+        ctx.fillStyle = "#d4af37"; ctx.font = '600 21px "Plus Jakarta Sans", sans-serif';
+        ctx.fillText("✦   D O A   &   U C A P A N   ✦", W / 2, 134);
+
+        let yCursor = 185;
+        if (wishSelfieImg) {
+          const sz = 270, cx = W / 2, cy = yCursor + sz / 2;
+          ctx.save(); ctx.beginPath(); ctx.arc(cx, cy, sz/2, 0, Math.PI*2); ctx.clip();
+          drawCoverImage(ctx, wishSelfieImg, cx - sz/2, cy - sz/2, sz, sz, "none"); ctx.restore();
+          ctx.strokeStyle = "#d4af37"; ctx.lineWidth = 5; ctx.beginPath(); ctx.arc(cx, cy, sz/2 + 8, 0, Math.PI*2); ctx.stroke();
+          yCursor += sz + 88;
+        } else {
+          ctx.fillStyle = "rgba(212,175,55,0.28)"; ctx.font = 'italic 700 175px "Playfair Display", serif';
+          ctx.fillText("“", W / 2, 355); yCursor = 405;
+        }
+        ctx.fillStyle = "#fdf8f2";
+        const fs = wishSelfieImg ? 43 : (displayMsg.length > 140 ? 45 : 53);
+        ctx.font = `italic 500 ${fs}px "Cormorant Garamond", serif`;
+        const lines = wrapTextMulti(ctx, displayMsg, W - 210, 7), lh = fs * 1.38;
+        const startY = wishSelfieImg ? yCursor + 12 : Math.max(yCursor, H/2 - (lines.length * lh)/2 + 15);
+        lines.forEach((ln, i) => ctx.fillText(ln, W/2, startY + i * lh));
+
+        ctx.strokeStyle = "rgba(240,215,140,0.45)"; ctx.lineWidth = 2;
+        ctx.beginPath(); ctx.moveTo(W/2 - 90, H - 320); ctx.lineTo(W/2 + 90, H - 320); ctx.stroke();
+        ctx.fillStyle = "#f0d78c"; ctx.font = '700 38px Cinzel, serif'; ctx.fillText(senderName, W/2, H - 255);
+        if (senderNote) { ctx.fillStyle = "rgba(253,248,242,0.72)"; ctx.font = '500 24px "Plus Jakarta Sans", sans-serif'; ctx.fillText(senderNote, W/2, H - 212); }
+        ctx.fillStyle = "#d4af37"; ctx.font = '600 22px Cinzel, serif'; ctx.fillText("Hayyun & Lilis  ·  27 · 12 · 2026", W/2, H - 108);
       }
 
-      ctx.fillStyle = th.sub;
-      ctx.font = '600 24px Cinzel, serif';
-      ctx.fillText("Hayyun & Lilis  ·  27 · 12 · 2026", W / 2, H - 110);
+      // ---- 2. ALABASTER ARCH ----
+      else if (wishTheme === "alabaster") {
+        ctx.fillStyle = "#f6f0e4"; ctx.fillRect(0, 0, W, H);
+        ctx.fillStyle = "#fffcf6";
+        ctx.beginPath();
+        ctx.arc(W/2, 420, 410, Math.PI, 0, false);
+        ctx.lineTo(W/2 + 410, H - 90);
+        ctx.lineTo(W/2 - 410, H - 90);
+        ctx.closePath();
+        ctx.fill();
+        ctx.strokeStyle = "#b8933c"; ctx.lineWidth = 3; ctx.stroke();
+
+        ctx.textAlign = "center";
+        ctx.fillStyle = "#9a7624"; ctx.font = '600 20px "Plus Jakarta Sans", sans-serif';
+        ctx.fillText("WITH LOVE & PRAYERS", W/2, 168);
+
+        let yCursor = 215;
+        if (wishSelfieImg) {
+          const aw = 250, ah = 300, ax = (W - aw)/2, ay = yCursor;
+          ctx.save(); ctx.beginPath();
+          ctx.arc(W/2, ay + aw/2, aw/2, Math.PI, 0, false);
+          ctx.lineTo(ax + aw, ay + ah); ctx.lineTo(ax, ay + ah); ctx.closePath(); ctx.clip();
+          drawCoverImage(ctx, wishSelfieImg, ax, ay, aw, ah, "none"); ctx.restore();
+          ctx.strokeStyle = "#b8933c"; ctx.lineWidth = 3; ctx.stroke();
+          yCursor += ah + 70;
+        } else {
+          ctx.fillStyle = "rgba(184,147,60,0.28)"; ctx.font = 'italic 700 140px "Playfair Display", serif';
+          ctx.fillText("“", W/2, 340); yCursor = 390;
+        }
+        ctx.fillStyle = "#361219";
+        const fs = wishSelfieImg ? 40 : (displayMsg.length > 140 ? 44 : 52);
+        ctx.font = `italic 500 ${fs}px "Cormorant Garamond", serif`;
+        const lines = wrapTextMulti(ctx, displayMsg, 690, 7), lh = fs * 1.38;
+        const startY = wishSelfieImg ? yCursor + 10 : Math.max(yCursor, H/2 - (lines.length * lh)/2 + 30);
+        lines.forEach((ln, i) => ctx.fillText(ln, W/2, startY + i * lh));
+
+        ctx.fillStyle = "#4a0e1c"; ctx.font = '700 36px Cinzel, serif'; ctx.fillText(senderName, W/2, H - 275);
+        if (senderNote) { ctx.fillStyle = "rgba(74,14,28,0.68)"; ctx.font = '500 22px "Plus Jakarta Sans", sans-serif'; ctx.fillText(senderNote, W/2, H - 235); }
+        ctx.fillStyle = "#9a7624"; ctx.font = '600 20px Cinzel, serif'; ctx.fillText("HAYYUN & LILIS · 27.12.2026", W/2, H - 140);
+      }
+
+      // ---- 3. OBSIDIAN GOLD (Black + Gold + Blue Glow) ----
+      else if (wishTheme === "obsidian") {
+        ctx.fillStyle = "#08080a"; ctx.fillRect(0, 0, W, H);
+        const glow = ctx.createRadialGradient(W*0.8, H*0.18, 20, W*0.8, H*0.18, 560);
+        glow.addColorStop(0, "rgba(56, 189, 248, 0.20)"); glow.addColorStop(1, "rgba(0,0,0,0)");
+        ctx.fillStyle = glow; ctx.fillRect(0, 0, W, H);
+        const glow2 = ctx.createRadialGradient(W*0.2, H*0.82, 20, W*0.2, H*0.82, 520);
+        glow2.addColorStop(0, "rgba(212, 175, 55, 0.16)"); glow2.addColorStop(1, "rgba(0,0,0,0)");
+        ctx.fillStyle = glow2; ctx.fillRect(0, 0, W, H);
+
+        ctx.strokeStyle = "#d4af37"; ctx.lineWidth = 3; ctx.strokeRect(48, 48, W - 96, H - 96);
+        ctx.strokeStyle = "rgba(125,211,252,0.5)"; ctx.lineWidth = 1.5; ctx.strokeRect(64, 64, W - 128, H - 128);
+
+        ctx.textAlign = "center";
+        ctx.fillStyle = "#7dd3fc"; ctx.font = '600 20px "Plus Jakarta Sans", sans-serif';
+        ctx.fillText("◆   B L E S S I N G S   ◆", W/2, 134);
+
+        let yCursor = 185;
+        if (wishSelfieImg) {
+          const sz = 264, cx = W/2, cy = yCursor + sz/2;
+          ctx.save(); ctx.beginPath(); ctx.arc(cx, cy, sz/2, 0, Math.PI*2); ctx.clip();
+          drawCoverImage(ctx, wishSelfieImg, cx - sz/2, cy - sz/2, sz, sz, "none"); ctx.restore();
+          ctx.strokeStyle = "#7dd3fc"; ctx.lineWidth = 3; ctx.beginPath(); ctx.arc(cx, cy, sz/2 + 8, 0, Math.PI*2); ctx.stroke();
+          ctx.strokeStyle = "#d4af37"; ctx.lineWidth = 2; ctx.beginPath(); ctx.arc(cx, cy, sz/2 + 16, 0, Math.PI*2); ctx.stroke();
+          yCursor += sz + 88;
+        } else {
+          ctx.fillStyle = "rgba(125,211,252,0.28)"; ctx.font = 'italic 700 175px "Playfair Display", serif';
+          ctx.fillText("“", W/2, 355); yCursor = 405;
+        }
+        ctx.fillStyle = "#f4f4f5";
+        const fs = wishSelfieImg ? 42 : (displayMsg.length > 140 ? 45 : 53);
+        ctx.font = `italic 500 ${fs}px "Cormorant Garamond", serif`;
+        const lines = wrapTextMulti(ctx, displayMsg, W - 210, 7), lh = fs * 1.38;
+        const startY = wishSelfieImg ? yCursor + 10 : Math.max(yCursor, H/2 - (lines.length * lh)/2 + 15);
+        lines.forEach((ln, i) => ctx.fillText(ln, W/2, startY + i * lh));
+
+        ctx.fillStyle = "#f0d78c"; ctx.font = '700 38px Cinzel, serif'; ctx.fillText(senderName, W/2, H - 255);
+        if (senderNote) { ctx.fillStyle = "#7dd3fc"; ctx.font = '500 23px "Plus Jakarta Sans", sans-serif'; ctx.fillText(senderNote, W/2, H - 212); }
+        ctx.fillStyle = "#d4af37"; ctx.font = '600 22px Cinzel, serif'; ctx.fillText("Hayyun & Lilis  ·  27 · 12 · 2026", W/2, H - 108);
+      }
+
+      // ---- 4. TELEGRAM POS (Vintage Air Mail) ----
+      else if (wishTheme === "telegram") {
+        ctx.fillStyle = "#f3e8d2"; ctx.fillRect(0, 0, W, H);
+        for (let i = -H; i < W + H; i += 64) {
+          ctx.save(); ctx.beginPath(); ctx.rect(0, 0, W, 28); ctx.rect(0, H - 28, W, 28);
+          ctx.rect(0, 0, 28, H); ctx.rect(W - 28, 0, 28, H); ctx.clip();
+          ctx.fillStyle = (Math.floor(i / 64) % 2 === 0) ? "#9e2a2b" : "#1d3557";
+          ctx.beginPath(); ctx.moveTo(i, 0); ctx.lineTo(i + 32, 0); ctx.lineTo(i + 32 - 36, H); ctx.lineTo(i - 36, H); ctx.closePath(); ctx.fill();
+          ctx.restore();
+        }
+        ctx.strokeStyle = "#8a6d3b"; ctx.lineWidth = 2; ctx.strokeRect(56, 56, W - 112, H - 112);
+
+        ctx.save(); ctx.translate(W - 185, 190); ctx.rotate(-0.18);
+        ctx.strokeStyle = "rgba(158,42,43,0.68)"; ctx.lineWidth = 4;
+        ctx.beginPath(); ctx.arc(0, 0, 74, 0, Math.PI*2); ctx.stroke();
+        ctx.lineWidth = 2; ctx.beginPath(); ctx.arc(0, 0, 62, 0, Math.PI*2); ctx.stroke();
+        ctx.fillStyle = "rgba(158,42,43,0.78)"; ctx.textAlign = "center";
+        ctx.font = '700 18px "Courier Prime", monospace'; ctx.fillText("SALASSAE", 0, -14);
+        ctx.font = '700 22px "Courier Prime", monospace'; ctx.fillText("27.12.26", 0, 12);
+        ctx.font = '700 14px "Courier Prime", monospace'; ctx.fillText("AIR MAIL", 0, 34);
+        ctx.restore();
+
+        ctx.textAlign = "left";
+        ctx.fillStyle = "#1d3557"; ctx.font = '700 32px "Courier Prime", monospace';
+        ctx.fillText("KARTU POS DOA", 92, 134);
+        ctx.fillStyle = "#7a5c32"; ctx.font = '400 21px "Courier Prime", monospace';
+        ctx.fillText("KEPADA: HAYYUN & LILIS", 92, 172);
+        ctx.strokeStyle = "rgba(122,92,50,0.4)"; ctx.beginPath(); ctx.moveTo(92, 200); ctx.lineTo(W - 310, 200); ctx.stroke();
+
+        if (wishSelfieImg) {
+          const pw = 230, ph = 280, px = W - 92 - pw, py = 300;
+          ctx.save(); ctx.translate(px + pw/2, py + ph/2); ctx.rotate(0.05);
+          ctx.fillStyle = "#fff"; ctx.fillRect(-pw/2 - 12, -ph/2 - 12, pw + 24, ph + 24);
+          ctx.strokeStyle = "rgba(0,0,0,0.2)"; ctx.lineWidth = 2; ctx.strokeRect(-pw/2 - 12, -ph/2 - 12, pw + 24, ph + 24);
+          drawCoverImage(ctx, wishSelfieImg, -pw/2, -ph/2, pw, ph, "night800");
+          ctx.restore();
+        }
+
+        ctx.strokeStyle = "rgba(122,92,50,0.22)"; ctx.lineWidth = 2;
+        for (let ly = 360; ly <= 960; ly += 66) {
+          ctx.beginPath(); ctx.moveTo(92, ly); ctx.lineTo(W - 92, ly); ctx.stroke();
+        }
+        ctx.fillStyle = "#2b1d0e"; ctx.textAlign = "left";
+        const fs = 36; ctx.font = `400 ${fs}px "Courier Prime", monospace`;
+        const maxW = wishSelfieImg ? 560 : W - 200;
+        wrapTextMulti(ctx, displayMsg, maxW, 8).forEach((ln, i) => ctx.fillText(ln, 98, 350 + i * 66));
+
+        ctx.fillStyle = "#9e2a2b"; ctx.font = '700 32px "Courier Prime", monospace';
+        ctx.fillText(`— ${senderName}`, 98, H - 200);
+        if (senderNote) { ctx.fillStyle = "#5c4326"; ctx.font = '400 22px "Courier Prime", monospace'; ctx.fillText(senderNote, 98, H - 158); }
+      }
+
+      // ---- 5. THE LOVE TIMES (Editorial Koran) ----
+      else if (wishTheme === "newspaper") {
+        ctx.fillStyle = "#efeae0"; ctx.fillRect(0, 0, W, H);
+        ctx.strokeStyle = "#1c1917"; ctx.lineWidth = 6; ctx.strokeRect(36, 36, W - 72, H - 72);
+        ctx.lineWidth = 2; ctx.strokeRect(48, 48, W - 96, H - 96);
+
+        ctx.textAlign = "center"; ctx.fillStyle = "#1c1917";
+        ctx.font = '700 84px "Playfair Display", serif';
+        ctx.fillText("The Love Times", W/2, 152);
+        ctx.fillRect(72, 178, W - 144, 4);
+        ctx.font = '700 21px "Plus Jakarta Sans", sans-serif';
+        ctx.fillText("EDISI SPESIAL DOA & UCAPAN   ·   VOL. 01   ·   27 DESEMBER 2026", W/2, 214);
+        ctx.fillRect(72, 232, W - 144, 2);
+
+        let yCursor = 280;
+        if (wishSelfieImg) {
+          const fw = W - 180, fh = 390, fx = 90, fy = yCursor;
+          ctx.fillStyle = "#d6d1c7"; ctx.fillRect(fx, fy, fw, fh);
+          drawCoverImage(ctx, wishSelfieImg, fx, fy, fw, fh, "mono400");
+          ctx.strokeStyle = "#1c1917"; ctx.lineWidth = 3; ctx.strokeRect(fx, fy, fw, fh);
+          yCursor += fh + 66;
+        } else {
+          ctx.font = '700 54px "Playfair Display", serif';
+          ctx.fillText("“Doa Terbaik Untuk Pengantin”", W/2, 360);
+          ctx.fillRect(W/2 - 120, 396, 240, 2);
+          yCursor = 468;
+        }
+
+        ctx.fillStyle = "#1c1917";
+        const fs = wishSelfieImg ? 42 : 48;
+        ctx.font = `italic 500 ${fs}px "Cormorant Garamond", serif`;
+        const lines = wrapTextMulti(ctx, displayMsg, W - 180, 7), lh = fs * 1.36;
+        lines.forEach((ln, i) => ctx.fillText(ln, W/2, yCursor + i * lh));
+
+        ctx.fillRect(72, H - 235, W - 144, 2);
+        ctx.font = '700 32px "Playfair Display", serif'; ctx.fillText(`Koresponden: ${senderName}`, W/2, H - 170);
+        if (senderNote) { ctx.fillStyle = "#44403c"; ctx.font = '600 22px "Plus Jakarta Sans", sans-serif'; ctx.fillText(senderNote.toUpperCase(), W/2, H - 128); }
+        ctx.fillStyle = "#1c1917"; ctx.font = '600 18px "Plus Jakarta Sans", sans-serif'; ctx.fillText("HAYYUN & LILIS · SALASSAE, BULUKUMBA", W/2, H - 82);
+      }
+
+      // ---- 6. POLAROID WHISPER ----
+      else if (wishTheme === "polaroid") {
+        const bg = ctx.createLinearGradient(0, 0, W, H);
+        bg.addColorStop(0, "#d7ccc0"); bg.addColorStop(1, "#b8a99a");
+        ctx.fillStyle = bg; ctx.fillRect(0, 0, W, H);
+
+        ctx.save(); ctx.translate(W/2, H/2); ctx.rotate(-0.025);
+        ctx.shadowColor = "rgba(0,0,0,0.28)"; ctx.shadowBlur = 42; ctx.shadowOffsetY = 20;
+        ctx.fillStyle = "#fffdf9";
+        const pw = 860, ph = 1120;
+        ctx.fillRect(-pw/2, -ph/2, pw, ph);
+        ctx.shadowColor = "transparent";
+
+        ctx.save(); ctx.translate(0, -ph/2); ctx.rotate(0.06);
+        ctx.fillStyle = "rgba(212, 175, 55, 0.45)";
+        ctx.fillRect(-110, -28, 220, 56);
+        ctx.restore();
+
+        if (wishSelfieImg) {
+          drawCoverImage(ctx, wishSelfieImg, -pw/2 + 48, -ph/2 + 48, pw - 96, 560, "digicam");
+          ctx.textAlign = "center"; ctx.fillStyle = "#2b1d17";
+          const fs = 38; ctx.font = `italic 500 ${fs}px "Cormorant Garamond", serif`;
+          wrapTextMulti(ctx, displayMsg, pw - 120, 6).forEach((ln, i) => ctx.fillText(ln, 0, 145 + i * 50));
+        } else {
+          ctx.fillStyle = "#f2ebe1"; ctx.fillRect(-pw/2 + 48, -ph/2 + 48, pw - 96, 680);
+          ctx.textAlign = "center"; ctx.fillStyle = "#2b1d17";
+          const fs = 46; ctx.font = `italic 500 ${fs}px "Cormorant Garamond", serif`;
+          const lines = wrapTextMulti(ctx, displayMsg, pw - 180, 7), lh = fs * 1.38;
+          const sy = -170 - (lines.length * lh) / 2 + 40;
+          lines.forEach((ln, i) => ctx.fillText(ln, 0, sy + i * lh));
+        }
+
+        ctx.textAlign = "center";
+        ctx.fillStyle = "#4a0e1c"; ctx.font = '700 36px Cinzel, serif'; ctx.fillText(senderName, 0, ph/2 - 140);
+        if (senderNote) { ctx.fillStyle = "#7a685c"; ctx.font = '500 22px "Plus Jakarta Sans", sans-serif'; ctx.fillText(senderNote, 0, ph/2 - 100); }
+        ctx.fillStyle = "#9a7624"; ctx.font = '600 18px "Plus Jakarta Sans", sans-serif'; ctx.fillText("HAYYUN & LILIS · 27.12.2026", 0, ph/2 - 52);
+        ctx.restore();
+      }
+
+      // ---- 7. BOTANICAL SAGE ----
+      else if (wishTheme === "botanical") {
+        const g = ctx.createLinearGradient(0, 0, W, H);
+        g.addColorStop(0, "#4e6355"); g.addColorStop(1, "#2a382f");
+        ctx.fillStyle = g; ctx.fillRect(0, 0, W, H);
+        ctx.strokeStyle = "rgba(236,231,220,0.45)"; ctx.lineWidth = 3; ctx.strokeRect(46, 46, W - 92, H - 92);
+
+        drawLeaf(98, 175, -0.5, 1.05, "rgba(236,231,220,0.22)");
+        drawLeaf(135, 130, 0.35, 0.85, "rgba(236,231,220,0.16)");
+        drawLeaf(W - 100, H - 150, 2.55, 1.1, "rgba(236,231,220,0.22)");
+        drawLeaf(W - 145, H - 110, -2.8, 0.85, "rgba(236,231,220,0.16)");
+
+        ctx.textAlign = "center";
+        ctx.fillStyle = "#dfd6c5"; ctx.font = '600 20px "Plus Jakarta Sans", sans-serif';
+        ctx.fillText("✿   DOA & HARAPAN   ✿", W/2, 134);
+
+        let yCursor = 185;
+        if (wishSelfieImg) {
+          const sz = 266, cx = W/2, cy = yCursor + sz/2;
+          ctx.save(); ctx.beginPath(); ctx.arc(cx, cy, sz/2, 0, Math.PI*2); ctx.clip();
+          drawCoverImage(ctx, wishSelfieImg, cx - sz/2, cy - sz/2, sz, sz, "none"); ctx.restore();
+          ctx.strokeStyle = "#ece7dc"; ctx.lineWidth = 4; ctx.beginPath(); ctx.arc(cx, cy, sz/2 + 8, 0, Math.PI*2); ctx.stroke();
+          yCursor += sz + 88;
+        } else {
+          ctx.fillStyle = "rgba(236,231,220,0.24)"; ctx.font = 'italic 700 175px "Playfair Display", serif';
+          ctx.fillText("“", W/2, 355); yCursor = 405;
+        }
+        ctx.fillStyle = "#faf8f3";
+        const fs = wishSelfieImg ? 42 : (displayMsg.length > 140 ? 44 : 52);
+        ctx.font = `italic 500 ${fs}px "Cormorant Garamond", serif`;
+        const lines = wrapTextMulti(ctx, displayMsg, W - 210, 7), lh = fs * 1.38;
+        const startY = wishSelfieImg ? yCursor + 12 : Math.max(yCursor, H/2 - (lines.length * lh)/2 + 15);
+        lines.forEach((ln, i) => ctx.fillText(ln, W/2, startY + i * lh));
+
+        ctx.fillStyle = "#f4efe5"; ctx.font = '700 38px Cinzel, serif'; ctx.fillText(senderName, W/2, H - 255);
+        if (senderNote) { ctx.fillStyle = "rgba(250,248,243,0.75)"; ctx.font = '500 23px "Plus Jakarta Sans", sans-serif'; ctx.fillText(senderNote, W/2, H - 212); }
+        ctx.fillStyle = "#dfd6c5"; ctx.font = '600 22px Cinzel, serif'; ctx.fillText("Hayyun & Lilis  ·  27 · 12 · 2026", W/2, H - 108);
+      }
 
       wishFinalDataUrl = canvas.toDataURL("image/jpeg", 0.90);
       canvas.toBlob(blob => {
         if (blob) wishFinalFile = new File([blob], `Ucapan-Hayyun-Lilis_${senderName.replace(/[^a-zA-Z0-9]/g, "-")}.jpg`, { type: "image/jpeg" });
       }, "image/jpeg", 0.90);
     }
+
     function setWishBusy(busy) {
       wishBusy = busy;
       ["wishBackBtn", "wishSaveBtn", "wishDownloadBtn", "wishToGalleryBtn", "wishName", "wishNote", "wishText", "wishRemovePhotoBtn"].forEach(id => {
